@@ -49,7 +49,7 @@ cards and no sitemap entries. Uncommenting a line brings the menu item back.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Hero, category filters, 11-tool grid |
+| `index.html` | Hero, category filters, 16-tool grid |
 | `merge-pdf.html` | Merge tool, with ad placeholders above and below |
 | `split-pdf.html` | Split tool (same layout) |
 | `rotate-pdf.html` | Rotate tool (same layout) |
@@ -127,7 +127,10 @@ mypdftoolbox/
 ├── vendor/                   # the libraries and fonts below, self-hosted
 │   ├── pdf-lib.min.js
 │   ├── pdf.min.js            # + pdf.worker.min.js
+│   ├── fonts/                # inter.css and the two woff2 files
 │   └── …                     # one file per library, plus licences/
+├── tools/
+│   └── set-site-url.mjs      # rewrites the canonical, og:url and sitemap URLs
 ├── assets/
 │   └── favicon.svg           # original open-box mark
 └── README.md
