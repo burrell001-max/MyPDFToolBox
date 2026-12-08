@@ -1,8 +1,9 @@
-# vendor/ — self-hosted libraries
+# vendor/ — self-hosted libraries and fonts
 
-These are the exact third-party browser builds the tools load. They are committed
-here so no page depends on a public CDN being reachable: every `<script src>` in the
-site points at a file in this folder, and the pdf.js worker is resolved from here too.
+These are the exact third-party browser builds the tools load, plus the web font.
+They are committed here so no page depends on a public CDN being reachable: every
+`<script src>` and every `<link rel="stylesheet">` for a third party points at a file
+in this folder, and the pdf.js worker is resolved from here too.
 
 Each file is the unmodified upstream build (minified where upstream ships it that
 way). Do not edit them; to upgrade, replace the file with the new version and update
@@ -26,6 +27,35 @@ Licence texts for each package are in `vendor/licenses/`. `jsPDF-AutoTable` ship
 separate licence file; its build carries the MIT notice in its banner.
 `html2pdf.bundle.min.js` refers to `html2pdf.bundle.min.js.LICENSE.txt`, which is
 included alongside it.
+
+## Fonts
+
+`fonts/inter.css` declares Inter for weights 400–800 and points at the two `.woff2`
+files beside it. Those are the latin and latin-ext subsets of the variable font, which
+covers all five weights the site uses from two downloads; they are the files
+`fonts.gstatic.com` served for `css2?family=Inter:wght@400..800`, committed
+unmodified. Pages load the stylesheet instead of Google Fonts, so a visitor's browser
+contacts no other domain. Text outside those two subsets falls back to the system
+font, as it would have from Google.
+
+| File | Family | Version | Licence |
+| --- | --- | --- | --- |
+| `fonts/inter.css` | Inter | v21 `@font-face` rules | SIL OFL 1.1 |
+| `fonts/inter-latin.woff2` | Inter | v21 (variable, latin) | SIL OFL 1.1 |
+| `fonts/inter-latin-ext.woff2` | Inter | v21 (variable, latin-ext) | SIL OFL 1.1 |
+
+The licence text is `licenses/inter.txt`. To update, request the CSS with a current
+browser user agent, then download the `/* latin */` and `/* latin-ext */` URLs it
+returns into `fonts/`:
+
+```bash
+curl -fsSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 \
+(KHTML, like Gecko) Chrome/126.0 Safari/537.36" \
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap'
+```
+
+Keep the `unicode-range` lines in `fonts/inter.css` in step with the CSS Google
+returns; the weight range stays `400 800` as long as the site only uses those weights.
 
 ## Replacing a file
 

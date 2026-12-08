@@ -13,9 +13,7 @@
   <meta property="og:description" content="No file uploads, no accounts, no tracking cookies.">
   <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/privacy.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="vendor/fonts/inter.css" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     (function () {
@@ -91,7 +89,7 @@
 
         <h2>Hosting</h2>
         <p>The site is served as static files by a hosting provider (GitHub Pages by default). Like any web server, that provider may keep standard access logs — IP address, requested page, time and user agent — for security and reliability. Those logs do not include document contents, because documents are never sent to the server.</p>
-        <p>The only remaining third-party request is the Inter web font, which is requested from Google Fonts. Google receives the usual request metadata, including your IP address, as part of delivering the font files. Everything else the site loads — pages, styles, scripts and the converter libraries — comes from this site's own host.</p>
+        <p>The web font is served by this site as well: the Inter files live in this repository, next to the converter scripts, so loading a page sends no request to any other domain. Everything the site loads — pages, styles, scripts, the converter libraries and the font files — comes from this site's own host.</p>
 
         <h2>Advertising</h2>
         <p>The merge tool page includes reserved spaces for advertising. They are placeholders today and load no advertising scripts. If advertising is added later, this policy will be updated first, and any network that uses cookies or identifiers will be named here along with the choices available to you.</p>

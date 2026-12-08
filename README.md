@@ -124,7 +124,7 @@ mypdftoolbox/
 │   ├── excel-to-pdf.js       # SheetJS rows into jsPDF-AutoTable tables
 │   ├── pdf-to-word.js        # pdf.js text lines into docx paragraphs
 │   └── html-to-pdf.js        # sanitised paste preview, then html2pdf
-├── vendor/                   # the libraries below, self-hosted (see vendor/README.md)
+├── vendor/                   # the libraries and fonts below, self-hosted
 │   ├── pdf-lib.min.js
 │   ├── pdf.min.js            # + pdf.worker.min.js
 │   └── …                     # one file per library, plus licences/
@@ -174,9 +174,9 @@ URL. Nothing else in the site contains a hard-coded absolute site URL.
 
 ## Third-party code
 
-Every library is committed under `vendor/`, so the tools work without reaching a
-public CDN and nothing about them changes if jsDelivr has an outage or a network
-blocks it. Tool pages load only what they need from that folder:
+Every library and the web font are committed under `vendor/`, so the tools work
+without reaching a public CDN and nothing about them changes if jsDelivr has an
+outage or a network blocks it. Tool pages load only what they need from that folder:
 
 - `vendor/pdf-lib.min.js` — pdf-lib 1.17.1, reads and writes the PDFs.
 - `vendor/pdf.min.js` — pdfjs-dist 3.11.174, draws the page previews on a canvas.
@@ -185,10 +185,13 @@ blocks it. Tool pages load only what they need from that folder:
 - `vendor/jszip.min.js`, `pptxgen.bundle.js`, `mammoth.browser.min.js`,
   `html2pdf.bundle.min.js`, `xlsx.full.min.js`, `jspdf.umd.min.js`,
   `jspdf.plugin.autotable.min.js`, `docx.umd.js` — the conversion tools.
+- `vendor/fonts/inter.css` and the two `.woff2` files beside it — Inter, the page
+  font, in weights 400 to 800. Every page links that stylesheet, so no visitor
+  contacts Google Fonts.
 
-Pinned versions, upstream paths and licences are listed in `vendor/README.md`. Fonts
-still come from Google Fonts. The pages that need a library show a clear error if it
-cannot load, rather than failing silently.
+Pinned versions, upstream paths and licences are listed in `vendor/README.md`. The
+pages that need a library show a clear error if it cannot load, rather than failing
+silently.
 
 ## How the tools work
 
