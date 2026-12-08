@@ -23,18 +23,27 @@ Built for GitHub Pages: plain HTML, one stylesheet, and small vanilla-JS files.
 | PDF to JPG | `pdf-to-jpg.html` | Render each page as a JPEG and download them as a ZIP |
 | Crop PDF | `crop-pdf.html` | Trim margins from each edge, with a live crop preview |
 | Compress PDF | `compress-pdf.html` | Re-renders pages as JPEG, and only offers the file when it is smaller |
+| PDF to PowerPoint | `pdf-to-powerpoint.html` | One slide per page, each slide a rendered page image |
+| Word to PDF | `word-to-pdf.html` | .docx text and headings to PDF, via mammoth + html2pdf |
+| Excel to PDF | `excel-to-pdf.html` | One printed table per sheet, from .xlsx or .csv |
+| PDF to Word | `pdf-to-word.html` | Text layer to an editable .docx, with guessed headings |
+| HTML to PDF | `html-to-pdf.html` | Paste markup, preview it, save the rendered page as PDF |
 
-All eleven tools on the home page now work and are clickable; no card is marked
+All sixteen tools on the home page work and are clickable; no card is marked
 *Coming soon*. Compress PDF is deliberately candid in its UI: it redraws each page as a
 JPEG (so text stops being selectable) and skips the download when the result would be
 bigger than the original. PDF to JPG packs its JPEGs into a ZIP with **JSZip** from
 the CDN, storing the entries instead of deflating them (they are already JPEG).
 
-The Convert PDF menu now holds just the two working conversions, in one short
-column: JPG to PDF and PDF to JPG. The office formats (Word, PowerPoint, Excel,
-HTML, PDF to Word, PDF to PowerPoint, PDF to Excel, PDF to PDF/A) are parked as
-comments in the `CONVERT` object in `js/nav.js`; they never had home-page cards or
-sitemap entries. Uncommenting a line brings the menu item back.
+The five conversion tools carry a **Basic** badge and a one-line limits note under
+their title, because each approximates something a desktop suite does exactly:
+slides are page images, Word and HTML output is rasterised, spreadsheets lose merged
+cells and colours, and PDF to Word only ever sees the text layer.
+
+The Convert PDF menu holds the seven working conversions in two columns. Three
+formats that are not built (PowerPoint to PDF, PDF to Excel, PDF to PDF/A) are
+parked as comments in the `CONVERT` object in `js/nav.js`; they have no home-page
+cards and no sitemap entries. Uncommenting a line brings the menu item back.
 
 ## Pages
 
@@ -52,6 +61,11 @@ sitemap entries. Uncommenting a line brings the menu item back.
 | `pdf-to-jpg.html` | PDF to JPG, single files plus a ZIP |
 | `crop-pdf.html` | Crop tool with live crop frames |
 | `compress-pdf.html` | Compress tool: re-renders pages, refuses bigger output |
+| `pdf-to-powerpoint.html` | One slide per page, via PptxGenJS |
+| `word-to-pdf.html` | .docx to PDF, via mammoth + html2pdf |
+| `excel-to-pdf.html` | Sheets to PDF tables, via SheetJS + jsPDF-AutoTable |
+| `pdf-to-word.html` | PDF text to .docx, via the docx library |
+| `html-to-pdf.html` | Pasted HTML, previewed and printed to PDF |
 | `about.html` | How it works, FAQ, promise |
 | `contact.html` | How to report a bug or request a tool |
 | `privacy.html` | Privacy policy and file-handling details |
@@ -76,6 +90,11 @@ mypdftoolbox/
 ├── pdf-to-jpg.html
 ├── crop-pdf.html
 ├── compress-pdf.html
+├── pdf-to-powerpoint.html
+├── word-to-pdf.html
+├── excel-to-pdf.html
+├── pdf-to-word.html
+├── html-to-pdf.html
 ├── about.html
 ├── contact.html
 ├── privacy.html
@@ -99,7 +118,12 @@ mypdftoolbox/
 │   ├── jpg-to-pdf.js         # image rows, reorder, one page per image
 │   ├── pdf-to-jpg.js         # page rendering, JPEG encoding, JSZip packaging
 │   ├── crop-pdf.js           # margin trimming with rotation-aware boxes
-│   └── compress-pdf.js       # page re-rendering and the size comparison
+│   ├── compress-pdf.js       # page re-rendering and the size comparison
+│   ├── pdf-to-powerpoint.js  # page images into PptxGenJS slides
+│   ├── word-to-pdf.js        # mammoth HTML preview, then html2pdf
+│   ├── excel-to-pdf.js       # SheetJS rows into jsPDF-AutoTable tables
+│   ├── pdf-to-word.js        # pdf.js text lines into docx paragraphs
+│   └── html-to-pdf.js        # sanitised paste preview, then html2pdf
 ├── assets/
 │   └── favicon.svg           # original open-box mark
 └── README.md

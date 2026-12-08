@@ -125,34 +125,33 @@
   };
 
   /* ---------- Menu data ---------- */
-  /* Two working conversions, so the panel is a short single column. The office
-     formats are parked in comments below: to bring one back, uncomment its line,
-     add a matching card to index.html and a URL to sitemap.xml. */
+  /* The conversions that work. Formats that are not built yet are parked in the
+     comments below: to bring one back, uncomment its line, add a matching card to
+     index.html and a URL to sitemap.xml. */
   var CONVERT = {
     id: "nav-dd-convert",
     label: "Convert PDF",
     panelLabel: "Convert PDF tools",
-    compact: true,
     groups: [
       {
         title: "Convert to PDF",
         items: [
-          { title: "JPG to PDF", icon: "image", href: "jpg-to-pdf.html" }
+          { title: "JPG to PDF", icon: "image", href: "jpg-to-pdf.html" },
+          { title: "Word to PDF", icon: "doc", href: "word-to-pdf.html" },
+          { title: "Excel to PDF", icon: "table", href: "excel-to-pdf.html" },
+          { title: "HTML to PDF", icon: "code", href: "html-to-pdf.html" }
           /*
-          { title: "Word to PDF", icon: "doc", soon: true },
-          { title: "PowerPoint to PDF", icon: "slides", soon: true },
-          { title: "Excel to PDF", icon: "table", soon: true },
-          { title: "HTML to PDF", icon: "code", soon: true }
+          { title: "PowerPoint to PDF", icon: "slides", soon: true }
           */
         ]
       },
       {
         title: "Convert from PDF",
         items: [
-          { title: "PDF to JPG", icon: "image", href: "pdf-to-jpg.html" }
+          { title: "PDF to JPG", icon: "image", href: "pdf-to-jpg.html" },
+          { title: "PDF to PowerPoint", icon: "slides", href: "pdf-to-powerpoint.html" },
+          { title: "PDF to Word", icon: "doc", href: "pdf-to-word.html" }
           /*
-          { title: "PDF to Word", icon: "doc", soon: true },
-          { title: "PDF to PowerPoint", icon: "slides", soon: true },
           { title: "PDF to Excel", icon: "table", soon: true },
           { title: "PDF to PDF/A", icon: "fileCheck", soon: true }
           */
