@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About, How It Works and FAQ — MyPDFToolBox</title>
-  <meta name="description" content="How MyPDFToolBox merges PDFs inside your browser, answers to common questions about file safety, and how to get in touch.">
+  <meta name="description" content="How MyPDFToolBox converts and edits PDFs inside your browser, answers to common questions about file safety, and how to get in touch.">
   <meta name="theme-color" content="#f6f6fb">
   <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/about.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MyPDFToolBox">
   <meta property="og:title" content="About, How It Works and FAQ — MyPDFToolBox">
-  <meta property="og:description" content="How browser-side PDF merging works, what happens to your files, and how to reach us.">
+  <meta property="og:description" content="How browser-side PDF conversion and editing works, what happens to your files, and how to reach us.">
   <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/about.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link href="vendor/fonts/inter.css" rel="stylesheet">
@@ -76,7 +76,7 @@
         <p><strong>Free means free.</strong> No subscription, no page limit, no watermark stamped onto your work. If a tool cannot do what you need yet, it says so on its card rather than asking you to sign up to find out.</p>
 
         <h2 id="how-it-works">How it works</h2>
-        <p>When you choose files, the browser reads them into memory using the File API. The page then uses <strong>pdf-lib</strong>, a JavaScript PDF library, to open each document, copy its pages and write a new file. The finished file is handed back to your browser as a blob, and the download button simply saves it.</p>
+        <p>When you choose files, the browser reads them into memory using the File API. The page then uses open-source libraries served from this site: <strong>pdf-lib</strong> to copy and write PDF pages, <strong>pdf.js</strong> to draw the page previews, and converters such as PptxGenJS, mammoth, SheetJS and html2pdf for the Office and HTML formats. The finished file is handed back to your browser as a blob, and the download button simply saves it.</p>
         <p>Because nothing is transmitted, a few things follow naturally:</p>
         <ul>
           <li>Merging works on a plane, on hotel Wi-Fi and in airplane mode after the first visit.</li>
