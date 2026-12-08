@@ -10,7 +10,7 @@ const URL = "http://127.0.0.1:" + PORT + "/index.html";
 
 export default defineConfig({
   testDir: ".",
-  testMatch: "smoke.spec.mjs",
+  testMatch: "*.spec.mjs",
   timeout: 60_000,
   expect: { timeout: 15_000 },
   fullyParallel: true,

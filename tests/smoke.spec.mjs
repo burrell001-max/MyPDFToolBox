@@ -7,25 +7,13 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { watchForErrors } from "./helpers.mjs";
 
 const require = createRequire(import.meta.url);
 const { PDFDocument } = require("../vendor/pdf-lib.min.js");
 
 const FIXTURES = path.join(import.meta.dirname, "fixtures");
 const fixture = (name) => path.join(FIXTURES, name);
-
-/* Anything the page reports as broken is a failure, not noise. */
-function watchForErrors(page) {
-  const problems = [];
-  page.on("pageerror", (error) => problems.push("uncaught: " + error.message));
-  page.on("console", (message) => {
-    if (message.type() === "error") problems.push("console: " + message.text());
-  });
-  page.on("requestfailed", (request) =>
-    problems.push("request failed: " + request.url() + " (" + request.failure().errorText + ")")
-  );
-  return problems;
-}
 
 /* The download is a blob: URL, so read it inside the page instead of relying on
    each engine's download plumbing. */

@@ -133,6 +133,8 @@ mypdftoolbox/
 │   └── set-site-url.mjs      # rewrites the canonical, og:url and sitemap URLs
 ├── tests/                    # cross-browser smoke test, not part of the site
 │   ├── smoke.spec.mjs        # merge, split, compress, images to PDF
+│   ├── tools.spec.mjs        # all 16 tool pages load and initialise
+│   ├── helpers.mjs           # shared error watcher
 │   ├── serve.mjs             # static server the tests run against
 │   ├── make-fixtures.mjs     # rebuilds the committed sample files
 │   └── fixtures/             # the sample PDFs and PNG used by the tests
@@ -156,16 +158,24 @@ but page previews are more reliable over HTTP — and it is closer to GitHub Pag
 
 ## Smoke tests
 
-`tests/` holds a small Playwright suite that runs merge, split, compress and
-images to PDF in Chromium, Firefox and WebKit. Each test drives the real page,
-reads the finished file back out of the browser and checks it with pdf-lib, so a
-pass means that flow produced a valid PDF in that engine — not just that the page
-loaded.
+`tests/` holds a Playwright suite that runs everything in Chromium, Firefox and
+WebKit, in two parts:
+
+- **`tools.spec.mjs`** opens all sixteen tool pages and checks each one
+  initialises: the page answers 200, its heading renders, the shared nav ran,
+  every PDF/conversion engine that page needs has parsed with its worker
+  configured, and pressing Enter on the dropzone opens the file picker — which is
+  only possible if that tool's own script is attached. HTML to PDF has no
+  dropzone, so it is checked for its live preview of the sample markup instead.
+- **`smoke.spec.mjs`** runs merge, split, compress and images to PDF end to end.
+  Each test drives the real page, reads the finished file back out of the browser
+  and checks it with pdf-lib, so a pass means that flow produced a valid PDF in
+  that engine — not just that the page loaded.
 
 ```bash
 cd tests
 npm install              # once; add the browser engines with: npx playwright install
-npm test                 # all three engines, 12 tests
+npm test                 # all three engines, 60 tests
 npm run test:firefox     # or test:chromium / test:webkit for one engine
 ```
 
@@ -174,9 +184,10 @@ and no build step. `node make-fixtures.mjs` rebuilds them if they ever need to
 change. The suite serves the site itself with `tests/serve.mjs` on port 4173
 (`SMOKE_PORT` overrides it), and `node_modules/` is ignored by git.
 
-What it does not cover: the other twelve tools, real Office files, very large
-documents, phones, or Safari on macOS — WebKit here is Playwright's build of
-the engine, not the Safari app.
+What it does not cover: the twelve tools that are load-checked only are never
+fed a real file by the suite, and nothing is tested with real Office documents,
+very large PDFs, phones, or Safari on macOS — WebKit here is Playwright's build
+of the engine, not the Safari app.
 
 ## Deploy to GitHub Pages
 
