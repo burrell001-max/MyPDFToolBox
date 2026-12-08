@@ -3,7 +3,16 @@
 (function () {
   "use strict";
 
-  var WORKER_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+  /* The worker is served from this site's own vendor/ folder. Resolve it from
+     this script's location so the path holds whatever page loads us. */
+  function vendorPath(file) {
+    var script = document.currentScript;
+    var src = script && script.src ? script.src : "";
+    var cut = src.lastIndexOf("js/");
+    return (cut === -1 ? "" : src.slice(0, cut)) + "vendor/" + file;
+  }
+
+  var WORKER_URL = vendorPath("pdf.worker.min.js");
 
   if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL;

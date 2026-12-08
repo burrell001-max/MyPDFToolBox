@@ -33,7 +33,7 @@ All sixteen tools on the home page work and are clickable; no card is marked
 *Coming soon*. Compress PDF is deliberately candid in its UI: it redraws each page as a
 JPEG (so text stops being selectable) and skips the download when the result would be
 bigger than the original. PDF to JPG packs its JPEGs into a ZIP with **JSZip** from
-the CDN, storing the entries instead of deflating them (they are already JPEG).
+`vendor/`, storing the entries instead of deflating them (they are already JPEG).
 
 The five conversion tools carry a **Basic** badge and a one-line limits note under
 their title, because each approximates something a desktop suite does exactly:
@@ -124,6 +124,10 @@ mypdftoolbox/
 │   ├── excel-to-pdf.js       # SheetJS rows into jsPDF-AutoTable tables
 │   ├── pdf-to-word.js        # pdf.js text lines into docx paragraphs
 │   └── html-to-pdf.js        # sanitised paste preview, then html2pdf
+├── vendor/                   # the libraries below, self-hosted (see vendor/README.md)
+│   ├── pdf-lib.min.js
+│   ├── pdf.min.js            # + pdf.worker.min.js
+│   └── …                     # one file per library, plus licences/
 ├── assets/
 │   └── favicon.svg           # original open-box mark
 └── README.md
@@ -170,14 +174,21 @@ URL. Nothing else in the site contains a hard-coded absolute site URL.
 
 ## Third-party code
 
-Loaded from jsDelivr, only on the tool pages:
+Every library is committed under `vendor/`, so the tools work without reaching a
+public CDN and nothing about them changes if jsDelivr has an outage or a network
+blocks it. Tool pages load only what they need from that folder:
 
-- `pdf-lib@1.17.1` — reads and writes the PDFs.
-- `pdfjs-dist@3.11.174` — draws the page previews on a canvas. The worker is fetched
-  from the same CDN; the shared helper sets `workerSrc` once.
+- `vendor/pdf-lib.min.js` — pdf-lib 1.17.1, reads and writes the PDFs.
+- `vendor/pdf.min.js` — pdfjs-dist 3.11.174, draws the page previews on a canvas.
+  Its worker is the matching `vendor/pdf.worker.min.js`; the shared helper sets
+  `workerSrc` to that file, resolved from its own script URL.
+- `vendor/jszip.min.js`, `pptxgen.bundle.js`, `mammoth.browser.min.js`,
+  `html2pdf.bundle.min.js`, `xlsx.full.min.js`, `jspdf.umd.min.js`,
+  `jspdf.plugin.autotable.min.js`, `docx.umd.js` — the conversion tools.
 
-Fonts come from Google Fonts. The pages that need them show a clear error if a
-library cannot load, rather than failing silently.
+Pinned versions, upstream paths and licences are listed in `vendor/README.md`. Fonts
+still come from Google Fonts. The pages that need a library show a clear error if it
+cannot load, rather than failing silently.
 
 ## How the tools work
 
@@ -215,8 +226,8 @@ stored in `localStorage` under `mypdftoolbox-theme`, and defaults to the visitor
    title and one-line description. Wrap the card in an `<a href="…">` to make it live.
 2. Create the tool page next to `split-pdf.html` and reuse the header, footer and
    `.tool-shell` layout.
-3. Include `pdf-lib`, `pdf.js`, `pdf-tools-common.js` and the tool's own script, in
-   that order.
+3. Include `vendor/pdf-lib.min.js`, `vendor/pdf.min.js`, `js/pdf-tools-common.js` and
+   the tool's own script, in that order.
 4. Keep all file handling client-side — the site has no server to fall back on.
 
 ## Notes and limits

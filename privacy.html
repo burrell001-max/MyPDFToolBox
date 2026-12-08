@@ -75,7 +75,7 @@
       <div class="prose">
         <h2 id="file-handling">What happens to your files</h2>
         <p>Files you choose on this site are opened directly by your browser and processed in memory on your own device. They are never transmitted to us, stored on a server, or shared with anyone. When you close or reload the tab, the files and any merged output in memory are discarded.</p>
-        <p>You can verify this yourself. Open your browser's developer tools, go to the Network panel and run any tool: no request carries your file. The only third-party requests on this site are the Inter font files and the open-source code libraries that do the converting, fetched from jsDelivr when a page needs them: pdf.js, pdf-lib, PptxGenJS, mammoth.js, html2pdf.js (which loads html2canvas and jsPDF), SheetJS, jsPDF-AutoTable, docx and JSZip. Those are ordinary script downloads; none of them is ever sent your document, and no page uploads anything.</p>
+        <p>You can verify this yourself. Open your browser's developer tools, go to the Network panel and run any tool: no request carries your file. The open-source code libraries that do the converting — pdf.js, pdf-lib, PptxGenJS, mammoth.js, html2pdf.js (which loads html2canvas and jsPDF), SheetJS, jsPDF-AutoTable, docx and JSZip — are served from this site itself, so downloading them is an ordinary request to this page's host and no outside service is involved. None of them is ever sent your document, and no page uploads anything.</p>
         <p>The five “Basic” conversion tools keep work in the browser too. They read the file you choose, convert it locally and hand back a download; the libraries above are only code.</p>
 
         <h2>Information we do not collect</h2>
@@ -91,7 +91,7 @@
 
         <h2>Hosting</h2>
         <p>The site is served as static files by a hosting provider (GitHub Pages by default). Like any web server, that provider may keep standard access logs — IP address, requested page, time and user agent — for security and reliability. Those logs do not include document contents, because documents are never sent to the server.</p>
-        <p>Web fonts are requested from Google Fonts and the pdf-lib library from jsDelivr. Those providers receive the usual request metadata, including your IP address, as part of delivering the file.</p>
+        <p>The only remaining third-party request is the Inter web font, which is requested from Google Fonts. Google receives the usual request metadata, including your IP address, as part of delivering the font files. Everything else the site loads — pages, styles, scripts and the converter libraries — comes from this site's own host.</p>
 
         <h2>Advertising</h2>
         <p>The merge tool page includes reserved spaces for advertising. They are placeholders today and load no advertising scripts. If advertising is added later, this policy will be updated first, and any network that uses cookies or identifiers will be named here along with the choices available to you.</p>
