@@ -164,7 +164,7 @@
         items: [
           { title: "Merge PDF", icon: "merge", href: "merge-pdf.html" },
           { title: "Split PDF", icon: "split", href: "split-pdf.html" },
-          { title: "Organize PDF", icon: "grid", soon: true },
+          { title: "Organize PDF", icon: "grid", href: "organize-pdf.html" },
           { title: "Delete Pages", icon: "trash", href: "delete-pages.html" },
           { title: "Rotate PDF", icon: "rotate", href: "rotate-pdf.html" }
         ]
@@ -180,8 +180,8 @@
       {
         title: "Edit",
         items: [
-          { title: "Page Numbers", icon: "numbers", soon: true },
-          { title: "Watermark", icon: "watermark", soon: true },
+          { title: "Page Numbers", icon: "numbers", href: "page-numbers.html" },
+          { title: "Watermark", icon: "watermark", href: "watermark.html" },
           { title: "Crop PDF", icon: "crop", soon: true },
           { title: "Edit PDF", icon: "pencil", soon: true }
         ]

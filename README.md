@@ -16,8 +16,12 @@ Built for GitHub Pages: plain HTML, one stylesheet, and small vanilla-JS files.
 | Split PDF | `split-pdf.html` | Extract a page range, or save every page as its own file |
 | Rotate PDF | `rotate-pdf.html` | Rotate single pages or the whole document, saved into the PDF |
 | Delete Pages | `delete-pages.html` | Mark pages in a visual grid and remove them |
+| Organize PDF | `organize-pdf.html` | Drag page thumbnails into a new order and save the rebuilt file |
+| Page Numbers | `page-numbers.html` | Number every page, with position, start number and font size |
+| Watermark | `watermark.html` | Stamp text across every page, with position and opacity |
 
-The other seven tools on the home page are marked *Coming soon* and are not clickable.
+The other four tools on the home page (Compress PDF, JPG to PDF, PDF to JPG, Crop PDF)
+are marked *Coming soon* and are not clickable.
 
 ## Pages
 
@@ -28,6 +32,9 @@ The other seven tools on the home page are marked *Coming soon* and are not clic
 | `split-pdf.html` | Split tool (same layout) |
 | `rotate-pdf.html` | Rotate tool (same layout) |
 | `delete-pages.html` | Delete pages tool (same layout) |
+| `organize-pdf.html` | Organize tool: drag-to-reorder thumbnails (same layout) |
+| `page-numbers.html` | Page numbers tool (same layout) |
+| `watermark.html` | Watermark tool (same layout) |
 | `about.html` | How it works, FAQ, promise |
 | `contact.html` | How to report a bug or request a tool |
 | `privacy.html` | Privacy policy and file-handling details |
@@ -45,6 +52,9 @@ mypdftoolbox/
 ├── split-pdf.html
 ├── rotate-pdf.html
 ├── delete-pages.html
+├── organize-pdf.html
+├── page-numbers.html
+├── watermark.html
 ├── about.html
 ├── contact.html
 ├── privacy.html
@@ -61,7 +71,10 @@ mypdftoolbox/
 │   ├── pdf-tools-common.js   # range parsing, pdf.js loading, page rendering
 │   ├── split-pdf.js          # split modes and results
 │   ├── rotate-pdf.js         # per-page rotation state and output
-│   └── delete-pages.js       # page marking and removal
+│   ├── delete-pages.js       # page marking and removal
+│   ├── organize-pdf.js       # drag-and-drop page reordering
+│   ├── page-numbers.js       # position, start number and font size
+│   └── watermark.js          # text, position and opacity
 ├── assets/
 │   └── favicon.svg           # original open-box mark
 └── README.md
