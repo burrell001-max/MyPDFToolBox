@@ -22,6 +22,7 @@ const PAGES = [
   "jpg-to-pdf.html",
   "pdf-to-jpg.html",
   "crop-pdf.html",
+  "compress-pdf.html",
   "about.html",
   "contact.html",
   "privacy.html",

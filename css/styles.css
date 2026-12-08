@@ -1915,3 +1915,13 @@ select.select::-ms-expand {
   pointer-events: none;
   transition: left 0.08s linear, right 0.08s linear, top 0.08s linear, bottom 0.08s linear;
 }
+/* ---------- Warning notice (compression made no gain) ---------- */
+.notice-warn {
+  border-color: color-mix(in srgb, #b45309 42%, var(--border));
+  background: color-mix(in srgb, #f59e0b 12%, var(--surface));
+  color: color-mix(in srgb, #92400e 78%, var(--ink));
+}
+
+html[data-theme="dark"] .notice-warn {
+  color: #fcd34d;
+}

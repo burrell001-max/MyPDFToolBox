@@ -22,10 +22,13 @@ Built for GitHub Pages: plain HTML, one stylesheet, and small vanilla-JS files.
 | JPG to PDF | `jpg-to-pdf.html` | Turn JPG/PNG images into one PDF, one page per image |
 | PDF to JPG | `pdf-to-jpg.html` | Render each page as a JPEG and download them as a ZIP |
 | Crop PDF | `crop-pdf.html` | Trim margins from each edge, with a live crop preview |
+| Compress PDF | `compress-pdf.html` | Re-renders pages as JPEG, and only offers the file when it is smaller |
 
-Compress PDF is the last tool on the home page still marked *Coming soon*, and is not
-clickable. The ZIP for PDF to JPG is written by `js/pdf-to-jpg.js` itself (stored
-entries, no compression), so no extra library is loaded.
+All eleven tools on the home page now work and are clickable; no card is marked
+*Coming soon*. Compress PDF is deliberately candid in its UI: it redraws each page as a
+JPEG (so text stops being selectable) and skips the download when the result would be
+bigger than the original. The ZIP for PDF to JPG is written by `js/pdf-to-jpg.js`
+itself (stored entries, no compression), so no extra library is loaded.
 
 ## Pages
 
@@ -42,6 +45,7 @@ entries, no compression), so no extra library is loaded.
 | `jpg-to-pdf.html` | Images to PDF, with the Merge-style file list |
 | `pdf-to-jpg.html` | PDF to JPG, single files plus a ZIP |
 | `crop-pdf.html` | Crop tool with live crop frames |
+| `compress-pdf.html` | Compress tool: re-renders pages, refuses bigger output |
 | `about.html` | How it works, FAQ, promise |
 | `contact.html` | How to report a bug or request a tool |
 | `privacy.html` | Privacy policy and file-handling details |
@@ -65,6 +69,7 @@ mypdftoolbox/
 ├── jpg-to-pdf.html
 ├── pdf-to-jpg.html
 ├── crop-pdf.html
+├── compress-pdf.html
 ├── about.html
 ├── contact.html
 ├── privacy.html
@@ -87,7 +92,8 @@ mypdftoolbox/
 │   ├── watermark.js          # text, position and opacity
 │   ├── jpg-to-pdf.js         # image rows, reorder, one page per image
 │   ├── pdf-to-jpg.js         # page rendering, JPEG encoding, ZIP writer
-│   └── crop-pdf.js           # margin trimming with rotation-aware boxes
+│   ├── crop-pdf.js           # margin trimming with rotation-aware boxes
+│   └── compress-pdf.js       # page re-rendering and the size comparison
 ├── assets/
 │   └── favicon.svg           # original open-box mark
 └── README.md

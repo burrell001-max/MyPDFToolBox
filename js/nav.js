@@ -172,7 +172,7 @@
       {
         title: "Optimize",
         items: [
-          { title: "Compress PDF", icon: "compress", soon: true },
+          { title: "Compress PDF", icon: "compress", href: "compress-pdf.html" },
           { title: "Repair PDF", icon: "repair", soon: true },
           { title: "OCR PDF", icon: "scan", soon: true }
         ]
