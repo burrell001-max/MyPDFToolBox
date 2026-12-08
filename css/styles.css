@@ -1885,3 +1885,33 @@ select.select::-ms-expand {
   border-color: var(--accent);
   box-shadow: inset -3px 0 0 0 var(--accent);
 }
+/* ==========================================================================
+   Images in file rows (JPG to PDF) and crop overlays (Crop PDF)
+   ========================================================================== */
+
+.file-thumb {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* ---------- Crop preview ---------- */
+.crop-stage {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+.crop-frame {
+  position: absolute;
+  border: 2px dashed var(--accent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  pointer-events: none;
+  transition: left 0.08s linear, right 0.08s linear, top 0.08s linear, bottom 0.08s linear;
+}

@@ -49,6 +49,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://burrell001-max.github.io/MyPDFToolBox/jpg-to-pdf.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/MyPDFToolBox/pdf-to-jpg.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://burrell001-max.github.io/MyPDFToolBox/crop-pdf.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://burrell001-max.github.io/MyPDFToolBox/about.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>

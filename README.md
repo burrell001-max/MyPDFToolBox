@@ -19,9 +19,13 @@ Built for GitHub Pages: plain HTML, one stylesheet, and small vanilla-JS files.
 | Organize PDF | `organize-pdf.html` | Drag page thumbnails into a new order and save the rebuilt file |
 | Page Numbers | `page-numbers.html` | Number every page, with position, start number and font size |
 | Watermark | `watermark.html` | Stamp text across every page, with position and opacity |
+| JPG to PDF | `jpg-to-pdf.html` | Turn JPG/PNG images into one PDF, one page per image |
+| PDF to JPG | `pdf-to-jpg.html` | Render each page as a JPEG and download them as a ZIP |
+| Crop PDF | `crop-pdf.html` | Trim margins from each edge, with a live crop preview |
 
-The other four tools on the home page (Compress PDF, JPG to PDF, PDF to JPG, Crop PDF)
-are marked *Coming soon* and are not clickable.
+Compress PDF is the last tool on the home page still marked *Coming soon*, and is not
+clickable. The ZIP for PDF to JPG is written by `js/pdf-to-jpg.js` itself (stored
+entries, no compression), so no extra library is loaded.
 
 ## Pages
 
@@ -35,6 +39,9 @@ are marked *Coming soon* and are not clickable.
 | `organize-pdf.html` | Organize tool: drag-to-reorder thumbnails (same layout) |
 | `page-numbers.html` | Page numbers tool (same layout) |
 | `watermark.html` | Watermark tool (same layout) |
+| `jpg-to-pdf.html` | Images to PDF, with the Merge-style file list |
+| `pdf-to-jpg.html` | PDF to JPG, single files plus a ZIP |
+| `crop-pdf.html` | Crop tool with live crop frames |
 | `about.html` | How it works, FAQ, promise |
 | `contact.html` | How to report a bug or request a tool |
 | `privacy.html` | Privacy policy and file-handling details |
@@ -55,6 +62,9 @@ mypdftoolbox/
 ├── organize-pdf.html
 ├── page-numbers.html
 ├── watermark.html
+├── jpg-to-pdf.html
+├── pdf-to-jpg.html
+├── crop-pdf.html
 ├── about.html
 ├── contact.html
 ├── privacy.html
@@ -74,7 +84,10 @@ mypdftoolbox/
 │   ├── delete-pages.js       # page marking and removal
 │   ├── organize-pdf.js       # drag-and-drop page reordering
 │   ├── page-numbers.js       # position, start number and font size
-│   └── watermark.js          # text, position and opacity
+│   ├── watermark.js          # text, position and opacity
+│   ├── jpg-to-pdf.js         # image rows, reorder, one page per image
+│   ├── pdf-to-jpg.js         # page rendering, JPEG encoding, ZIP writer
+│   └── crop-pdf.js           # margin trimming with rotation-aware boxes
 ├── assets/
 │   └── favicon.svg           # original open-box mark
 └── README.md

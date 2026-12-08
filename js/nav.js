@@ -133,7 +133,7 @@
       {
         title: "Convert to PDF",
         items: [
-          { title: "JPG to PDF", icon: "image", soon: true },
+          { title: "JPG to PDF", icon: "image", href: "jpg-to-pdf.html" },
           { title: "Word to PDF", icon: "doc", soon: true },
           { title: "PowerPoint to PDF", icon: "slides", soon: true },
           { title: "Excel to PDF", icon: "table", soon: true },
@@ -143,7 +143,7 @@
       {
         title: "Convert from PDF",
         items: [
-          { title: "PDF to JPG", icon: "image", soon: true },
+          { title: "PDF to JPG", icon: "image", href: "pdf-to-jpg.html" },
           { title: "PDF to Word", icon: "doc", soon: true },
           { title: "PDF to PowerPoint", icon: "slides", soon: true },
           { title: "PDF to Excel", icon: "table", soon: true },
@@ -182,7 +182,7 @@
         items: [
           { title: "Page Numbers", icon: "numbers", href: "page-numbers.html" },
           { title: "Watermark", icon: "watermark", href: "watermark.html" },
-          { title: "Crop PDF", icon: "crop", soon: true },
+          { title: "Crop PDF", icon: "crop", href: "crop-pdf.html" },
           { title: "Edit PDF", icon: "pencil", soon: true }
         ]
       },
