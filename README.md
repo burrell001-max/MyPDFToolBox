@@ -85,15 +85,26 @@ but page previews are more reliable over HTTP — and it is closer to GitHub Pag
 This folder is self-contained and has no build step:
 
 1. Push the repository.
-2. In **Settings → Pages**, pick the branch and either the repository root or `/docs`.
-3. If `mypdftoolbox/` stays a subfolder, enable Pages on the root branch and link to
-   `/mypdftoolbox/`.
+2. In **Settings → Pages**, pick the branch and the repository root (where `index.html`
+   lives), so the site is served from `/`.
 
-Before publishing, replace every `https://mypdftoolbox.com` reference in the
-`<link rel="canonical">`, Open Graph/Twitter tags, the JSON-LD block, `sitemap.xml`
-and `robots.txt` with your real domain. On a project page the site lives at
-`https://<user>.github.io/mypdftoolbox/`, so either use those URLs or, better, attach
-a custom domain and keep the canonical URLs as they are.
+The site is currently published at <https://burrell001-max.github.io/MyPDFToolBox/>
+from `main` / root.
+
+### Changing the public URL
+
+The base URL lives in exactly one place: `SITE_URL` at the top of
+`tools/set-site-url.mjs`. Change it there and run:
+
+```sh
+node tools/set-site-url.mjs
+```
+
+(or `node tools/set-site-url.mjs https://your-domain.com/` to try a value without
+editing the file). The script rewrites `<link rel="canonical">`, `og:url`,
+`og:image`, `twitter:url`, `twitter:image`, the JSON-LD `url`, every `<loc>` in
+`sitemap.xml` and the `Sitemap:` line in `robots.txt`, giving each page its own full
+URL. Nothing else in the site contains a hard-coded absolute site URL.
 
 ## Third-party code
 
