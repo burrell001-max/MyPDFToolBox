@@ -1,1 +1,157 @@
 # MyPDFToolBox
+
+A free, static PDF toolbox that runs entirely in the browser. Files are opened with
+the [File API](https://developer.mozilla.org/docs/Web/API/File), rewritten in memory
+with [pdf-lib](https://pdf-lib.js.org/), previewed with
+[pdf.js](https://mozilla.github.io/pdf.js/), and saved with a blob download. Nothing
+is uploaded, and there is no backend to upload to.
+
+Built for GitHub Pages: plain HTML, one stylesheet, and small vanilla-JS files.
+
+## What works today
+
+| Tool | Page | What it does |
+| --- | --- | --- |
+| Merge PDF | `merge-pdf.html` | Drag files in, reorder, merge, download |
+| Split PDF | `split-pdf.html` | Extract a page range, or save every page as its own file |
+| Rotate PDF | `rotate-pdf.html` | Rotate single pages or the whole document, saved into the PDF |
+| Delete Pages | `delete-pages.html` | Mark pages in a visual grid and remove them |
+
+The other seven tools on the home page are marked *Coming soon* and are not clickable.
+
+## Pages
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Hero, category filters, 11-tool grid |
+| `merge-pdf.html` | Merge tool, with ad placeholders above and below |
+| `split-pdf.html` | Split tool (same layout) |
+| `rotate-pdf.html` | Rotate tool (same layout) |
+| `delete-pages.html` | Delete pages tool (same layout) |
+| `about.html` | How it works, FAQ, promise |
+| `contact.html` | How to report a bug or request a tool |
+| `privacy.html` | Privacy policy and file-handling details |
+| `terms.html` | Terms of use |
+| `404.html` | Not-found page for GitHub Pages |
+| `sitemap.xml` | All indexable pages, for search engines |
+| `robots.txt` | Crawl rules and a pointer to the sitemap |
+
+## Structure
+
+```
+mypdftoolbox/
+├── index.html
+├── merge-pdf.html
+├── split-pdf.html
+├── rotate-pdf.html
+├── delete-pages.html
+├── about.html
+├── contact.html
+├── privacy.html
+├── terms.html
+├── 404.html
+├── sitemap.xml
+├── robots.txt
+├── css/
+│   └── styles.css            # tokens, light + dark theme, components
+├── js/
+│   ├── app.js                # theme toggle, tool filtering
+│   ├── nav.js                # navbar dropdowns, keyboard support, mobile menu
+│   ├── merge-pdf.js          # upload, reorder, merge, progress, download
+│   ├── pdf-tools-common.js   # range parsing, pdf.js loading, page rendering
+│   ├── split-pdf.js          # split modes and results
+│   ├── rotate-pdf.js         # per-page rotation state and output
+│   └── delete-pages.js       # page marking and removal
+├── assets/
+│   └── favicon.svg           # original open-box mark
+└── README.md
+```
+
+## Run locally
+
+Any static file server works. From this folder:
+
+```bash
+python -m http.server 8080
+# or
+npx serve .
+```
+
+Then open <http://localhost:8080>. Opening the pages straight from disk mostly works,
+but page previews are more reliable over HTTP — and it is closer to GitHub Pages.
+
+## Deploy to GitHub Pages
+
+This folder is self-contained and has no build step:
+
+1. Push the repository.
+2. In **Settings → Pages**, pick the branch and either the repository root or `/docs`.
+3. If `mypdftoolbox/` stays a subfolder, enable Pages on the root branch and link to
+   `/mypdftoolbox/`.
+
+Before publishing, replace every `https://mypdftoolbox.com` reference in the
+`<link rel="canonical">`, Open Graph/Twitter tags, the JSON-LD block, `sitemap.xml`
+and `robots.txt` with your real domain. On a project page the site lives at
+`https://<user>.github.io/mypdftoolbox/`, so either use those URLs or, better, attach
+a custom domain and keep the canonical URLs as they are.
+
+## Third-party code
+
+Loaded from jsDelivr, only on the tool pages:
+
+- `pdf-lib@1.17.1` — reads and writes the PDFs.
+- `pdfjs-dist@3.11.174` — draws the page previews on a canvas. The worker is fetched
+  from the same CDN; the shared helper sets `workerSrc` once.
+
+Fonts come from Google Fonts. The pages that need them show a clear error if a
+library cannot load, rather than failing silently.
+
+## How the tools work
+
+- **Merge** — `copyPages` from each source into one output document, in list order.
+- **Split** — parses ranges like `1-3, 5`, then copies either the selected pages into
+  one document or each page into its own document. "Split every page" exposes a
+  download link per file and a "Download all" button; browsers may ask permission
+  before saving several files in a row.
+- **Rotate** — keeps a rotation offset per page, previews it with pdf.js, then writes
+  the offset into each page's `/Rotate` entry with pdf-lib.
+- **Delete** — copies every page except the marked ones. Deleting all pages is
+  blocked with an explanation.
+
+Page previews are rendered at about 150 px wide, one page at a time, with a status
+line above the grid. Very long documents take a moment to draw.
+
+## Navigation
+
+The navbar is built once in `js/nav.js` and enhanced in place: the existing links keep
+working without JavaScript, and the script turns the old "All PDF Tools" link into the
+*Convert PDF* and *All PDF Tools* dropdowns. Tools that are not built yet render as
+badges with no link. Below 900 px the same markup becomes a hamburger menu with
+tap-to-expand sections.
+
+## Editing the design
+
+All colours, radii and shadows live in the `:root` and
+`html[data-theme="dark"]` blocks at the top of `css/styles.css`. The theme choice is
+stored in `localStorage` under `mypdftoolbox-theme`, and defaults to the visitor's
+`prefers-color-scheme`.
+
+## Adding a tool
+
+1. Add an `<li data-category="…">` card in `index.html` with an inline SVG icon,
+   title and one-line description. Wrap the card in an `<a href="…">` to make it live.
+2. Create the tool page next to `split-pdf.html` and reuse the header, footer and
+   `.tool-shell` layout.
+3. Include `pdf-lib`, `pdf.js`, `pdf-tools-common.js` and the tool's own script, in
+   that order.
+4. Keep all file handling client-side — the site has no server to fall back on.
+
+## Notes and limits
+
+- Memory, not a server quota, is the limit. A few dozen ordinary PDFs are fine;
+  hundreds of megabytes of scans will be slow on a modest laptop.
+- Password-protected PDFs get a specific message instead of a silent failure.
+  Remove the password first.
+- Extracted and merged files are new documents: bookmarks, forms and attachments from
+  the source are not carried across, and digital signatures are invalidated.
+- No analytics, no cookies, no accounts.

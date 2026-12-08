@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyPDFToolBox — Free PDF Tools That Run in Your Browser</title>
+  <meta name="description" content="Merge, split, compress and edit PDFs for free. Every MyPDFToolBox tool runs inside your browser, so your files are never uploaded. No sign-up, no watermarks.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://mypdftoolbox.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="MyPDFToolBox — Free PDF Tools That Run in Your Browser">
+  <meta property="og:description" content="Every tool you need to work with PDFs in one place. 100% free, and your files never leave your browser.">
+  <meta property="og:url" content="https://mypdftoolbox.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MyPDFToolBox — Free PDF Tools That Run in Your Browser">
+  <meta name="twitter:description" content="Every tool you need to work with PDFs in one place. 100% free, and your files never leave your browser.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MyPDFToolBox",
+      "url": "https://mypdftoolbox.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser",
+      "description": "Free browser-based PDF tools. Merge, split, compress, rotate and edit PDFs without uploading your files to a server.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="index.html#tool-compress-pdf">Compress PDF</a></li>
+          <li><a href="index.html#tools" aria-current="page">All PDF Tools</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Every tool you need to work with PDFs in one place</h1>
+        <p class="hero-sub"><strong>100% free.</strong> Your files never leave your browser.</p>
+
+        <div class="filters" role="group" aria-label="Filter tools by category">
+          <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="pill" type="button" data-filter="organize" aria-pressed="false">Organize</button>
+          <button class="pill" type="button" data-filter="optimize" aria-pressed="false">Optimize</button>
+          <button class="pill" type="button" data-filter="convert" aria-pressed="false">Convert</button>
+          <button class="pill" type="button" data-filter="edit" aria-pressed="false">Edit</button>
+          <button class="pill" type="button" data-filter="security" aria-pressed="false">Security</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools" id="tools" aria-labelledby="tools-title">
+      <div class="container">
+        <h2 class="sr-only" id="tools-title">PDF tools</h2>
+        <div class="tools-top">
+          <p class="tools-eyebrow">All PDF tools</p>
+          <p class="tools-count" id="tools-count">11 tools · 4 ready now</p>
+        </div>
+
+        <ul class="tool-grid">
+          <li data-category="organize">
+            <a class="tool-card" href="merge-pdf.html" id="tool-merge-pdf">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#4f46e5">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="8" height="8" rx="2.2"></rect>
+                    <rect x="13" y="13" width="8" height="8" rx="2.2"></rect>
+                    <path d="M11 7h4.2A1.8 1.8 0 0 1 17 8.8V11"></path>
+                    <path d="M13 17H8.8A1.8 1.8 0 0 1 7 15.2V13"></path>
+                  </svg>
+                </span>
+              </span>
+              <h3>Merge PDF</h3>
+              <p>Combine several PDFs into one tidy document, in exactly the order you choose.</p>
+            </a>
+          </li>
+
+          <li data-category="organize">
+            <a class="tool-card" href="split-pdf.html" id="tool-split-pdf">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#0ea5e9">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                    <path d="M12 3.5v17" stroke-dasharray="2.4 2.8"></path>
+                    <path d="m7.6 9.2 1.8 2.8-1.8 2.8"></path>
+                    <path d="m16.4 9.2-1.8 2.8 1.8 2.8"></path>
+                  </svg>
+                </span>
+              </span>
+              <h3>Split PDF</h3>
+              <p>Pull the pages you need into a new PDF, or save every page as its own file.</p>
+            </a>
+          </li>
+
+          <li data-category="optimize">
+            <article class="tool-card is-soon" id="tool-compress-pdf">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#0d9488">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="4" y="2.8" width="16" height="18.4" rx="2.6"></rect>
+                    <path d="M8 8.5h8M8 15.5h8"></path>
+                    <path d="M12 5.4v1.4M12 17.2v1.4"></path>
+                    <path d="m9.8 11 2.2 2.2L14.2 11"></path>
+                  </svg>
+                </span>
+                <span class="badge">Coming soon</span>
+              </span>
+              <h3>Compress PDF</h3>
+              <p>Shrink heavy PDFs so they travel through email and upload forms with ease.</p>
+            </article>
+          </li>
+
+          <li data-category="edit">
+            <a class="tool-card" href="rotate-pdf.html" id="tool-rotate-pdf">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#7c3aed">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8"></path>
+                    <path d="M20.4 4.2v4.6h-4.6"></path>
+                    <rect x="9" y="9" width="6" height="6" rx="1.4"></rect>
+                  </svg>
+                </span>
+              </span>
+              <h3>Rotate PDF</h3>
+              <p>Turn sideways scans and upside-down pages the right way up, one page or all at once.</p>
+            </a>
+          </li>
+
+          <li data-category="organize">
+            <article class="tool-card is-soon" id="tool-organize-pdf">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#2563eb">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="3" width="7" height="7" rx="1.8"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.8"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.8"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.8"></rect>
+                  </svg>
+                </span>
+                <span class="badge">Coming soon</span>
+              </span>
+              <h3>Organize PDF</h3>
+              <p>Reorder, duplicate or shuffle pages until the document flows the way it should.</p>
+            </article>
+          </li>
+
+          <li data-category="organize">
+            <a class="tool-card" href="delete-pages.html" id="tool-delete-pages">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#e11d48">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 6.6h16"></path>
+                    <path d="M9.2 6.6V4.4h5.6v2.2"></path>
+                    <path d="M6.4 6.6 7.3 19a2.4 2.4 0 0 0 2.4 2.2h4.6a2.4 2.4 0 0 0 2.4-2.2l.9-12.4"></path>
+                    <path d="M10.4 10.6v6.2M13.6 10.6v6.2"></path>
+                  </svg>
+                </span>
+              </span>
+              <h3>Delete Pages</h3>
+              <p>Mark blank, duplicated or private pages in a visual grid and drop them from the file.</p>
+            </a>
+          </li>
+
+          <li data-category="edit">
+            <article class="tool-card is-soon" id="tool-page-numbers">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#059669">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="4" y="2.9" width="16" height="18.2" rx="2.6"></rect>
+                    <path d="M8 7.6h5.5M8 11.4h8"></path>
+                    <path d="M8 16.4h2.6"></path>
+                    <path d="M14.4 14.7h2.4v4.2"></path>
+                  </svg>
+                </span>
+                <span class="badge">Coming soon</span>
+              </span>
+              <h3>Page Numbers</h3>
+              <p>Stamp clean, consistent numbers onto every page of a long document.</p>
+            </article>
+          </li>
+
+          <li data-category="security">
+            <article class="tool-card is-soon" id="tool-watermark">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#0891b2">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 3.4c3.1 3.9 5.4 6.6 5.4 9.5a5.4 5.4 0 1 1-10.8 0c0-2.9 2.3-5.6 5.4-9.5Z"></path>
+                    <path d="M9.4 13.8a2.8 2.8 0 0 0 2.8 2.8"></path>
+                  </svg>
+                </span>
+                <span class="badge">Coming soon</span>
+              </span>
+              <h3>Watermark</h3>
+              <p>Add a visible name, logo or "confidential" stamp across every page.</p>
+            </article>
+          </li>
+
+          <li data-category="convert">
+            <article class="tool-card is-soon" id="tool-jpg-to-pdf">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#d97706">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="2.6" y="4.4" width="11.4" height="10.2" rx="2.2"></rect>
+                    <circle cx="6.6" cy="8.2" r="1.3"></circle>
+                    <path d="m3.4 13.4 3.2-3.2 2.6 2.6 1.8-1.8 2.6 2.4"></path>
+                    <path d="M18.4 11.4v8"></path>
+                    <path d="m15.8 16.8 2.6 2.6 2.6-2.6"></path>
+                  </svg>
+                </span>
+                <span class="badge">Coming soon</span>
+              </span>
+              <h3>JPG to PDF</h3>
+              <p>Gather photos and screenshots into a single, printable PDF document.</p>
+            </article>
+          </li>
+
+          <li data-category="convert">
+            <article class="tool-card is-soon" id="tool-pdf-to-jpg">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#ea580c">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="10" y="9.4" width="11.4" height="10.2" rx="2.2"></rect>
+                    <circle cx="14" cy="13.2" r="1.3"></circle>
+                    <path d="m10.6 18.6 3.6-3.6 2.4 2.2 2-1.8 2.4 2.2"></path>
+                    <path d="M6 12.6V4.6"></path>
+                    <path d="m3.4 7.2 2.6-2.6 2.6 2.6"></path>
+                  </svg>
+                </span>
+                <span class="badge">Coming soon</span>
+              </span>
+              <h3>PDF to JPG</h3>
+              <p>Export each page as a crisp image for slides, chats and social posts.</p>
+            </article>
+          </li>
+
+          <li data-category="edit">
+            <article class="tool-card is-soon" id="tool-crop-pdf">
+              <span class="card-head">
+                <span class="card-icon" style="--ic:#db2777">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M6.2 2.8v13.4a2 2 0 0 0 2 2h13"></path>
+                    <path d="M2.8 6.2h13.4a2 2 0 0 1 2 2v13"></path>
+                  </svg>
+                </span>
+                <span class="badge">Coming soon</span>
+              </span>
+              <h3>Crop PDF</h3>
+              <p>Trim wide margins and scanner edges so pages fill the screen properly.</p>
+            </article>
+          </li>
+        </ul>
+
+        <p class="grid-empty" id="grid-empty" hidden>No tools in this category yet — try another filter.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Small, focused PDF tools that run entirely in your browser. No uploads, no accounts, no watermarks.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Footer">
+          <div class="footer-col">
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#tools">All PDF tools</a></li>
+              <li><a href="merge-pdf.html">Merge PDF</a></li>
+              <li><a href="split-pdf.html">Split PDF</a></li>
+              <li><a href="index.html#tool-compress-pdf">Compress PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">How it works</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">File handling</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of use</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="about.html#promise">Our promise</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Free tools for everyday documents.</p>
+        <p>Made to run offline in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

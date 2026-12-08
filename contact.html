@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — MyPDFToolBox</title>
+  <meta name="description" content="Contact MyPDFToolBox about a bug, a PDF that will not process, or a tool you would like to see next. One inbox, no forms.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://mypdftoolbox.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Contact — MyPDFToolBox">
+  <meta property="og:description" content="Report a problem or request a tool. One inbox, no forms, no account required.">
+  <meta property="og:url" content="https://mypdftoolbox.com/contact.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — MyPDFToolBox">
+  <meta name="twitter:description" content="Report a problem or request a tool. One inbox, no forms, no account required.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="index.html#tool-compress-pdf">Compress PDF</a></li>
+          <li><a href="index.html#tools">All PDF Tools</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Contact</span>
+        <h1>Tell us what broke</h1>
+        <p class="page-sub">A real inbox, read by the person who builds these tools. No ticket numbers, no chatbot, no account required.</p>
+      </div>
+
+      <div class="prose">
+        <h2>Email</h2>
+        <p>Write to <a href="mailto:hello@mypdftoolbox.com">hello@mypdftoolbox.com</a>. Everything goes to one mailbox. There is deliberately no contact form on this site: a form would mean collecting your details on a server, and nothing here is set up to do that.</p>
+
+        <h2>What to include</h2>
+        <ul>
+          <li>The tool you were using — Merge, Split, Rotate or Delete Pages.</li>
+          <li>Your browser and operating system, for example “Firefox 129 on Windows 11”.</li>
+          <li>What you expected to happen, and what happened instead, including any message the page displayed.</li>
+          <li>Roughly how many pages the PDF had and how large it was.</li>
+        </ul>
+        <p><strong>Please do not attach the document</strong> if it contains anything private. Describe it instead — most problems can be reproduced with a blank PDF that has the same page count and page sizes.</p>
+
+        <h2>Reporting a merge or split that failed</h2>
+        <p>If a file is rejected, the page usually names the file and the reason. Pasting that message into the email saves a round trip. Password-protected PDFs are the most common cause, and removing the password first fixes it in nearly every case.</p>
+
+        <h2>Requesting a tool</h2>
+        <p>Seven tools are still marked “Coming soon” on the <a href="index.html#tools">home page</a>: Compress, Organize, Page Numbers, Watermark, JPG to PDF, PDF to JPG and Crop. Tell us which one you would actually use and what for — that is how the next one gets chosen. Requests for “all of them” are less useful than one concrete workflow.</p>
+
+        <h2>Response time</h2>
+        <p>Usually within a few days. Bug reports about a specific file get priority over feature requests. There is no support phone line and no paid tier, so nobody is standing by around the clock.</p>
+
+        <h2>Your email and your privacy</h2>
+        <p>Messages are kept only as long as they are useful for fixing the issue, and you can ask us to delete a thread at any time. We do not add senders to a mailing list, sell addresses, or share them. Sending us a message does not change how your PDFs are handled: they still never leave your browser, so we cannot see them even if you ask us to.</p>
+        <p>For the full picture, read the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Small, focused PDF tools that run entirely in your browser. No uploads, no accounts, no watermarks.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Footer">
+          <div class="footer-col">
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#tools">All PDF tools</a></li>
+              <li><a href="merge-pdf.html">Merge PDF</a></li>
+              <li><a href="split-pdf.html">Split PDF</a></li>
+              <li><a href="index.html#tool-compress-pdf">Compress PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">How it works</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">File handling</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of use</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="about.html#promise">Our promise</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Free tools for everyday documents.</p>
+        <p>Made to run offline in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

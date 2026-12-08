@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About, How It Works and FAQ — MyPDFToolBox</title>
+  <meta name="description" content="How MyPDFToolBox merges PDFs inside your browser, answers to common questions about file safety, and how to get in touch.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://mypdftoolbox.com/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="About, How It Works and FAQ — MyPDFToolBox">
+  <meta property="og:description" content="How browser-side PDF merging works, what happens to your files, and how to reach us.">
+  <meta property="og:url" content="https://mypdftoolbox.com/about.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="index.html#tool-compress-pdf">Compress PDF</a></li>
+          <li><a href="index.html#tools">All PDF Tools</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">About</span>
+        <h1>A small toolbox, built to stay out of the way</h1>
+        <p class="page-sub">MyPDFToolBox exists for the moment you need one PDF job done and do not want an account, a trial banner or an upload bar in the way.</p>
+      </div>
+
+      <div class="prose">
+        <h2 id="promise">Our promise</h2>
+        <p><strong>Your document is yours.</strong> Every tool here is built around one rule: the file stays on your device. There is no upload step, no processing queue and no copy of your PDF on a server, because this site has no server that could hold one.</p>
+        <p><strong>Free means free.</strong> No subscription, no page limit, no watermark stamped onto your work. If a tool cannot do what you need yet, it says so on its card rather than asking you to sign up to find out.</p>
+
+        <h2 id="how-it-works">How it works</h2>
+        <p>When you choose files, the browser reads them into memory using the File API. The page then uses <strong>pdf-lib</strong>, a JavaScript PDF library, to open each document, copy its pages and write a new file. The finished file is handed back to your browser as a blob, and the download button simply saves it.</p>
+        <p>Because nothing is transmitted, a few things follow naturally:</p>
+        <ul>
+          <li>Merging works on a plane, on hotel Wi-Fi and in airplane mode after the first visit.</li>
+          <li>Closing the tab throws away the files and the merged result.</li>
+          <li>Speed depends on your computer and on how large the PDFs are, not on our bandwidth.</li>
+        </ul>
+
+        <h2 id="faq">Questions people ask</h2>
+
+        <h3>Are my files really not uploaded?</h3>
+        <p>Correct. You can confirm it yourself: open your browser's developer tools, switch to the Network panel, and merge a file. You will see the page's own scripts and fonts, but no request carrying your document.</p>
+
+        <h3>Why does the merge button do nothing sometimes?</h3>
+        <p>It stays disabled until at least one file is in the list. If a PDF is password-protected, the tool tells you which file it is: unlock or re-save that file without the password, then add it again.</p>
+
+        <h3>Is there a file size limit?</h3>
+        <p>No fixed limit is imposed, but everything happens in your tab's memory. A few dozen normal PDFs are fine; a folder of 300&nbsp;MB scans will feel slow on a modest laptop. Close other heavy tabs if a big merge stalls.</p>
+
+        <h3>Can I use the result commercially?</h3>
+        <p>Yes. The output is your document, produced on your machine. We claim no rights over it — see the <a href="terms.html">terms of use</a>.</p>
+
+        <h3 id="browsers">Which browsers work?</h3>
+        <p>Recent versions of Chrome, Edge, Firefox, Safari and their mobile counterparts. Dark mode follows your system setting unless you pick a side with the toggle in the header.</p>
+
+        <h2 id="contact">Contact</h2>
+        <p>Found a bug, or a PDF that will not merge? Write to <a href="mailto:hello@mypdftoolbox.com">hello@mypdftoolbox.com</a> with the browser you used and what happened. Please do not attach confidential documents — describe the file instead, and we will try to reproduce the issue with a sample.</p>
+        <p>While there is only one working tool, feedback about the ones marked <em>Coming soon</em> is genuinely useful: it decides what gets built next.</p>
+        <p>More detail on what to send, and how quickly to expect a reply, is on the <a href="contact.html">contact page</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Small, focused PDF tools that run entirely in your browser. No uploads, no accounts, no watermarks.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Footer">
+          <div class="footer-col">
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#tools">All PDF tools</a></li>
+              <li><a href="merge-pdf.html">Merge PDF</a></li>
+              <li><a href="split-pdf.html">Split PDF</a></li>
+              <li><a href="index.html#tool-compress-pdf">Compress PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">How it works</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">File handling</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of use</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="about.html#promise">Our promise</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Free tools for everyday documents.</p>
+        <p>Made to run offline in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

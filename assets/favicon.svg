@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MyPDFToolBox">
+  <rect width="64" height="64" rx="15" fill="#4f46e5"/>
+  <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="#ffffff"/>
+  <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="#c7c4ff"/>
+  <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="#a5a1ff"/>
+</svg>
