@@ -131,13 +131,16 @@ mypdftoolbox/
 │   └── …                     # one file per library, plus licences/
 ├── tools/
 │   └── set-site-url.mjs      # rewrites the canonical, og:url and sitemap URLs
-├── tests/                    # cross-browser smoke test, not part of the site
-│   ├── smoke.spec.mjs        # merge, split, compress, images to PDF
+├── tests/                    # cross-browser test suite, not part of the site
+│   ├── flows-a.spec.mjs      # rotate, delete, organize, page numbers, watermark
+│   ├── flows-b.spec.mjs      # merge, split, crop, compress, PDF to JPG
+│   ├── flows-c.spec.mjs      # the six conversions
 │   ├── tools.spec.mjs        # all 16 tool pages load and initialise
-│   ├── helpers.mjs           # shared error watcher
+│   ├── smoke.spec.mjs        # the first four end-to-end flows
+│   ├── helpers.mjs           # error watcher, blob reader, PDF and ZIP checks
 │   ├── serve.mjs             # static server the tests run against
 │   ├── make-fixtures.mjs     # rebuilds the committed sample files
-│   └── fixtures/             # the sample PDFs and PNG used by the tests
+│   └── fixtures/             # sample PDFs, JPGs, .docx, .xlsx and markup
 ├── assets/
 │   └── favicon.svg           # original open-box mark
 └── README.md
@@ -156,36 +159,42 @@ npx serve .
 Then open <http://localhost:8080>. Opening the pages straight from disk mostly works,
 but page previews are more reliable over HTTP — and it is closer to GitHub Pages.
 
-## Smoke tests
+## Tests
 
 `tests/` holds a Playwright suite that runs everything in Chromium, Firefox and
-WebKit, in two parts:
+WebKit, in three parts:
 
+- **`flows-a.spec.mjs`, `flows-b.spec.mjs`, `flows-c.spec.mjs`** run all sixteen
+  tools with a committed sample file: upload it, set the options, click the tool's
+  own button, then read the produced bytes back out of the browser and check them.
+  PDFs are parsed with pdf-lib (page count, page boxes, rotation), JPEGs are
+  checked for their signature, and the .pptx/.docx conversions are opened as ZIPs
+  to confirm their parts and slide count.
 - **`tools.spec.mjs`** opens all sixteen tool pages and checks each one
   initialises: the page answers 200, its heading renders, the shared nav ran,
   every PDF/conversion engine that page needs has parsed with its worker
   configured, and pressing Enter on the dropzone opens the file picker — which is
   only possible if that tool's own script is attached. HTML to PDF has no
   dropzone, so it is checked for its live preview of the sample markup instead.
-- **`smoke.spec.mjs`** runs merge, split, compress and images to PDF end to end.
-  Each test drives the real page, reads the finished file back out of the browser
-  and checks it with pdf-lib, so a pass means that flow produced a valid PDF in
-  that engine — not just that the page loaded.
+- **`smoke.spec.mjs`** keeps the first four end-to-end flows, including PNG (not
+  just JPG) to PDF.
 
 ```bash
 cd tests
 npm install              # once; add the browser engines with: npx playwright install
-npm test                 # all three engines, 60 tests
+npm test                 # all three engines, 108 tests
 npm run test:firefox     # or test:chromium / test:webkit for one engine
 ```
 
 The sample files in `tests/fixtures/` are committed, so a run needs no network
-and no build step. `node make-fixtures.mjs` rebuilds them if they ever need to
-change. The suite serves the site itself with `tests/serve.mjs` on port 4173
-(`SMOKE_PORT` overrides it), and `node_modules/` is ignored by git.
+and no build step: `three-pages.pdf`, `two-pages.pdf`, `one-page.pdf`,
+`image-heavy.pdf`, `photo.png`, `photo-a.jpg`, `photo-b.jpg`, `sample.docx`,
+`sample.xlsx` and `snippet.html`. `node make-fixtures.mjs` rebuilds them (it
+needs the dev dependencies, because the browser encodes the JPEGs). The suite
+serves the site itself with `tests/serve.mjs` on port 4173 (`SMOKE_PORT`
+overrides it), and `node_modules/` is ignored by git.
 
-What it does not cover: the twelve tools that are load-checked only are never
-fed a real file by the suite, and nothing is tested with real Office documents,
+What it does not cover: real-world Office documents (the samples are minimal),
 very large PDFs, phones, or Safari on macOS — WebKit here is Playwright's build
 of the engine, not the Safari app.
 

@@ -1,6 +1,7 @@
 /* Regenerates the sample files in tests/fixtures/.
    The outputs are committed, so the test run needs no build step; run this only
-   when the fixtures themselves need to change:  node make-fixtures.mjs */
+   when the fixtures themselves need to change:  node make-fixtures.mjs
+   Needs the dev dependencies in this folder (playwright, for the JPEG encoder). */
 
 import fs from "node:fs";
 import path from "node:path";
@@ -9,6 +10,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const { PDFDocument, StandardFonts, rgb } = require("../vendor/pdf-lib.min.js");
+const { chromium } = require("@playwright/test");
 
 const OUT = path.join(import.meta.dirname, "fixtures");
 fs.mkdirSync(OUT, { recursive: true });
@@ -72,7 +74,7 @@ async function textPdf(file, pageLabels) {
   const font = await doc.embedFont(StandardFonts.Helvetica);
   for (const label of pageLabels) {
     const page = doc.addPage([595, 842]); // A4
-    page.drawText("MyPDFToolBox smoke test", { x: 64, y: 760, size: 20, font });
+    page.drawText("MyPDFToolBox sample document", { x: 64, y: 760, size: 20, font });
     page.drawText(label, { x: 64, y: 720, size: 14, font });
     page.drawRectangle({ x: 64, y: 400, width: 467, height: 220, color: rgb(0.9, 0.92, 1) });
     page.drawText("A distinctive page so a merge or split result can be told apart.", {
@@ -129,9 +131,93 @@ async function imagePdf(file, pageCount) {
   fs.writeFileSync(path.join(OUT, file), await doc.save());
 }
 
+/* JPEG has no encoder in Node here, so draw the photo on a canvas and let the
+   browser encode it. Two different sizes also prove page-per-image ordering. */
+async function jpegs() {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  const dataUrl = "data:image/png;base64," + photo.toString("base64");
+  const encoded = await page.evaluate(async (url) => {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const out = {};
+    for (const [name, width, height] of [
+      ["photo-a.jpg", 600, 800],
+      ["photo-b.jpg", 800, 600]
+    ]) {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext("2d").drawImage(image, 0, 0, width, height);
+      out[name] = canvas.toDataURL("image/jpeg", 0.85).split(",")[1];
+    }
+    return out;
+  }, dataUrl);
+  await browser.close();
+  for (const [name, base64] of Object.entries(encoded)) {
+    fs.writeFileSync(path.join(OUT, name), Buffer.from(base64, "base64"));
+  }
+}
+
+/* A real .docx and .xlsx, written by the same libraries the site vendors. */
+async function officeFiles() {
+  const docx = require("../vendor/docx.umd.js");
+  const { Document, Packer, Paragraph, TextRun, HeadingLevel } = docx;
+  const doc = new Document({
+    sections: [
+      {
+        children: [
+          new Paragraph({ text: "Quarterly report", heading: HeadingLevel.HEADING_1 }),
+          new Paragraph({
+            children: [
+              new TextRun("This document was converted in the browser by MyPDFToolBox."),
+              new TextRun({ text: " Nothing is uploaded.", bold: true })
+            ]
+          }),
+          new Paragraph("Hosting costs 12 euros. Domain costs 9 euros.")
+        ]
+      }
+    ]
+  });
+  fs.writeFileSync(path.join(OUT, "sample.docx"), await Packer.toBuffer(doc));
+
+  const XLSX = require("../vendor/xlsx.full.min.js");
+  const book = XLSX.utils.book_new();
+  const sheet = XLSX.utils.aoa_to_sheet([
+    ["Item", "Amount"],
+    ["Hosting", 12],
+    ["Domain", 9],
+    ["Total", 21]
+  ]);
+  XLSX.utils.book_append_sheet(book, sheet, "Costs");
+  fs.writeFileSync(path.join(OUT, "sample.xlsx"), XLSX.write(book, { type: "buffer", bookType: "xlsx" }));
+}
+
+/* Short markup for the HTML to PDF tool, which takes a textarea, not a file. */
+fs.writeFileSync(
+  path.join(OUT, "snippet.html"),
+  [
+    "<h1>Quarterly report</h1>",
+    "<p>This PDF was made from pasted HTML.</p>",
+    "<table>",
+    "  <tr><th>Item</th><th>Amount</th></tr>",
+    "  <tr><td>Hosting</td><td>12</td></tr>",
+    "  <tr><td>Domain</td><td>9</td></tr>",
+    "</table>"
+  ].join("\n") + "\n"
+);
+
 await textPdf("two-pages.pdf", ["Sample A - page 1 of 2", "Sample A - page 2 of 2"]);
 await textPdf("one-page.pdf", ["Sample B - page 1 of 1"]);
+await textPdf("three-pages.pdf", [
+  "Sample C - page 1 of 3",
+  "Sample C - page 2 of 3",
+  "Sample C - page 3 of 3"
+]);
 await imagePdf("image-heavy.pdf", 2);
+await jpegs();
+await officeFiles();
 
 for (const file of fs.readdirSync(OUT).sort()) {
   const size = fs.statSync(path.join(OUT, file)).size;
