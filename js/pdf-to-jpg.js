@@ -129,94 +129,18 @@
     }
   }
 
-  /* ---------- ZIP (stored, no compression) ----------
-     JPEGs are already compressed, so a stored archive is smaller to build and
-     needs no extra library: just the local headers, the directory and the end
-     record. Names are ASCII, so no zip64 or extra fields are needed. */
-  var crcTable = null;
-
-  function crc32(bytes) {
-    if (!crcTable) {
-      crcTable = new Uint32Array(256);
-      for (var n = 0; n < 256; n++) {
-        var c = n;
-        for (var k = 0; k < 8; k++) {
-          c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-        }
-        crcTable[n] = c >>> 0;
-      }
+  /* ---------- ZIP ----------
+     Built with JSZip from the CDN. The JPEGs are already compressed, so entries
+     are stored rather than deflated: deflating them only costs time. */
+  function buildZip(files) {
+    if (typeof JSZip === "undefined") {
+      return Promise.reject(new Error("zip-library-missing"));
     }
-    var crc = 0xffffffff;
-    for (var i = 0; i < bytes.length; i++) {
-      crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    var zip = new JSZip();
+    for (var i = 0; i < files.length; i++) {
+      zip.file(files[i].name, files[i].bytes);
     }
-    return (crc ^ 0xffffffff) >>> 0;
-  }
-
-  function zipStored(files) {
-    var encoder = new TextEncoder();
-    var parts = [];
-    var central = [];
-    var offset = 0;
-
-    for (var f = 0; f < files.length; f++) {
-      var file = files[f];
-      var nameBytes = encoder.encode(file.name);
-      var size = file.bytes.length;
-      var crc = crc32(file.bytes);
-
-      var local = new Uint8Array(30 + nameBytes.length);
-      var localView = new DataView(local.buffer);
-      localView.setUint32(0, 0x04034b50, true);
-      localView.setUint16(4, 20, true); /* version needed */
-      localView.setUint16(6, 0x0800, true); /* UTF-8 names */
-      localView.setUint16(8, 0, true); /* stored */
-      localView.setUint16(10, 0, true); /* time */
-      localView.setUint16(12, 0x21, true); /* 1980-01-01 */
-      localView.setUint32(14, crc, true);
-      localView.setUint32(18, size, true);
-      localView.setUint32(22, size, true);
-      localView.setUint16(26, nameBytes.length, true);
-      localView.setUint16(28, 0, true);
-      local.set(nameBytes, 30);
-
-      parts.push(local);
-      parts.push(file.bytes);
-
-      var entry = new Uint8Array(46 + nameBytes.length);
-      var entryView = new DataView(entry.buffer);
-      entryView.setUint32(0, 0x02014b50, true);
-      entryView.setUint16(4, 20, true); /* made by */
-      entryView.setUint16(6, 20, true); /* needed */
-      entryView.setUint16(8, 0x0800, true);
-      entryView.setUint16(10, 0, true); /* stored */
-      entryView.setUint16(12, 0, true);
-      entryView.setUint16(14, 0x21, true);
-      entryView.setUint32(16, crc, true);
-      entryView.setUint32(20, size, true);
-      entryView.setUint32(24, size, true);
-      entryView.setUint16(28, nameBytes.length, true);
-      entryView.setUint32(42, offset, true);
-      entry.set(nameBytes, 46);
-      central.push(entry);
-
-      offset += local.length + size;
-    }
-
-    var centralSize = 0;
-    for (var c = 0; c < central.length; c++) {
-      centralSize += central[c].length;
-    }
-
-    var end = new Uint8Array(22);
-    var endView = new DataView(end.buffer);
-    endView.setUint32(0, 0x06054b50, true);
-    endView.setUint16(8, files.length, true);
-    endView.setUint16(10, files.length, true);
-    endView.setUint32(12, centralSize, true);
-    endView.setUint32(16, offset, true);
-
-    return new Blob(parts.concat(central, [end]), { type: "application/zip" });
+    return zip.generateAsync({ type: "blob", compression: "STORE" });
   }
 
   /* ---------- Document ---------- */
@@ -412,7 +336,7 @@
       }
 
       setProgress(92, "Building the ZIP…");
-      var zip = zipStored(files);
+      var zip = await buildZip(files);
 
       downloadBtn.href = URL.createObjectURL(zip);
       urls.push(downloadBtn.href);
@@ -452,7 +376,11 @@
       setProgress(100, "Done");
       result.hidden = false;
     } catch (err) {
-      setError("This PDF could not be converted. It may use features pdf.js cannot render. Try another file.");
+      if (err && err.message === "zip-library-missing") {
+        setError("The ZIP library could not be loaded. Check your connection, reload the page, then try again.");
+      } else {
+        setError("This PDF could not be converted. It may use features pdf.js cannot render. Try another file.");
+      }
     } finally {
       state.busy = false;
       showProgress(false);

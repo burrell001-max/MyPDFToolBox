@@ -27,8 +27,14 @@ Built for GitHub Pages: plain HTML, one stylesheet, and small vanilla-JS files.
 All eleven tools on the home page now work and are clickable; no card is marked
 *Coming soon*. Compress PDF is deliberately candid in its UI: it redraws each page as a
 JPEG (so text stops being selectable) and skips the download when the result would be
-bigger than the original. The ZIP for PDF to JPG is written by `js/pdf-to-jpg.js`
-itself (stored entries, no compression), so no extra library is loaded.
+bigger than the original. PDF to JPG packs its JPEGs into a ZIP with **JSZip** from
+the CDN, storing the entries instead of deflating them (they are already JPEG).
+
+The Convert PDF menu now holds just the two working conversions, in one short
+column: JPG to PDF and PDF to JPG. The office formats (Word, PowerPoint, Excel,
+HTML, PDF to Word, PDF to PowerPoint, PDF to Excel, PDF to PDF/A) are parked as
+comments in the `CONVERT` object in `js/nav.js`; they never had home-page cards or
+sitemap entries. Uncommenting a line brings the menu item back.
 
 ## Pages
 
@@ -91,7 +97,7 @@ mypdftoolbox/
 │   ├── page-numbers.js       # position, start number and font size
 │   ├── watermark.js          # text, position and opacity
 │   ├── jpg-to-pdf.js         # image rows, reorder, one page per image
-│   ├── pdf-to-jpg.js         # page rendering, JPEG encoding, ZIP writer
+│   ├── pdf-to-jpg.js         # page rendering, JPEG encoding, JSZip packaging
 │   ├── crop-pdf.js           # margin trimming with rotation-aware boxes
 │   └── compress-pdf.js       # page re-rendering and the size comparison
 ├── assets/

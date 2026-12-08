@@ -403,6 +403,18 @@ html[data-theme="dark"] .nav-dd-panel {
   gap: 1.4rem;
 }
 
+/* Short menu: one item per heading, stacked in a single column. */
+.nav-dd-panel--compact {
+  width: 252px;
+  padding: 0.85rem;
+}
+
+.dd-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
 .dd-mega {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
