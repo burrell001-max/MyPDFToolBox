@@ -1,0 +1,16 @@
+{
+  "name": "mypdftoolbox-smoke-tests",
+  "private": true,
+  "type": "module",
+  "description": "Cross-browser smoke test for the MyPDFToolBox tool pages",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "fixtures": "node make-fixtures.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

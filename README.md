@@ -131,6 +131,11 @@ mypdftoolbox/
 │   └── …                     # one file per library, plus licences/
 ├── tools/
 │   └── set-site-url.mjs      # rewrites the canonical, og:url and sitemap URLs
+├── tests/                    # cross-browser smoke test, not part of the site
+│   ├── smoke.spec.mjs        # merge, split, compress, images to PDF
+│   ├── serve.mjs             # static server the tests run against
+│   ├── make-fixtures.mjs     # rebuilds the committed sample files
+│   └── fixtures/             # the sample PDFs and PNG used by the tests
 ├── assets/
 │   └── favicon.svg           # original open-box mark
 └── README.md
@@ -148,6 +153,30 @@ npx serve .
 
 Then open <http://localhost:8080>. Opening the pages straight from disk mostly works,
 but page previews are more reliable over HTTP — and it is closer to GitHub Pages.
+
+## Smoke tests
+
+`tests/` holds a small Playwright suite that runs merge, split, compress and
+images to PDF in Chromium, Firefox and WebKit. Each test drives the real page,
+reads the finished file back out of the browser and checks it with pdf-lib, so a
+pass means that flow produced a valid PDF in that engine — not just that the page
+loaded.
+
+```bash
+cd tests
+npm install              # once; add the browser engines with: npx playwright install
+npm test                 # all three engines, 12 tests
+npm run test:firefox     # or test:chromium / test:webkit for one engine
+```
+
+The sample files in `tests/fixtures/` are committed, so a run needs no network
+and no build step. `node make-fixtures.mjs` rebuilds them if they ever need to
+change. The suite serves the site itself with `tests/serve.mjs` on port 4173
+(`SMOKE_PORT` overrides it), and `node_modules/` is ignored by git.
+
+What it does not cover: the other twelve tools, real Office files, very large
+documents, phones, or Safari on macOS — WebKit here is Playwright's build of
+the engine, not the Safari app.
 
 ## Deploy to GitHub Pages
 
