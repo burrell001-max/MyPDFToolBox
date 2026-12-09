@@ -7,7 +7,7 @@
 // Sitemap: line in robots.txt. Run it with a URL argument to override:
 //   node tools/set-site-url.mjs https://example.com/
 // ---------------------------------------------------------------------------
-const SITE_URL = "https://YOURDOMAIN.com/";
+const SITE_URL = "https://YOUR-REAL-DOMAIN.com/";
 
 // Pages that carry their own canonical/og:url. index.html maps to SITE_URL itself.
 const PAGES = [

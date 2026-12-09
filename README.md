@@ -242,9 +242,9 @@ This folder is self-contained and has no build step:
 3. The domain in `CNAME` is the address GitHub Pages serves, and it sets the custom
    domain in the repository settings at the same time.
 
-The site is published at <https://YOURDOMAIN.com/> from `main` / root. The root of
+The site is published at <https://YOUR-REAL-DOMAIN.com/> from `main` / root. The root of
 the domain serves `index.html`, and every language is a folder below it, such as
-<https://YOURDOMAIN.com/es/>.
+<https://YOUR-REAL-DOMAIN.com/es/>.
 
 ### DNS records for the domain
 
@@ -260,7 +260,7 @@ repository:
 | CNAME | `www` | `burrell001-max.github.io` |
 
 After the records resolve, set **Settings → Pages → Custom domain** to
-`YOURDOMAIN.com` and tick **Enforce HTTPS**. The old github.io address is
+`YOUR-REAL-DOMAIN.com` and tick **Enforce HTTPS**. The old github.io address is
 redirected: GitHub redirects the whole site, and `js/nav.js` also sends a page
 that is still served from `github.io` to its canonical address.
 
