@@ -110,7 +110,7 @@ function setDocumentHead(html, page, code) {
   const ownUrl = SITE + (code === "en" ? "" : code + "/") + page;
 
   /* Clear the tags this script owns, so a rebuild never stacks duplicates. */
-  html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?/g, "");
+  html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\r?\n?/g, "");
 
   html = html.replace(/<html[^>]*>/, (tag) => {
     const rest = tag
@@ -173,7 +173,7 @@ const translatedCodes = LIVE.filter((language) => language.code !== "en").map((l
 /* Drop every entry that points into a language folder, including one that was
    built before and is switched off now, so a stale address cannot stay listed. */
 sitemap = sitemap.replace(
-  /[ \t]*<url>\s*<loc>[^<]*\/[a-z]{2}(?:-[a-z]{2})?\/[^<]*<\/loc>[\s\S]*?<\/url>\n?/g,
+  /[ \t]*<url>\s*<loc>[^<]*\/[a-z]{2}(?:-[a-z]{2})?\/[^<]*<\/loc>[\s\S]*?<\/url>\r?\n?/g,
   ""
 );
 
