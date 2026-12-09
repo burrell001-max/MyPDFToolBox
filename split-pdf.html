@@ -73,11 +73,6 @@
         <p class="page-sub">Pull the pages you need into a fresh document, or save every page as its own file. The PDF is read in this tab and never uploaded.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -183,10 +178,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Split PDF tool</h2>
+        <p class="tool-intro">Long documents often carry pages that a reader does not need: a cover sheet, an appendix, a run of blank scans at the end. Split PDF copies the pages you name into a new, smaller file.</p>
+        <p>You describe the pages the way you would say them out loud, for example 1-3, 5. The tool takes exactly those pages, in that order, and leaves the original document whole.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Add the PDF you want to cut down. Its page count appears under the file name.</li>
+              <li>Type the pages you need in the range box. Commas separate groups, so 1, 4-6, 9 also works.</li>
+              <li>Read the result line before you press anything: it says how many pages will come out.</li>
+              <li>Press Split PDF and download the new document.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>Typing a range is quicker to trust than clicking through thumbnails. Four to nine is unambiguous, and the tool refuses a number that sits outside the document instead of quietly building an empty file.</p>
+            <p>Because pages are copied and not moved, one source can be split several times in a row. A chapter-by-chapter job becomes three splits on the same open file rather than three visits back to the original.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Can I pick pages that are not next to each other?</summary>
+            <p>Yes. Write them as a list, such as 1, 4, 9-12. The pages come out in the order you typed.</p>
+          </details>
+          <details>
+            <summary>What if I type a page number that does not exist?</summary>
+            <p>The tool stops and tells you which number is outside the document. Nothing is built from a range that does not make sense.</p>
+          </details>
+          <details>
+            <summary>Does splitting remove pages from the original?</summary>
+            <p>No. It writes a new file that holds your chosen pages. The source keeps every page and stays unchanged.</p>
+          </details>
+          <details>
+            <summary>Can I get one file for each page?</summary>
+            <p>This page builds one PDF from one range. For a page-by-page set, split the same document again with a single number each time.</p>
+          </details>
+          <details>
+            <summary>Does it work on a scanned PDF?</summary>
+            <p>Yes. Splitting copies whole pages, so a scan with no text layer is handled like any other page. Nothing is read from the text.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The file is read, the chosen pages are copied, and the new PDF is handed to you from the memory of this tab. There is no upload step and no stored copy. Very large files are stopped at the door: over 100 MB is refused, and over 25 MB shows a warning before the work starts.</p>
+        </div>
+      </section>
     </div>
   </main>
 

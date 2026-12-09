@@ -74,11 +74,6 @@
         <p class="page-sub">Best for simple spreadsheets. One table is printed per sheet; merged cells, charts, colours and very wide columns may change.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -159,10 +154,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Excel to PDF tool</h2>
+        <p class="tool-intro">Excel to PDF turns a spreadsheet into a PDF table you can print or share. It reads .xlsx, .xls and .csv files and puts each sheet on a page of its own, laid out sideways on A4.</p>
+        <p>The pages are drawn as real tables, not as pictures of tables. That keeps the numbers sharp at any zoom and the file small enough to email.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Drop a workbook on the page, or pick a .xlsx, .xls or .csv file.</li>
+              <li>Check the sheet list. Every sheet in the file is included, in the order it appears.</li>
+              <li>Click Convert to PDF. Each sheet becomes one A4 landscape page.</li>
+              <li>Download the PDF and look at the widest sheet first.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>A spreadsheet is a working tool, not a report. Send the file itself and the reader sees gridlines, hidden columns and cells that are wider than they look. A PDF shows the numbers as a clean table that looks the same on every device.</p>
+            <p>It also keeps the workbook to yourself, because the file is read in the browser and only the finished PDF leaves your device. For the other direction, use <a href="pdf-to-word.html">PDF to Word</a> on a PDF that holds a text layer.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Do formulas appear as formulas?</summary>
+            <p>No. A cell with a formula shows the last result the spreadsheet saved, which is the number you already see in the cell. The formula text itself is not printed.</p>
+          </details>
+          <details>
+            <summary>How are merged cells handled?</summary>
+            <p>A merged heading is printed once, across the width of the join, instead of being repeated in each empty column. The rest of the cells keep their own place in the table.</p>
+          </details>
+          <details>
+            <summary>My sheet is cut off on the right. Why?</summary>
+            <p>A4 landscape has a fixed width, and a sheet with many columns cannot fit at a readable size. Remove empty columns, split the sheet in two, or convert that sheet on its own.</p>
+          </details>
+          <details>
+            <summary>Can I convert only one sheet?</summary>
+            <p>Every sheet in the file is included, one page each. To get a single sheet, copy it into a new workbook and convert that file instead.</p>
+          </details>
+          <details>
+            <summary>What about a .csv file?</summary>
+            <p>A .csv converts like a one-sheet workbook, with the first row treated as the header. Save it as .xlsx first if you need more than one sheet.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The workbook is opened and laid out inside this tab, and nothing is sent anywhere. Nothing is saved once the page is closed. A workbook over 25 MB warns you before it starts, and one over 100 MB is refused, since the whole file has to sit in the memory of the browser.</p>
+        </div>
+      </section>
     </div>
   </main>
 

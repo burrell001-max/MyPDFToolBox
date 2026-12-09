@@ -77,11 +77,6 @@
         <strong>How this works, honestly.</strong> The pages are redrawn as JPEG images, so the new file is usually much smaller for scans, photos and image-heavy documents. Because the text becomes part of that image, it is no longer selectable or searchable. A PDF that is already just text often gets <em>bigger</em> this way — if that happens here, nothing is downloaded and you will see both sizes.
       </p>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -177,10 +172,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Compress PDF tool</h2>
+        <p class="tool-intro">A PDF full of photographed pages can be many times larger than it needs to be. Compress PDF redraws each page as a JPEG at a quality you pick, then packs those pictures back into a PDF.</p>
+        <p>It suits scans, phone photos of paper and exported slide decks. A file that is mostly typed text usually grows, and the tool says so rather than handing you a worse file.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Add the PDF and check the page count and the current size.</li>
+              <li>Pick a quality: Light, Balanced or Smallest. Smallest gives the biggest reduction.</li>
+              <li>Press Compress PDF. Each page is drawn again, so a long file takes a moment.</li>
+              <li>Read the result line. When the file is smaller you get a download; when it is not, the original is kept.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>The trade is easy to picture: a smaller file looks softer. On a scanned letter, the middle setting keeps the words clear. On a photo of a whiteboard, the strongest setting is often good enough and saves the most space.</p>
+            <p>Some documents should not be compressed at all. When a page is only text and fine lines, drawing it as a picture adds weight instead of removing it. This tool measures both sizes and tells you when the result is worse, so you can keep the file you started with.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Why did my file get bigger?</summary>
+            <p>Every page became a picture. Pictures cost more space than text, so a text-heavy document grows. The tool shows the two sizes and does not offer that file for download.</p>
+          </details>
+          <details>
+            <summary>Will the text stay selectable?</summary>
+            <p>No. The pages in the result are images, so text can no longer be searched, copied or read aloud by a screen reader.</p>
+          </details>
+          <details>
+            <summary>Which setting should I start with?</summary>
+            <p>Balanced, for a normal mix of scans and print. Move to Light when small print must stay crisp, and to Smallest when the file has to fit a fixed upload limit.</p>
+          </details>
+          <details>
+            <summary>Can I compress only a few pages?</summary>
+            <p>The whole document is redrawn at one quality. To leave pages untouched, take them out first with <a href="split-pdf.html">Split PDF</a> and work on the part that needs it.</p>
+          </details>
+          <details>
+            <summary>Is the result still a normal PDF?</summary>
+            <p>Yes. It opens in any reader, keeps the page count, and each page keeps its size and orientation.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The document is read, drawn and saved again inside this tab. Nothing goes to a server and no copy is kept after you close the page. A file over 100 MB is refused before it is opened; one over 25 MB warns you first that the work can take a while.</p>
+        </div>
+      </section>
     </div>
   </main>
 

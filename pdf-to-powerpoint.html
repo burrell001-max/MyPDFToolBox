@@ -78,11 +78,6 @@
         <strong>How this works, honestly.</strong> Every page is drawn as a JPEG and placed on its own slide, sized to match the page. The deck looks like the PDF, but nothing inside a slide is text you can retype — this is a presentable copy, not an editable outline.
       </p>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -175,10 +170,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the PDF to PowerPoint tool</h2>
+        <p class="tool-intro">PDF to PowerPoint puts each page of your PDF on a slide of its own. Open the .pptx in PowerPoint, Keynote or LibreOffice Impress and you have a deck you can show, print or hand in. The page is copied as a picture rather than rebuilt from slide shapes.</p>
+        <p>That choice is deliberate. A PDF page can hold anything its design needs, and slide shapes rarely match it. By drawing the page at 150 DPI, the slide keeps the margins, the type and the colours you saw in the PDF.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Add a PDF with the box, or drag the file onto the page.</li>
+              <li>Check the page count on the document row. One page becomes one slide.</li>
+              <li>Click Convert to PowerPoint and leave the tab open while the pages are drawn.</li>
+              <li>Download the .pptx and open it in your presentation app.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>A printed report often has to go on a screen. Rebuilding twenty pages by hand takes an afternoon; this turns them into a deck in one step, and the words still read exactly as they do in the source.</p>
+            <p>It also works when the PDF is a scan, because the tool copies pictures and never needs a text layer. That is the main difference from <a href="pdf-to-word.html">PDF to Word</a>, which needs real text before it can do anything.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Can I edit the words on a slide?</summary>
+            <p>No. Each slide holds one image of the page. You can move, resize, crop or replace that image, and add your own text boxes on top, but the original words are pixels rather than text.</p>
+          </details>
+          <details>
+            <summary>Why is the .pptx file larger than the PDF?</summary>
+            <p>Every page is stored as a separate picture at 150 DPI, and pictures take more room than the compressed pages inside a PDF. A long, scan-heavy file makes a large deck.</p>
+          </details>
+          <details>
+            <summary>Will the slide size suit my screen?</summary>
+            <p>The deck takes the shape of the pages, so a portrait page stays portrait. Change the slide size in your presentation app if the room needs a widescreen shape.</p>
+          </details>
+          <details>
+            <summary>How long does a long document take?</summary>
+            <p>Roughly a second a page on a laptop, and longer on a phone. Fifty pages are fine. Keep the tab in front until the download link appears.</p>
+          </details>
+          <details>
+            <summary>Does a scanned PDF work?</summary>
+            <p>Yes. Nothing is read as text, so a scan converts as well as a digital PDF, and sometimes better, because the slide is a faithful copy of the page.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Your PDF is opened in this tab and is not sent anywhere. The pages are drawn to images in memory and the download is built from them. Nothing is kept after you leave the page. A file over 25 MB warns you before it starts, and one over 100 MB is refused.</p>
+        </div>
+      </section>
     </div>
   </main>
 

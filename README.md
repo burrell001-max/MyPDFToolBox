@@ -40,17 +40,20 @@ their title, because each approximates something a desktop suite does exactly:
 slides are page images, Word and HTML output is rasterised, spreadsheets lose merged
 cells and colours, and PDF to Word only ever sees the text layer.
 
-The Convert PDF menu holds the seven working conversions in two columns. Three
-formats that are not built (PowerPoint to PDF, PDF to Excel, PDF to PDF/A) are
-parked as comments in the `CONVERT` object in `js/nav.js`; they have no home-page
-cards and no sitemap entries. Uncommenting a line brings the menu item back.
+The Convert PDF menu holds the seven working conversions in two columns. Every
+format that is not built yet is parked as a comment in `js/nav.js`: PowerPoint to
+PDF, PDF to Excel and PDF to PDF/A in `CONVERT`; Repair PDF, OCR PDF and Edit PDF in
+`ALL_TOOLS`; and the whole Security group (Protect, Unlock, Sign, Redact). None of
+them has a home-page card or a sitemap entry, and the menu draws one column per
+group, so a parked group leaves no gap. Uncommenting a line, or the Security block,
+brings the item back.
 
 ## Pages
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Hero, category filters, 16-tool grid |
-| `merge-pdf.html` | Merge tool, with ad placeholders above and below |
+| `index.html` | Hero, intro paragraph, category filters, 16-tool grid, Why section |
+| `merge-pdf.html` | Merge tool, then the written section |
 | `split-pdf.html` | Split tool (same layout) |
 | `rotate-pdf.html` | Rotate tool (same layout) |
 | `delete-pages.html` | Delete pages tool (same layout) |
@@ -66,6 +69,14 @@ cards and no sitemap entries. Uncommenting a line brings the menu item back.
 | `excel-to-pdf.html` | Sheets to PDF tables, via SheetJS + jsPDF-AutoTable |
 | `pdf-to-word.html` | PDF text to .docx, via the docx library |
 | `html-to-pdf.html` | Pasted HTML, previewed and printed to PDF |
+
+Every tool page ends with a written section below the tool: a short intro, "How to
+use it", "Why use this tool", five questions, and a privacy note. The text is
+written for that one tool, in `section.tool-info` with the classes `tool-intro`,
+`info-columns`, `info-steps`, `faq` and `privacy-note`; the styles are in
+`css/styles.css`. Keep it that way when a tool changes: the answer must match what
+the tool really does. There are no advertising boxes on any page — the layout is
+the tool, then the reading.
 | `about.html` | How it works, FAQ, promise |
 | `contact.html` | How to report a bug or request a tool |
 | `privacy.html` | Privacy policy and file-handling details |

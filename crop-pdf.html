@@ -73,11 +73,6 @@
         <p class="page-sub">Trim scanner edges and wide margins from every page. Set how much to cut from each side and check the dashed box on the previews before you save.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -179,10 +174,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Crop PDF tool</h2>
+        <p class="tool-intro">Crop PDF trims the border around the pages of a document. You give a margin in millimetres for each side, and the tool makes the page smaller by that amount. The words and pictures stay where they are, so the same page appears, just closer to the edge.</p>
+        <p>Scanners often leave a dark strip along one side, and a photo of paper brings in the desk behind it. Removing that edge gives a cleaner page to read and a smaller sheet to print. The frames on the page previews show the result before you download anything. If a frame cuts into the text, lower the number and check again.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Drop a PDF on the page, or choose one from your device. Each page appears as a preview with a frame drawn on it.</li>
+              <li>Type the millimetres to remove from the top, right, bottom and left side.</li>
+              <li>Look at the frames. The part inside a frame is what the page will keep.</li>
+              <li>Click Crop PDF, then download the new file.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>A crop here is a page-level change, not a picture edit. The tool rewrites the page box, so the new size holds in every reader and the border does not return when someone else prints the file.</p>
+            <p>It suits a scan with a wide rim, a screenshot that holds one column and a lot of empty space, or a two-up scan that leaves a blank half. When a page needs a different order as well, <a href="organize-pdf.html">Organize PDF</a> does that part.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Does cropping delete what sits outside the frame?</summary>
+            <p>No. It changes the page box, so the content outside it is hidden, not removed. Do not use a crop to hide private text. Delete that page, or use a proper redaction tool when you have one.</p>
+          </details>
+          <details>
+            <summary>Will every page get the same margin?</summary>
+            <p>Yes. The four numbers apply to every page in the document, which keeps a stack of scans looking even.</p>
+          </details>
+          <details>
+            <summary>Can I add a white margin instead of removing one?</summary>
+            <p>No. This tool only takes space away. To add a border, print onto larger paper.</p>
+          </details>
+          <details>
+            <summary>Are my measurements exact?</summary>
+            <p>They are close. The tool converts millimetres to points, the unit a PDF uses. A printer can differ by a millimetre or two.</p>
+          </details>
+          <details>
+            <summary>Does the text change when I crop?</summary>
+            <p>No. The text and images are untouched. Only the visible area of each page becomes smaller.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Your PDF is opened in this tab and the new file is built in memory. Nothing is sent to a server and nothing is stored, so the download only exists while the page stays open. A file over 25 MB shows a warning that the work can be slow; a file over 100 MB is refused.</p>
+        </div>
+      </section>
     </div>
   </main>
 

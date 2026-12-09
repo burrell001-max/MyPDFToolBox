@@ -73,11 +73,6 @@
         <p class="page-sub">Pick where the numbers sit, which number to start from and how big they are. The PDF is numbered in this tab and never uploaded.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -194,10 +189,57 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Page Numbers tool</h2>
+        <p class="tool-intro">A stack of printed sheets without numbers is hard to keep together. Page Numbers writes a number on every page in the spot you pick, so a reader can find sheet twelve of a handout without counting from the front.</p>
+        <p>You choose where the number sits, which number to begin with and how large the text should be. The numbers are drawn over the existing page, and everything else on the page is left as it was.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Add the PDF you want to number.</li>
+              <li>Choose one of the six places: bottom or top, and left, centre or right.</li>
+              <li>Set the number to start from, between 0 and 9999, and a text size between 8 and 36 pt.</li>
+              <li>Look at the previews to see that the number sits clear of the text.</li>
+              <li>Run the tool and download the file. The result line shows the range that was used, such as 7–9.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>Adding numbers after a document is finished is easier than editing the program that made it, and it works even when the file came from someone else.</p>
+            <p>A start number other than one matters when the file is only a part of a larger set. A chapter that carries on from page 7 should not restart at 1, and the count here can begin wherever the last part ended.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Which font do the numbers use?</summary>
+            <p>Helvetica, in a neutral dark grey, so the numbers look like part of the document rather than a sticker on top of it.</p>
+          </details>
+          <details>
+            <summary>Can I number only part of a long file?</summary>
+            <p>The tool numbers every page it is given. To stamp only a section, cut that part out first with <a href="split-pdf.html">Split PDF</a>, number it, then merge the parts again.</p>
+          </details>
+          <details>
+            <summary>Will the numbers hide my text?</summary>
+            <p>They are drawn near the page edge, on top of the page. If a page already fills that space, choose another of the six positions or move to a smaller size.</p>
+          </details>
+          <details>
+            <summary>Are the numbers sharp when I zoom in?</summary>
+            <p>Yes. They are written into the page as text, not pasted in as a picture, so they stay clean at any zoom level and can be selected in a PDF reader.</p>
+          </details>
+          <details>
+            <summary>Can two different files start from the same number?</summary>
+            <p>Yes. The start number is a setting on each run, so every file is free to begin at 1, at 40 or anywhere else you choose.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The pages are read, stamped and saved again in this tab. Your file is never uploaded, never copied to a server and never kept after the tab is closed. A file over 100 MB is turned away before it is opened, and one over 25 MB shows a note that drawing every page may take a while.</p>
+        </div>
+      </section>
     </div>
   </main>
 

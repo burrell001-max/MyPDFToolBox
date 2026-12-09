@@ -73,11 +73,6 @@
         <p class="page-sub">Drop your PDFs below, put them in the order you want, and download one combined document. The work happens in this tab — your files are never uploaded.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -151,10 +146,57 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Merge PDF tool</h2>
+        <p class="tool-intro">Two documents that belong together often arrive as separate files. This tool puts them back into one PDF: you add the files, set the order, and press Merge PDF.</p>
+        <p>The pages are copied into a new document in the sequence you see on screen. Nothing is rearranged for you and nothing is guessed. The result opens in any reader, and your source files stay as they were.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Drop your PDFs on the page, or click the box to choose them from your device.</li>
+              <li>Check the list: every file shows its name, its size and how many pages it holds.</li>
+              <li>Move a file with the up and down buttons until the order reads correctly.</li>
+              <li>Remove a file with the cross button if you picked it by mistake.</li>
+              <li>Press Merge PDF, then download the single document that appears.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>A contract with its annexes, a stack of invoices for the bookkeeper, a set of drawings that must travel as one file: all of these start as separate documents and end as one. Joining them here does not touch the parts.</p>
+            <p>The order is visible before you commit to it. Each row shows a page count, so a long annex that was meant to be last is easy to spot before the file goes out. Moving a whole document is one click, not a page-by-page drag.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Does merging change my original files?</summary>
+            <p>No. The tool reads each file and writes a fresh PDF. The documents on your disk are not modified or replaced.</p>
+          </details>
+          <details>
+            <summary>Will bookmarks and form fields come across?</summary>
+            <p>No. The pages are copied, so links, form fields, attachments and digital signatures do not travel with them. Text, images and page size do stay as they were.</p>
+          </details>
+          <details>
+            <summary>Can I merge files with different page sizes?</summary>
+            <p>Yes. Every page keeps its own size and orientation, so an A4 letter and a wide drawing can sit next to each other in the same document.</p>
+          </details>
+          <details>
+            <summary>What happens if I add a file that is not a PDF?</summary>
+            <p>It is refused with a message and left out of the list. Only .pdf files are accepted on this page.</p>
+          </details>
+          <details>
+            <summary>Is there a limit on the size of a file?</summary>
+            <p>A file over 100 MB is refused before it is read, because a browser tab cannot hold it safely. A file over 25 MB is added with a warning that the merge may take a while.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Your files are opened, merged and written again inside this browser tab. Nothing is sent to a server, because this page has no server behind it. No copy is stored, and closing or reloading the tab clears the work. The size check also runs on your device: files over 100 MB are turned away and files over 25 MB show a warning.</p>
+        </div>
+      </section>
     </div>
   </main>
 

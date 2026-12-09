@@ -74,11 +74,6 @@
         <p class="page-sub">Best for simple documents. Complex layouts, custom fonts and floating images may shift; .doc files must be saved as .docx first.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -160,10 +155,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Word to PDF tool</h2>
+        <p class="tool-intro">Word to PDF turns a .docx document into a PDF you can send to anyone. The file is read in your browser, laid out in a preview, and then printed to a PDF page by page. Nothing is installed and nothing is uploaded.</p>
+        <p>Headings, paragraphs, bulleted and numbered lists, tables and pictures are kept, because the preview shows them the way a web page would. Read the preview before you convert: it is what gets printed.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Choose a .docx file. An older .doc file is refused, so open it in Word, use Save As and pick .docx first.</li>
+              <li>Look over the preview. Anything missing there will be missing from the PDF.</li>
+              <li>Click Convert to PDF and wait for the download link.</li>
+              <li>Save the PDF and check the last page, where layout changes usually show up.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>A PDF keeps its shape when it travels. The same .docx can look different on another computer, in another version of Word, or with a font the reader does not own. A PDF does not depend on what the reader has installed.</p>
+            <p>This suits invoices, letters, forms and short reports that must arrive as a fixed document. It works from the file alone, so there is no account to create and no waiting for an email.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Can I select the text in the finished PDF?</summary>
+            <p>No. Each page is printed as a picture, the same way a browser prints a page. The result looks right and cannot be edited, which is usually what you want from a finished document.</p>
+          </details>
+          <details>
+            <summary>Why was my .doc file refused?</summary>
+            <p>The tool reads the newer .docx format only. Open the file in Word, choose Save As, select Word Document (.docx) and try again. The message on the page says this when it happens.</p>
+          </details>
+          <details>
+            <summary>What can go wrong with the layout?</summary>
+            <p>Text boxes, newsletter columns, headers and exact fonts often do not survive, because the preview is a web page and not Word. Simple documents with headings, lists and tables come through well.</p>
+          </details>
+          <details>
+            <summary>How many pages can it take?</summary>
+            <p>As many as the browser can hold. A file over 25 MB shows a warning and one over 100 MB is refused. A very long document is easier to handle in chapters.</p>
+          </details>
+          <details>
+            <summary>Does the .docx get uploaded anywhere?</summary>
+            <p>No. The file is read in your tab and the PDF is built there too. If you turn off the network after the page has loaded, the tool still works.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The .docx stays in this browser tab from start to finish. There is no server step, so no copy of your document is made or stored. Large files are held to what the tab can manage: a warning over 25 MB, and a refusal over 100 MB.</p>
+        </div>
+      </section>
     </div>
   </main>
 

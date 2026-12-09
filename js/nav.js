@@ -179,9 +179,11 @@
       {
         title: "Optimize",
         items: [
-          { title: "Compress PDF", icon: "compress", href: "compress-pdf.html" },
-          { title: "Repair PDF", icon: "repair", soon: true },
-          { title: "OCR PDF", icon: "scan", soon: true }
+          { title: "Compress PDF", icon: "compress", href: "compress-pdf.html" }
+          /* Not built yet. To restore, uncomment these lines (keep the comma):
+          , { title: "Repair PDF", icon: "repair", soon: true }
+          , { title: "OCR PDF", icon: "scan", soon: true }
+          */
         ]
       },
       {
@@ -189,10 +191,15 @@
         items: [
           { title: "Page Numbers", icon: "numbers", href: "page-numbers.html" },
           { title: "Watermark", icon: "watermark", href: "watermark.html" },
-          { title: "Crop PDF", icon: "crop", href: "crop-pdf.html" },
-          { title: "Edit PDF", icon: "pencil", soon: true }
+          { title: "Crop PDF", icon: "crop", href: "crop-pdf.html" }
+          /* Not built yet. To restore, uncomment this line (keep the comma):
+          , { title: "Edit PDF", icon: "pencil", soon: true }
+          */
         ]
-      },
+      }
+      /* The whole Security group is not built yet, so it is parked here while
+         there is nothing in it to show. To restore it, uncomment this block:
+      ,
       {
         title: "Security",
         items: [
@@ -202,6 +209,7 @@
           { title: "Redact PDF", icon: "redact", soon: true }
         ]
       }
+      */
     ]
   };
 

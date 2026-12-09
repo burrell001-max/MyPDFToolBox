@@ -78,11 +78,6 @@
         <strong>How this works, honestly.</strong> pdf.js reads the text the PDF already contains, groups it into lines and paragraphs, and writes a new .docx with the <em>docx</em> library. Headings are guessed from font size, so they can come out wrong; page positions, multi-column layouts, tables and images are not rebuilt. A scan with no text layer produces an empty document — that is reported instead of failing.
       </p>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -164,10 +159,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the PDF to Word tool</h2>
+        <p class="tool-intro">PDF to Word copies the words out of a PDF and writes them into a new .docx file. Open that file in Word, Google Docs or LibreOffice and you can edit the text, quote it in a report, or use it as the base for a new document. The tool copies text only.</p>
+        <p>It works from the text layer that the PDF already holds. Each line becomes a paragraph, and each new page starts after a page break, so the order of the document stays the same. Lines that stand out from the body text are marked as headings.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Drop your PDF on the page, or click the box to pick a file.</li>
+              <li>Wait for the page count. The file is read on your device, so long documents take a few seconds.</li>
+              <li>Click Convert to Word and watch the progress bar as the pages are read.</li>
+              <li>Download the .docx and open it in your word processor.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>Typing out a page by hand is slow and easy to get wrong. If you need a quotation, a list of names or a few paragraphs from a report, this tool gives you the exact words in a file you can edit.</p>
+            <p>It also tells you the truth about what it found. When a PDF is a scan there is no text layer to copy, so the tool says so and creates nothing, instead of handing you an empty document.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Will the converted file look like the original?</summary>
+            <p>No. The words and their order stay, but the design does not. Margins, columns, colours and images are dropped, because the tool writes plain paragraphs. Apply your own styles in Word afterwards.</p>
+          </details>
+          <details>
+            <summary>Why did I get no file?</summary>
+            <p>The PDF probably has no text layer. That happens with scans and with pages saved as pictures. The result line says how many pages had no text, and no download is offered.</p>
+          </details>
+          <details>
+            <summary>Do tables and pictures come through?</summary>
+            <p>No. A table is read as separate lines of text, and a picture is skipped, because the whole output is text. Keep the PDF as your reference copy if you need the shapes as well.</p>
+          </details>
+          <details>
+            <summary>How does the tool choose headings?</summary>
+            <p>It compares each line with the common size of the body text. Lines that stand out become level one or level two headings. Check them in Word, where a stray heading takes a second to restyle.</p>
+          </details>
+          <details>
+            <summary>Is there a limit on the file size?</summary>
+            <p>Only what the browser can hold. A file over 25 MB shows a warning, and one over 100 MB is refused before it is read.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The file is opened and read inside this tab. Nothing is sent to a server and nothing is kept after you close the page. Files over 25 MB warn you first, and files over 100 MB are refused, because the whole document must fit in the memory of the tab.</p>
+        </div>
+      </section>
     </div>
   </main>
 

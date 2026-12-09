@@ -74,11 +74,6 @@
         <p class="page-sub">Best for simple markup. Scripts are stripped, external images and webfonts may not load, and long pages are split by content rather than by print rules.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <section class="file-panel" aria-labelledby="editor-title">
           <div class="file-panel-head">
@@ -138,10 +133,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the HTML to PDF tool</h2>
+        <p class="tool-intro">HTML to PDF turns markup that you paste into a printable A4 document. The preview below the box updates as you type, and that same preview is what gets printed when you press the button.</p>
+        <p>Sometimes a system shows you a report or an invoice as markup and gives you no print button. Copy the markup, paste it here, and you have a file you can keep, sign or attach to an email.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Paste your HTML into the box. Headings, paragraphs, lists and tables are the usual pieces.</li>
+              <li>Read the preview. Fix a broken tag or a missing closing element there before you go on.</li>
+              <li>Click Convert to PDF. The page is laid out again at A4 width and printed.</li>
+              <li>Download the file and open it once to check the page breaks.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>You keep control of the markup. Whatever is in the box is what is printed, with no menu bars, adverts or page furniture from another site added on top. A table that runs past the foot of a sheet continues on the next one.</p>
+            <p>Styling that you write inside the pasted text, in a style block or an inline attribute, is kept. Scripts, frames and event attributes are stripped before anything is drawn, so a copied page cannot run code in your browser. For a Word document, <a href="word-to-pdf.html">Word to PDF</a> is the shorter path.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Can I paste a whole web page?</summary>
+            <p>You can paste its markup. Pictures and styles that load from another site may not arrive, because the preview only has what you gave it.</p>
+          </details>
+          <details>
+            <summary>Which tags work best?</summary>
+            <p>Headings, paragraphs, lists, tables, bold and italic text all work well. Complicated layouts built from many nested boxes are the first thing to look wrong.</p>
+          </details>
+          <details>
+            <summary>Can I use my own CSS?</summary>
+            <p>Yes. Put it in a style block at the top of the pasted text and keep it simple. Rules that load from a file on another site will not be there.</p>
+          </details>
+          <details>
+            <summary>Why is my wide table cut off?</summary>
+            <p>The page is fixed at A4 width, and a table wider than that has to wrap or lose columns. Shorten the longest column, or split the table in two.</p>
+          </details>
+          <details>
+            <summary>Can I select the text in the result?</summary>
+            <p>No. The page is printed as a picture, the way a browser print works, so the words are pixels. Keep the pasted markup if you may need to edit the words later, or send the PDF through PDF to Word.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The markup stays in this tab. It is not sent anywhere, and it is gone when you close the page or press Reset. There is no file upload in this tool, so no size limit applies; a very long page simply takes longer to draw.</p>
+        </div>
+      </section>
     </div>
   </main>
 

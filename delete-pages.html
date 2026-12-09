@@ -73,11 +73,6 @@
         <p class="page-sub">Click the pages you want gone, check the previews, then download a copy without them. Your original file is left untouched.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -166,10 +161,57 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Delete Pages tool</h2>
+        <p class="tool-intro">Many documents carry pages nobody needs: a blank sheet between chapters, a price list made for another customer, an internal note. Delete Pages lets you point at the sheets you do not want and take them out of the file.</p>
+        <p>The document opens as a grid of page pictures. You do not have to read page numbers to find the sheet you mean. The tool then builds a new PDF from what is left, and the pages you keep follow each other in the same order as before.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Drop a PDF onto the page, or use the browse link to pick one from your device.</li>
+              <li>Look through the page pictures and click each page you want to remove. Click it again to keep it.</li>
+              <li>To start from an empty document, use the button that marks every page, then unmark the few you need.</li>
+              <li>Clear all marks with one click if you lose track, and start again.</li>
+              <li>Press the button, then download the new file. The pages you kept are copied as they are.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>A page number on its own is a poor guide in a long scan. Page pictures show the sheet itself, so a photo can be kept and an empty back side dropped without opening a second program.</p>
+            <p>Nothing is rewritten on the pages that stay. Text, images and page size are copied across, so a page you keep looks exactly as it did.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Does this change the file on my computer?</summary>
+            <p>No. The tool reads the file you picked and writes a second one. The original is left alone, so you can always go back to it.</p>
+          </details>
+          <details>
+            <summary>Can I remove pages from a scan with no text?</summary>
+            <p>Yes. The grid shows a picture of each page, and that works the same for a photographed letter as for a document made on a computer.</p>
+          </details>
+          <details>
+            <summary>Can I pick several pages in one go?</summary>
+            <p>Yes. Each page keeps its own mark, so you can remove a run of pages, or three pages from different parts of the file.</p>
+          </details>
+          <details>
+            <summary>What if I mark the wrong page?</summary>
+            <p>Click the same page again to take the mark off. If you have marked many pages and lost count, clear the marks and start over.</p>
+          </details>
+          <details>
+            <summary>Will the remaining pages be renumbered?</summary>
+            <p>The order does not change, but the file is shorter. Numbers printed on the pages stay as they were, so a document that ended on page 12 may now end on page 9. Use <a href="page-numbers.html">Page Numbers</a> for a fresh run.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The file is read and the new one is written inside this browser tab. Nothing is sent to a server, nothing is stored after you close the page, and there is no account to sign in to. Files over 100 MB are refused before they are opened, and from 25 MB a warning says they may be slow to draw.</p>
+        </div>
+      </section>
     </div>
   </main>
 

@@ -73,11 +73,6 @@
         <p class="page-sub">Turn sideways scans upright one page at a time, or rotate the whole document in one go. Rotation is saved into the PDF itself.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -176,10 +171,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Rotate PDF tool</h2>
+        <p class="tool-intro">Pages arrive sideways for plain reasons: a scanner turns the sheet, a phone photo is taken the long way, or a layout tool exports with the wrong orientation. Rotate PDF turns the pages the right way up and saves them that way.</p>
+        <p>You can turn the whole document at once, or fix a single page that sits out of step with the rest.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Add the PDF. A thumbnail of every page appears in its current direction.</li>
+              <li>Use the two round buttons to turn all pages together, or set the angle on one page at a time.</li>
+              <li>Look at the thumbnails, since the preview shows the page as it will be saved.</li>
+              <li>Press Apply rotation and download the file.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>The angle is written into the page, not into the viewer. A page turned here opens the same way in a desktop reader, on a phone, and in the print shop's system, so the fix travels with the file.</p>
+            <p>Mixed documents need the per-page control more than a bulk turn. A landscape drawing inside a portrait report should stay landscape, while the scan next to it needs a quarter turn. Setting each page separately keeps both correct.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Does rotating change the content of a page?</summary>
+            <p>No. Text, images and links stay where they are. Only the viewing angle stored with the page changes.</p>
+          </details>
+          <details>
+            <summary>Can I turn pages in both directions?</summary>
+            <p>Yes. A quarter turn to the left or to the right covers every case, because four quarter turns bring a page back to where it started.</p>
+          </details>
+          <details>
+            <summary>Will my printer use the new direction?</summary>
+            <p>Most readers honour the stored rotation, so the print preview should show the fixed page. Check the preview once before a large print job.</p>
+          </details>
+          <details>
+            <summary>What happens to pages of different sizes?</summary>
+            <p>Each page turns around its own centre and keeps its place in the document. A wide page stays wide, a tall page stays tall.</p>
+          </details>
+          <details>
+            <summary>Can I undo a rotation?</summary>
+            <p>Open the saved file again and turn the page the other way, or add three more quarter turns. This tool adds to the angle already on the page.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The PDF never leaves this tab. The browser opens the file, the new angles go into a fresh copy, and your download comes straight from memory. Nothing is logged and nothing remains after the tab closes. Files over 100 MB are stopped before they are read, while files over 25 MB carry a warning and still work.</p>
+        </div>
+      </section>
     </div>
   </main>
 

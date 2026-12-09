@@ -73,11 +73,6 @@
         <p class="page-sub">Drop your photos, scans or screenshots, put them in the order you want, and download one PDF. Each image becomes its own page — all in this tab.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -138,10 +133,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the JPG to PDF tool</h2>
+        <p class="tool-intro">JPG to PDF puts pictures into one document, with one picture on each page. You can add photos, screenshots or phone scans in JPG or PNG, then decide the order. When the list is ready, the tool builds a single PDF that you can send or print.</p>
+        <p>A folder of loose images is awkward to pass on. One PDF opens on any device, keeps the order you chose and prints without extra settings. The page size follows each picture: the tool reads the pixel size of the file and turns it into a page at 96 pixels per inch.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Drop your images on the page, or browse for them. JPG and PNG both work, and you can pick several at once.</li>
+              <li>Check the thumbnails. Use the arrows or drag a row to change the page order.</li>
+              <li>Remove a picture with its cross button if you added it by mistake.</li>
+              <li>Click Create PDF and wait for the link. The result line gives the page count and the file size.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>It is made for a small set of pictures that belong together: a receipt and its photos, four pages of a form, or a handful of screenshots that tell one story. Nothing is resized to a fixed sheet, so a tall phone screenshot keeps its shape.</p>
+            <p>If your text lives in a document rather than a picture, <a href="word-to-pdf.html">Word to PDF</a> keeps the words and gives you a proper text layer.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Can I mix JPG and PNG in one PDF?</summary>
+            <p>Yes. Both are accepted and they can sit in the same document, in any order.</p>
+          </details>
+          <details>
+            <summary>Why is each page a different size?</summary>
+            <p>Each page is built from the picture itself, so a small image makes a small page. Very large pictures are scaled down to a size that prints well, which keeps the file manageable.</p>
+          </details>
+          <details>
+            <summary>Are my photos compressed a second time?</summary>
+            <p>A JPG is placed in the PDF as it is. A PNG is stored in the form a PDF can hold, which can change the bytes but not what you see.</p>
+          </details>
+          <details>
+            <summary>Can I put a caption under a picture?</summary>
+            <p>No. This tool only adds pictures, one per page. For text between pictures, use Word to PDF or HTML to PDF.</p>
+          </details>
+          <details>
+            <summary>How many pictures can I add?</summary>
+            <p>There is no fixed count. The limit is the memory of your browser, so a few dozen ordinary photos are fine. A single file over 25 MB brings a warning, and one over 100 MB is refused.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Your images are read in this tab and the PDF is built in memory. No file is uploaded and nothing is kept after you close the page. Large sets can be slow, because the browser holds every picture at once while it works.</p>
+        </div>
+      </section>
     </div>
   </main>
 

@@ -73,11 +73,6 @@
         <p class="page-sub">Every page becomes a JPEG you can use in slides, chats or documents. Take them one by one, or download the whole set as a ZIP.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -175,10 +170,56 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the PDF to JPG tool</h2>
+        <p class="tool-intro">PDF to JPG draws every page of a document and saves it as a JPEG picture. You choose the image size, and the page is rendered at that width. Each page gets its own download link, and the whole set also arrives as one ZIP file.</p>
+        <p>Some places take a picture and nothing else: a chat window, a form that asks for an image, a slide that needs a screenshot, or a photo album. Turning the page into a JPEG makes the content fit, and the picture looks the same on any device.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Add a PDF and wait until the page count appears.</li>
+              <li>Choose an image size. A larger size keeps small print sharp; a smaller one gives lighter files.</li>
+              <li>Click Convert to JPG. Every page is drawn in turn, so a long document takes a moment.</li>
+              <li>Save one page from its own link, or take the ZIP when you want the full set.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>The picture is made from the page as it is drawn on screen, so the layout you see is the layout you get. Colours, photos and charts come through. A page that mixes a chart and a caption stays in one piece, because the whole page is drawn before it is saved.</p>
+            <p>Choose the size for the place the picture goes. Around 1000 pixels wide suits a chat or a web page, and a much larger size suits printing. If you need the words as words, <a href="pdf-to-word.html">PDF to Word</a> is the right tool.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Which image size should I choose?</summary>
+            <p>Pick by where the picture will be seen. A phone screen or a web page is happy with a modest size. For print, or for a page with tiny text, go larger, and expect a heavier file.</p>
+          </details>
+          <details>
+            <summary>Can I convert a single page only?</summary>
+            <p>The tool draws every page, because a document is opened as a whole. You still download just the page you want from its own link, and ignore the ZIP.</p>
+          </details>
+          <details>
+            <summary>Is the text still searchable?</summary>
+            <p>No. A JPEG holds pixels, not letters, so a search in the picture finds nothing. Keep the original PDF when the words matter.</p>
+          </details>
+          <details>
+            <summary>Why do small letters look rough?</summary>
+            <p>JPEG is a compressed format, and small text suffers first. Try a larger image size. If the page is mostly text, a larger size usually solves it.</p>
+          </details>
+          <details>
+            <summary>What are the files called?</summary>
+            <p>The pages are numbered in order, starting at page-1.jpg, so the set sorts the way the document reads.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The PDF is opened and drawn inside this tab. No page is uploaded, and no copy is kept after you leave. A file over 25 MB brings a warning that the work is slow; a file over 100 MB is refused before it is read.</p>
+        </div>
+      </section>
     </div>
   </main>
 

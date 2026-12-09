@@ -20,7 +20,6 @@
   --footer-ink: #c3c6d8;
   --footer-heading: #ffffff;
   --footer-border: #2d2f3d;
-  --ad-bg: #f0f0f8;
   --shadow-sm: 0 1px 2px rgba(43, 45, 58, 0.05), 0 1px 3px rgba(43, 45, 58, 0.04);
   --shadow-md: 0 10px 24px -16px rgba(43, 45, 58, 0.35);
   --shadow-lift: 0 22px 40px -20px rgba(43, 45, 58, 0.4);
@@ -47,7 +46,6 @@ html[data-theme="dark"] {
   --footer-ink: #a9adc2;
   --footer-heading: #f3f4fb;
   --footer-border: #242633;
-  --ad-bg: #191b24;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 12px 26px -18px rgba(0, 0, 0, 0.8);
   --shadow-lift: 0 24px 48px -24px rgba(0, 0, 0, 0.85);
@@ -404,9 +402,10 @@ html[data-theme="dark"] .nav-dd-panel {
 }
 
 
+/* One column per group, so a group can be parked without leaving a gap. */
 .dd-mega {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 1.6rem;
 }
 
@@ -717,35 +716,185 @@ html[data-theme="dark"] .card-icon {
   color: var(--ink-muted);
 }
 
-/* ---------- Ad slots ---------- */
-.ad-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  min-height: 108px;
-  padding: 1.25rem;
-  margin: 0 auto 1.75rem;
-  max-width: var(--maxw);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--ad-bg);
-  text-align: center;
+/* ---------- Written content under a tool ---------- */
+.tool-info {
+  max-width: 760px;
+  margin: 3.25rem auto 0;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
 }
 
-.ad-slot .ad-label {
-  font-size: 0.66rem;
+.tool-info h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.tool-info h3 {
+  font-size: 1.06rem;
+  margin: 1.9rem 0 0.55rem;
+}
+
+.tool-info p {
+  margin: 0 0 0.9rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.tool-info .tool-intro {
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+}
+
+.info-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.25rem;
+  margin-top: 0.5rem;
+}
+
+.info-columns h3:first-child {
+  margin-top: 1.4rem;
+}
+
+.info-steps {
+  margin: 0 0 0.9rem;
+  padding-left: 1.6rem;
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.65;
+}
+
+.info-steps li::marker {
+  color: var(--accent);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+}
+
+.faq {
+  margin-top: 0.35rem;
+}
+
+.faq details {
+  border-top: 1px solid var(--border);
+  padding: 0.8rem 0;
+}
+
+.faq details:first-of-type {
+  border-top: 0;
+  padding-top: 0.2rem;
+}
+
+.faq summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq p {
+  margin: 0.55rem 0 0.1rem;
   color: var(--ink-muted);
 }
 
-.ad-slot .ad-note {
-  font-size: 0.8rem;
+.privacy-note {
+  margin-top: 1.9rem;
+  padding: 0.95rem 1.15rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface);
+  font-size: 0.94rem;
+}
+
+.tool-info .privacy-note p {
+  margin: 0;
   color: var(--ink-muted);
-  opacity: 0.85;
+}
+
+@media (max-width: 760px) {
+  .info-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool-info {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+  }
+}
+
+/* ---------- Homepage intro and why section ---------- */
+.home-intro {
+  padding: 1.5rem 0 2.5rem;
+}
+
+.home-intro p {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.why {
+  padding: 1rem 0 3.5rem;
+}
+
+.why h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 0 0 0.6rem;
+}
+
+.why-sub {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  text-align: center;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+
+.why-card {
+  padding: 1.35rem 1.35rem 1.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.why-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+
+.why-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
 }
 
 /* ---------- Page head (inner pages) ---------- */

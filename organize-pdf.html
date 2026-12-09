@@ -73,11 +73,6 @@
         <p class="page-sub">Drag the page thumbnails into the order you want and save a fresh copy of the document. Everything happens in this tab — no file ever leaves your device.</p>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space above the tool">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
-
       <div class="tool-shell">
         <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
           <span class="dropzone-icon">
@@ -162,10 +157,57 @@
         </section>
       </div>
 
-      <aside class="ad-slot" aria-label="Advertisement space below the tool" style="margin-top: 1.75rem;">
-        <span class="ad-label">Advertisement</span>
-        <span class="ad-note">Ad space — 728 × 90</span>
-      </aside>
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Organize PDF tool</h2>
+        <p class="tool-intro">Pages often arrive out of order. A signed contract may have its signature sheet tucked in the middle, and a bundle of letters may open with the last reply. Organize PDF lets you drag the sheets into the order that reads correctly and save that order as a new file.</p>
+        <p>Each page appears as a small picture, so the job is a matter of looking and moving rather than typing numbers into a box. The pictures come from the same viewer that draws the page preview on this page, which means the order on screen is the order in the saved document.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Add a PDF with the drop area or the browse link.</li>
+              <li>Wait a moment while the page pictures fill in.</li>
+              <li>Drag a page to the place where it belongs, and repeat until the run reads in the right order.</li>
+              <li>Check the first and last pages, where mistakes are easiest to spot.</li>
+              <li>Save the document and download the new PDF.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>Sorting a document by eye takes less time than printing it and shuffling paper, and you can see the whole run at once instead of one page at a time.</p>
+            <p>The pages themselves are copied, not rebuilt. A photograph keeps its size, a table keeps its columns, and nothing is squeezed through a second round of compression on the way out.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Does the tool change the content of a page?</summary>
+            <p>No. Only the sequence of the pages changes. The text, the pictures and the paper size of each page are carried over untouched.</p>
+          </details>
+          <details>
+            <summary>Can I move the last page to the front?</summary>
+            <p>Yes. Drag it to the left end of the row. Any page can go anywhere, and you can keep moving pages until the order suits you.</p>
+          </details>
+          <details>
+            <summary>The pages already have numbers printed on them. Will they change?</summary>
+            <p>Printed numbers are part of the page picture and stay where they are. If the new order leaves the numbers out of step, add a fresh run with the <a href="page-numbers.html">Page Numbers</a> tool.</p>
+          </details>
+          <details>
+            <summary>How long a document can I sort?</summary>
+            <p>Files up to 100 MB are accepted, which covers most reports and scans. A file of several hundred pages takes longer to draw, because every page picture is made in the tab.</p>
+          </details>
+          <details>
+            <summary>Is the original file kept?</summary>
+            <p>Yes. The original on your disk is only read. The new order is written into a separate download, so you can compare the two before you decide which to keep.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Your document is opened and reordered inside this tab. No part of it is uploaded, saved on a server or kept after you leave the page, because the tool has no server to talk to. Very large files are stopped before they are read, at 100 MB, and a warning appears from 25 MB because the page pictures take longer to draw.</p>
+        </div>
+      </section>
     </div>
   </main>
 
