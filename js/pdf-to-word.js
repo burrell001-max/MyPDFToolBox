@@ -412,11 +412,10 @@
 
       setProgress(100, "Done");
 
-      var stamp = new Date().toISOString().slice(0, 10);
       var base = (state.file.name || "document").replace(/\.pdf$/i, "");
       downloadBtn.href = URL.createObjectURL(blob);
       urls.push(downloadBtn.href);
-      downloadBtn.download = base + "-" + stamp + ".docx";
+      downloadBtn.download = base + "-word.docx";
       downloadBtn.hidden = false;
 
       if (resultMeta) {
