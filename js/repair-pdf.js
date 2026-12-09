@@ -252,7 +252,7 @@
     downloadUrl = URL.createObjectURL(blob);
     if (downloadBtn) {
       downloadBtn.href = downloadUrl;
-      downloadBtn.setAttribute("download", "repaired.pdf");
+      downloadBtn.setAttribute("download", T.fileName("repaired"));
       downloadBtn.hidden = false;
     }
     if (resultTitle) {

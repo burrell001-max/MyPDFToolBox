@@ -395,7 +395,7 @@
       urls.push(url);
 
       downloadBtn.href = url;
-      downloadBtn.download = "watermarked.pdf";
+      downloadBtn.download = T.fileName("watermarked");
       downloadBtn.hidden = false;
       if (resultTitle) {
         resultTitle.textContent = "Your watermarked PDF is ready";

@@ -558,7 +558,7 @@
       setProgress(100, "Done");
       if (downloadBtn) {
         downloadBtn.href = downloadUrl;
-        downloadBtn.setAttribute("download", "merged.pdf");
+        downloadBtn.setAttribute("download", window.PDFTools.fileName("merged"));
       }
       if (resultMeta) {
         resultMeta.textContent =

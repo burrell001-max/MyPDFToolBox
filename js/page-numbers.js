@@ -382,7 +382,7 @@
       urls.push(url);
 
       downloadBtn.href = url;
-      downloadBtn.download = "numbered.pdf";
+      downloadBtn.download = T.fileName("numbered");
       downloadBtn.hidden = false;
       if (resultTitle) {
         resultTitle.textContent = "Your numbered PDF is ready";

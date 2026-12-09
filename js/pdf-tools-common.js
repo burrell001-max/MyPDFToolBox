@@ -218,8 +218,155 @@
     return ((degrees % 360) + 360) % 360;
   }
 
+  /* ---------- Names for the finished file ----------
+     A download is named after the file it came from plus the action, so
+     "contract.pdf" compressed becomes "contract-compressed.pdf". */
+  /* The tools clear the file input once they have read it, so the name is kept
+     as soon as a file is chosen. */
+  var lastName = "";
+
+  function remember(input) {
+    if (input && input.files && input.files.length && input.files[0].name) {
+      lastName = input.files[0].name;
+    }
+  }
+
+  document.addEventListener("change", function (event) {
+    if (event.target && event.target.id === "file-input") {
+      remember(event.target);
+    }
+  }, true);
+
+  document.addEventListener("drop", function (event) {
+    var files = event.dataTransfer && event.dataTransfer.files;
+    if (files && files.length && files[0].name) {
+      lastName = files[0].name;
+    }
+  }, true);
+
+  function sourceName() {
+    var input = document.getElementById("file-input");
+    remember(input);
+    if (lastName) {
+      return lastName;
+    }
+    var holder = document.querySelector("[data-source-name]");
+    return (holder && holder.getAttribute("data-source-name")) || "";
+  }
+
+  function fileName(action, extension) {
+    var base = String(sourceName() || "document")
+      .replace(/\.[a-z0-9]{1,5}$/i, "")
+      .replace(/[\\/:*?"<>|]+/g, "-")
+      .trim()
+      .slice(0, 80);
+    return (base || "document") + "-" + action + (extension || ".pdf");
+  }
+
+  /* ---------- Success line: file name and size ----------
+     Every tool has a result box with the same two parts. The name is added in
+     one place, so all of them read the same way. */
+  function announceFile() {
+    var button = document.getElementById("download-btn");
+    var meta = document.getElementById("result-meta");
+    if (!button || !meta) {
+      return;
+    }
+    var name = button.getAttribute("download") || "";
+    if (!name || button.hidden) {
+      return;
+    }
+    if (meta.getAttribute("data-file-name") === name) {
+      return;
+    }
+    var rest = (meta.textContent || "").trim();
+    if (rest.indexOf(name) === 0) {
+      meta.setAttribute("data-file-name", name);
+      return;
+    }
+    meta.setAttribute("data-file-name", name);
+    meta.textContent = name + (rest ? " · " + rest : "");
+  }
+
+  function watchResult() {
+    var button = document.getElementById("download-btn");
+    if (!button) {
+      return;
+    }
+    var run = function () {
+      if (button.hidden) return;
+      announceFile();
+    };
+    new MutationObserver(run).observe(button, {
+      attributes: true,
+      attributeFilter: ["hidden", "download", "href"]
+    });
+    var result = document.getElementById("result");
+    if (result) {
+      new MutationObserver(run).observe(result, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    run();
+  }
+
+  /* ---------- Unsaved work ----------
+     On the editing tools a loaded document counts as unsaved work until the
+     finished file is downloaded. Leaving before that asks first. */
+  var UNSAVED_TOOLS = [
+    "edit-pdf",
+    "sign-pdf",
+    "redact-pdf",
+    "watermark",
+    "crop-pdf",
+    "page-numbers",
+    "organize-pdf"
+  ];
+
+  function watchUnsaved() {
+    var page = (window.location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    if (UNSAVED_TOOLS.indexOf(page) === -1) {
+      return;
+    }
+
+    var input = document.getElementById("file-input");
+    var button = document.getElementById("download-btn");
+    var dirty = false;
+
+    function mark(value) {
+      dirty = value;
+      document.documentElement.setAttribute("data-unsaved", value ? "true" : "false");
+    }
+
+    mark(false);
+
+    if (input) {
+      input.addEventListener("change", function () {
+        if (input.files && input.files.length) {
+          mark(true);
+        }
+      });
+    }
+
+    if (button) {
+      button.addEventListener("click", function () {
+        mark(false);
+      });
+    }
+
+    window.addEventListener("beforeunload", function (event) {
+      if (!dirty) return;
+      event.preventDefault();
+      event.returnValue = "";
+      return "";
+    });
+  }
+
+  watchResult();
+  watchUnsaved();
+
   window.PDFTools = {
     formatBytes: formatBytes,
+    fileName: fileName,
+    sourceName: sourceName,
     isPdf: isPdf,
     plural: plural,
     parseRange: parseRange,

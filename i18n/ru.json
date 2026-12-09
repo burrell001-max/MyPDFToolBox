@@ -520,7 +520,6 @@
   "Look through the page pictures and click each page you want to remove. Click it again to keep it.": "Просмотрите изображения страниц и нажмите на те, которые нужно удалить. Нажмите ещё раз, чтобы оставить страницу.",
   "Looking at the file…": "Смотрим файл…",
   "Lower settings make smaller files and softer images. Everything is encoded on your device.": "Ниже настройки — меньше файл и мягче изображения. Всё кодируется на вашем устройстве.",
-  "Made to run offline in your browser.": "Сделано для работы офлайн в вашем браузере.",
   "Main": "Основное",
   "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.": "Сделайте тяжёлый PDF удобнее для отправки. Страницы перерисовываются в выбранном вами размере и качестве, а скачивание появляется только если файл действительно стал меньше.",
   "Make a scan searchable: add an invisible text layer with a language of your choice.": "Сделайте скан доступным для поиска: добавьте невидимый текстовый слой на выбранном языке.",
@@ -1302,5 +1301,6 @@
   "Your trimmed PDF is ready": "Обрезанный PDF готов",
   "Your unlocked PDF is ready": "PDF без пароля готов",
   "Your watermarked PDF is ready": "PDF с водяным знаком готов",
-  "Your Word document is ready": "Документ Word готов"
+  "Your Word document is ready": "Документ Word готов",
+  "Made to run in your browser.": "Сделано для работы в вашем браузере."
 }

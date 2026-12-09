@@ -520,7 +520,6 @@
   "Look through the page pictures and click each page you want to remove. Click it again to keep it.": "Look through the page pictures and click each page you want to remove. Click it again to keep it.",
   "Looking at the file…": "Looking at the file…",
   "Lower settings make smaller files and softer images. Everything is encoded on your device.": "Lower settings make smaller files and softer images. Everything is encoded on your device.",
-  "Made to run offline in your browser.": "Made to run offline in your browser.",
   "Main": "Main",
   "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.": "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.",
   "Make a scan searchable: add an invisible text layer with a language of your choice.": "Make a scan searchable: add an invisible text layer with a language of your choice.",
@@ -1302,5 +1301,6 @@
   "Your trimmed PDF is ready": "Your trimmed PDF is ready",
   "Your unlocked PDF is ready": "Your unlocked PDF is ready",
   "Your watermarked PDF is ready": "Your watermarked PDF is ready",
-  "Your Word document is ready": "Your Word document is ready"
+  "Your Word document is ready": "Your Word document is ready",
+  "Made to run in your browser.": "Made to run in your browser."
 }

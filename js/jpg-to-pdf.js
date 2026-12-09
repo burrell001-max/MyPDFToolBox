@@ -416,7 +416,7 @@
       outputUrl = URL.createObjectURL(blob);
 
       downloadBtn.href = outputUrl;
-      downloadBtn.download = "images.pdf";
+      downloadBtn.download = T.fileName("images");
       downloadBtn.hidden = false;
       if (resultTitle) {
         resultTitle.textContent = "Your PDF is ready";

@@ -520,7 +520,6 @@
   "Look through the page pictures and click each page you want to remove. Click it again to keep it.": "Telusuri gambar halamannya dan klik setiap halaman yang ingin dihapus. Klik lagi untuk mempertahankannya.",
   "Looking at the file…": "Memeriksa berkas…",
   "Lower settings make smaller files and softer images. Everything is encoded on your device.": "Pengaturan lebih rendah menghasilkan berkas lebih kecil dan gambar lebih lembut. Semuanya diproses di perangkat Anda.",
-  "Made to run offline in your browser.": "Dibuat untuk berjalan luring di peramban Anda.",
   "Main": "Utama",
   "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.": "Buat PDF yang berat lebih mudah dikirim. Halaman digambar ulang pada ukuran dan kualitas pilihan Anda, dan Anda hanya mendapat unduhan jika hasilnya memang lebih kecil.",
   "Make a scan searchable: add an invisible text layer with a language of your choice.": "Buat hasil pindai bisa dicari: tambahkan lapisan teks tak terlihat dengan bahasa pilihan Anda.",
@@ -1302,5 +1301,6 @@
   "Your trimmed PDF is ready": "PDF terpangkas Anda siap",
   "Your unlocked PDF is ready": "PDF terbuka kuncinya Anda siap",
   "Your watermarked PDF is ready": "PDF bertanda air Anda siap",
-  "Your Word document is ready": "Dokumen Word Anda siap"
+  "Your Word document is ready": "Dokumen Word Anda siap",
+  "Made to run in your browser.": "Dibuat untuk berjalan di peramban Anda."
 }

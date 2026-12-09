@@ -461,7 +461,7 @@
       urls.push(url);
 
       downloadBtn.href = url;
-      downloadBtn.download = "organized.pdf";
+      downloadBtn.download = T.fileName("organized");
       downloadBtn.hidden = false;
       if (resultTitle) {
         resultTitle.textContent = "Your reordered PDF is ready";

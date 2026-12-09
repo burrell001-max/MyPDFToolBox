@@ -346,7 +346,7 @@
 
       downloadBtn.href = URL.createObjectURL(zip);
       urls.push(downloadBtn.href);
-      downloadBtn.download = "pages.zip";
+      downloadBtn.download = T.fileName("pages", ".zip");
       downloadBtn.hidden = false;
 
       if (resultList) {

@@ -520,7 +520,6 @@
   "Look through the page pictures and click each page you want to remove. Click it again to keep it.": "Parcourez les images des pages et cliquez sur chaque page à retirer. Cliquez de nouveau pour la garder.",
   "Looking at the file…": "Lecture du fichier…",
   "Lower settings make smaller files and softer images. Everything is encoded on your device.": "Des réglages plus bas donnent des fichiers plus légers et des images plus douces. Tout est encodé sur votre appareil.",
-  "Made to run offline in your browser.": "Conçu pour fonctionner hors ligne dans votre navigateur.",
   "Main": "Principal",
   "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.": "Rendez un PDF lourd plus facile à envoyer. Les pages sont rendues à une taille et une qualité que vous choisissez, et vous ne téléchargez que si le résultat est vraiment plus léger.",
   "Make a scan searchable: add an invisible text layer with a language of your choice.": "Rendez un scan recherchable : ajoutez une couche de texte invisible dans la langue de votre choix.",
@@ -1302,5 +1301,6 @@
   "Your trimmed PDF is ready": "Votre PDF rogné est prêt",
   "Your unlocked PDF is ready": "Votre PDF déverrouillé est prêt",
   "Your watermarked PDF is ready": "Votre PDF filigrané est prêt",
-  "Your Word document is ready": "Votre document Word est prêt"
+  "Your Word document is ready": "Votre document Word est prêt",
+  "Made to run in your browser.": "Conçu pour fonctionner dans votre navigateur."
 }

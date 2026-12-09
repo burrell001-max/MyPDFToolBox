@@ -347,7 +347,7 @@
       downloadUrl = URL.createObjectURL(blob);
 
       downloadBtn.href = downloadUrl;
-      downloadBtn.setAttribute("download", "trimmed.pdf");
+      downloadBtn.setAttribute("download", T.fileName("trimmed"));
       downloadBtn.hidden = false;
       resultMeta.textContent =
         state.pageCount +

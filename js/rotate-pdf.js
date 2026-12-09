@@ -405,7 +405,7 @@
       downloadUrl = URL.createObjectURL(blob);
 
       downloadBtn.href = downloadUrl;
-      downloadBtn.setAttribute("download", "rotated.pdf");
+      downloadBtn.setAttribute("download", T.fileName("rotated"));
       downloadBtn.hidden = false;
       resultMeta.textContent =
         T.plural(changedCount(), "page") + " rotated · " + T.formatBytes(blob.size);

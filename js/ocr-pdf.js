@@ -385,7 +385,7 @@
       urls.push(url);
 
       downloadBtn.href = url;
-      downloadBtn.download = "searchable.pdf";
+      downloadBtn.download = T.fileName("searchable");
       downloadBtn.hidden = false;
       if (resultMeta) {
         resultMeta.textContent =

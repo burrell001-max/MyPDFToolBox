@@ -424,7 +424,7 @@
         urls.push(url);
 
         downloadBtn.href = url;
-        downloadBtn.setAttribute("download", "extracted-pages.pdf");
+        downloadBtn.setAttribute("download", T.fileName("extracted"));
         downloadBtn.hidden = false;
         downloadAllBtn.hidden = true;
         resultList.hidden = true;

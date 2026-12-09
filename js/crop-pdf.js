@@ -455,7 +455,7 @@
       urls.push(url);
 
       downloadBtn.href = url;
-      downloadBtn.download = "cropped.pdf";
+      downloadBtn.download = T.fileName("cropped");
       downloadBtn.hidden = false;
       if (resultTitle) {
         resultTitle.textContent = "Your cropped PDF is ready";
