@@ -102,7 +102,9 @@ test("a 26 MB PDF warns at 25 MB and the tool still works", async ({ page }) => 
 test("a small file shows no size warning", async ({ page }) => {
   await page.goto("page-numbers.html");
   await page.setInputFiles("#file-input", SOURCE);
-  await expect(page.locator("#doc-meta")).toContainText("3 pages");
+  /* The suite runs three engines at once and two of them convert long files, so
+     a page can take a while to lay out. */
+  await expect(page.locator("#doc-meta")).toContainText("3 pages", { timeout: 30_000 });
   await expect(page.locator("#file-warning")).toBeHidden();
 });
 

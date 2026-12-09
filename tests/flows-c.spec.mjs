@@ -10,6 +10,7 @@ import {
   watchForErrors,
   readDownload,
   expectValidPdf,
+  measureInkOfBytes,
   JSZip
 } from "./helpers.mjs";
 
@@ -121,8 +122,18 @@ test("word-to-pdf turns a docx into a valid PDF", async ({ page }) => {
   await expect(page.locator("#tool-error")).toBeHidden();
   await expect(page.locator("#result-meta")).toContainText("from sample.docx");
 
-  const pdf = await expectValidPdf(await readDownload(page, "#download-btn"));
+  const bytes = await readDownload(page, "#download-btn");
+  const pdf = await expectValidPdf(bytes);
   expect(pdf.getPageCount()).toBeGreaterThanOrEqual(1);
+
+  /* The markup is printed as a picture, so the page must hold some ink. */
+  const reader = await page.context().newPage();
+  await reader.goto("page-numbers.html");
+  const ink = await measureInkOfBytes(reader, bytes);
+  await reader.close();
+  /* The sample is three short paragraphs, so a few tenths of a percent is
+     normal; a blank page is exactly zero. */
+  expect(ink[0], "the printed page is blank").toBeGreaterThan(0.1);
 
   expect(problems).toEqual([]);
 });

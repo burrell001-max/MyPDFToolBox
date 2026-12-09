@@ -79,6 +79,83 @@ export async function readPageTexts(page, selector) {
   }, selector);
 }
 
+/* The same text read, for bytes already in the test, on a page with pdf.js. */
+export async function readPageTextsOfBytes(page, bytes) {
+  return page.evaluate(async (base64) => {
+    const binary = atob(base64);
+    const data = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) data[i] = binary.charCodeAt(i);
+    const doc = await pdfjsLib.getDocument({ data, isEvalSupported: false }).promise;
+    const out = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const pdfPage = await doc.getPage(n);
+      const content = await pdfPage.getTextContent();
+      const items = content.items.map((item) => item.str).filter((str) => str.trim() !== "");
+      out.push({ text: items.join(" "), items });
+      pdfPage.cleanup();
+    }
+    await doc.destroy();
+    return out;
+  }, Buffer.from(bytes).toString("base64"));
+}
+
+/* The same measure, for bytes already in the test. */
+export async function measureInkOfBytes(page, bytes) {
+  return page.evaluate(async (base64) => {
+    const binary = atob(base64);
+    const data = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) data[i] = binary.charCodeAt(i);
+    const doc = await pdfjsLib.getDocument({ data, isEvalSupported: false }).promise;
+    const out = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const pdfPage = await doc.getPage(n);
+      const viewport = pdfPage.getViewport({ scale: 1 });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      await pdfPage.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+      const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+      let dark = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i] < 200 || pixels[i + 1] < 200 || pixels[i + 2] < 200) dark++;
+      }
+      out.push(Math.round((dark / (canvas.width * canvas.height)) * 10000) / 100);
+      pdfPage.cleanup();
+    }
+    await doc.destroy();
+    return out;
+  }, Buffer.from(bytes).toString("base64"));
+}
+
+/* How much of each page is not white, as a percentage. A print of a web page is
+   one picture per page, so this is how the test tells a real page from a blank
+   one. Runs on a page that has pdf.js loaded. */
+export async function measureInk(page, selector) {
+  return page.evaluate(async (sel) => {
+    const link = document.querySelector(sel);
+    const bytes = new Uint8Array(await (await fetch(link.href)).arrayBuffer());
+    const doc = await pdfjsLib.getDocument({ data: bytes, isEvalSupported: false }).promise;
+    const out = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const pdfPage = await doc.getPage(n);
+      const viewport = pdfPage.getViewport({ scale: 1 });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      await pdfPage.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+      const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+      let dark = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i] < 200 || pixels[i + 1] < 200 || pixels[i + 2] < 200) dark++;
+      }
+      out.push(Math.round((dark / (canvas.width * canvas.height)) * 10000) / 100);
+      pdfPage.cleanup();
+    }
+    await doc.destroy();
+    return out;
+  }, selector);
+}
+
 export async function expectValidPdf(bytes, pageCount) {
   expect(Buffer.from(bytes.subarray(0, 5)).toString("ascii")).toBe("%PDF-");
   const pdf = await PDFDocument.load(bytes);

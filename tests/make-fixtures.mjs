@@ -195,6 +195,124 @@ async function officeFiles() {
   fs.writeFileSync(path.join(OUT, "sample.xlsx"), XLSX.write(book, { type: "buffer", bookType: "xlsx" }));
 }
 
+/* ---------- Realistic files to test the converters ----------
+   A report with headings, lists, a table and an image, a workbook with two
+   sheets, merged cells and formulas, a scan with no text layer, and a long
+   document. These look like the files people really bring to the tools. */
+async function realisticDocx() {
+  const docx = require("../vendor/docx.umd.js");
+  const {
+    Document,
+    Packer,
+    Paragraph,
+    TextRun,
+    HeadingLevel,
+    Table,
+    TableRow,
+    TableCell,
+    WidthType,
+    ImageRun,
+    AlignmentType
+  } = docx;
+
+  const cell = (text, bold) =>
+    new TableCell({
+      children: [new Paragraph({ children: [new TextRun({ text: text, bold: !!bold })] })]
+    });
+
+  const doc = new Document({
+    numbering: {
+      config: [
+        {
+          reference: "steps",
+          levels: [{ level: 0, format: "decimal", text: "%1.", alignment: AlignmentType.START }]
+        }
+      ]
+    },
+    sections: [
+      {
+        children: [
+          new Paragraph({ text: "Annual cost review", heading: HeadingLevel.HEADING_1 }),
+          new Paragraph({ text: "Prepared for the board", heading: HeadingLevel.HEADING_2 }),
+          new Paragraph(
+            "This report lists the running costs of the website. All figures are in euros."
+          ),
+          new Paragraph({ text: "Running costs", heading: HeadingLevel.HEADING_2 }),
+          new Paragraph({ text: "Hosting is paid once a year.", bullet: { level: 0 } }),
+          new Paragraph({ text: "Backups come with the hosting fee.", bullet: { level: 0 } }),
+          new Paragraph({ text: "Open the invoice folder.", numbering: { reference: "steps", level: 0 } }),
+          new Paragraph({ text: "Check the amount.", numbering: { reference: "steps", level: 0 } }),
+          new Table({
+            width: { size: 100, type: WidthType.PERCENTAGE },
+            rows: [
+              new TableRow({ children: [cell("Item", true), cell("Amount", true)] }),
+              new TableRow({ children: [cell("Hosting"), cell("12")] }),
+              new TableRow({ children: [cell("Domain"), cell("9")] })
+            ]
+          }),
+          new Paragraph("The logo is below."),
+          new Paragraph({
+            children: [
+              new ImageRun({
+                data: photo,
+                transformation: { width: 240, height: 320 },
+                type: "png"
+              })
+            ]
+          })
+        ]
+      }
+    ]
+  });
+
+  fs.writeFileSync(path.join(OUT, "report.docx"), await Packer.toBuffer(doc));
+}
+
+function realisticXlsx() {
+  const XLSX = require("../vendor/xlsx.full.min.js");
+  const book = XLSX.utils.book_new();
+
+  const costs = XLSX.utils.aoa_to_sheet([
+    ["Quarterly costs"],
+    ["Item", "Q1", "Q2"],
+    ["Hosting", 12, 14],
+    ["Domain", 9, 9],
+    ["Total"]
+  ]);
+  /* A formula with its last saved result, the way Excel writes the file. */
+  costs.B5 = { t: "n", f: "SUM(B3:B4)", v: 21 };
+  costs.C5 = { t: "n", f: "SUM(C3:C4)", v: 23 };
+  costs["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 2 } }];
+  costs["!cols"] = [{ wch: 18 }, { wch: 10 }, { wch: 10 }];
+  XLSX.utils.book_append_sheet(book, costs, "Costs");
+
+  const notes = XLSX.utils.aoa_to_sheet([
+    ["Notes"],
+    ["All figures are in euros."],
+    ["Growth", 0.05],
+    ["Next year"]
+  ]);
+  notes.B4 = { t: "n", f: "B5*(1+B3)", v: 22.05 };
+  notes["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }];
+  XLSX.utils.book_append_sheet(book, notes, "Notes");
+
+  fs.writeFileSync(
+    path.join(OUT, "workbook.xlsx"),
+    XLSX.write(book, { type: "buffer", bookType: "xlsx" })
+  );
+}
+
+/* A scan: the page is one image and there is no text layer at all. */
+async function scannedPdf() {
+  const doc = await PDFDocument.create();
+  const image = await doc.embedPng(encodePng(800, 1000, photoPixel(800, 1000)));
+  for (let n = 1; n <= 2; n++) {
+    const page = doc.addPage([612, 792]);
+    page.drawImage(image, { x: 0, y: 0, width: 612, height: 792 });
+  }
+  fs.writeFileSync(path.join(OUT, "scanned.pdf"), await doc.save());
+}
+
 /* ---------- A locked PDF and a damaged one ----------
    pdf-lib cannot write encryption, and the tools must answer a locked file
    with a clear message, so the bytes are put together here: one page, one
@@ -327,6 +445,16 @@ await textPdf("three-pages.pdf", [
 await imagePdf("image-heavy.pdf", 2);
 await jpegs();
 await officeFiles();
+
+await realisticDocx();
+realisticXlsx();
+await scannedPdf();
+
+const fiftyLabels = [];
+for (let n = 1; n <= 50; n++) {
+  fiftyLabels.push("Sample D - page " + n + " of 50");
+}
+await textPdf("fifty-pages.pdf", fiftyLabels);
 
 for (const file of fs.readdirSync(OUT).sort()) {
   const size = fs.statSync(path.join(OUT, file)).size;

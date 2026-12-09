@@ -45,6 +45,20 @@
     pagebreak: { mode: ["css", "legacy"] }
   };
 
+  /* html2canvas copies the page into its own frame and keeps the window scroll
+     unless it is told otherwise. On a scrolled page that copy starts below the
+     text, and the PDF comes out blank, so pin it to the top of the page and to
+     the viewport size at the moment of the print. */
+  function printOptions(filename) {
+    var canvas = Object.assign({}, PDF_OPTIONS.html2canvas, {
+      scrollX: 0,
+      scrollY: 0,
+      windowWidth: document.documentElement.clientWidth,
+      windowHeight: document.documentElement.clientHeight
+    });
+    return Object.assign({}, PDF_OPTIONS, { filename: filename, html2canvas: canvas });
+  }
+
   /* ---------- UI helpers ---------- */
   function setError(message) {
     if (!errorBox) {
@@ -319,9 +333,9 @@
       await nextFrame();
       setProgress(35, "Printing the pages…");
 
-      var options = Object.assign({}, PDF_OPTIONS, {
-        filename: (state.file.name || "document").replace(/\.docx$/i, "") + ".pdf"
-      });
+      var options = printOptions(
+        (state.file.name || "document").replace(/\.docx$/i, "") + ".pdf"
+      );
 
       var worker = html2pdf().set(options).from(preview);
       var pdf = await worker.toPdf().get("pdf");

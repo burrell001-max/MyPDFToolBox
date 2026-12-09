@@ -183,24 +183,32 @@ WebKit, in three parts:
   101 MB refusal on every tool that takes a file, a 26 MB PDF that warns and
   still works, no warning on a small file, and the message for a damaged and a
   locked PDF (`broken.pdf`, `locked.pdf`).
+- **`real-files.spec.mjs`** runs the converters on files that look like real
+  work: `report.docx` (headings, bullets, a numbered list, a table and an
+  image), `workbook.xlsx` (two sheets, merged cells, formulas), `scanned.pdf`
+  (a picture with no text layer) and `fifty-pages.pdf`. It checks the content,
+  not only the file type: the Word print must hold ink even when the page is
+  scrolled, the spreadsheet's formula results must appear as numbers, a scan
+  must be refused with a message instead of an empty .docx, and fifty pages must
+  survive as fifty pages, slides, pictures or stamped pages.
 
 ```bash
 cd tests
 npm install              # once; add the browser engines with: npx playwright install
-npm test                 # all three engines, 135 tests
+npm test                 # all three engines, 162 tests
 npm run test:firefox     # or test:chromium / test:webkit for one engine
 ```
 
 The sample files in `tests/fixtures/` are committed, so a run needs no network
 and no build step: `three-pages.pdf`, `two-pages.pdf`, `one-page.pdf`,
 `image-heavy.pdf`, `photo.png`, `photo-a.jpg`, `photo-b.jpg`, `sample.docx`,
-`sample.xlsx`, `locked.pdf` (really encrypted, revision 2), `broken.pdf` and
-`snippet.html`. `node make-fixtures.mjs` rebuilds them (it
+`sample.xlsx`, `report.docx`, `workbook.xlsx`, `scanned.pdf`, `fifty-pages.pdf`,
+`locked.pdf` (really encrypted, revision 2), `broken.pdf` and `snippet.html`. `node make-fixtures.mjs` rebuilds them (it
 needs the dev dependencies, because the browser encodes the JPEGs). The suite
 serves the site itself with `tests/serve.mjs` on port 4173 (`SMOKE_PORT`
 overrides it), and `node_modules/` is ignored by git.
 
-What it does not cover: real-world Office documents (the samples are minimal),
+What it does not cover: Office files with columns, text boxes or tracked changes,
 files above the 100 MB limit, phones, or Safari on macOS — WebKit here is Playwright's build
 of the engine, not the Safari app.
 
@@ -300,6 +308,12 @@ stored in `localStorage` under `mypdftoolbox-theme`, and defaults to the visitor
   has no limit.
 - A damaged or password-protected PDF gets a specific message instead of a silent
   failure. A locked PDF must be unlocked first; pdf-lib cannot rewrite one.
+- Word to PDF and HTML to PDF print the page as one picture per page, the way a
+  browser print does. The layout, table borders, lists and images survive, but the
+  text in the result cannot be selected or searched. Use PDF to Word for the other
+  direction.
+- A scanned PDF has no text layer, so PDF to Word says so and produces nothing.
+  PDF to PowerPoint and PDF to JPG still work: they copy the page pictures.
 - Extracted and merged files are new documents: bookmarks, forms and attachments from
   the source are not carried across, and digital signatures are invalidated.
 - No analytics, no cookies, no accounts.
