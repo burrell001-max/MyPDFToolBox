@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acerca de, cómo funciona y preguntas frecuentes — MyPDFToolBox</title>
+  <meta name="description" content="Cómo convierte y edita MyPDFToolBox tus PDF dentro del navegador, respuestas a las dudas más comunes sobre la seguridad de los archivos y cómo ponerte en contacto.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/about.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/about.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/about.html">
+  <meta property="og:type" content="sitio web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Acerca de, cómo funciona y preguntas frecuentes — MyPDFToolBox">
+  <meta property="og:description" content="Cómo funcionan la conversión y la edición de PDF en el navegador, qué ocurre con tus archivos y cómo contactar con nosotros.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/es/about.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unir PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar al modo oscuro" title="Cambiar al modo oscuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Acerca de</span>
+        <h1>Una caja de herramientas pequeña, hecha para no estorbar</h1>
+        <p class="page-sub">MyPDFToolBox existe para ese momento en el que necesitas resolver una tarea con un PDF y no quieres encontrarte una cuenta, un aviso de prueba o una barra de subida por medio.</p>
+      </div>
+
+      <div class="prose">
+        <h2 id="promise">Nuestra promesa</h2>
+        <p><strong>Tu documento es tuyo.</strong> Todas las herramientas se basan en una regla: el archivo se queda en tu dispositivo. No hay paso de subida, ni cola de procesamiento, ni copia de tu PDF en un servidor, porque este sitio no tiene ningún servidor que pueda guardarla.</p>
+        <p><strong>Gratis significa gratis.</strong> Sin suscripción, sin límite de páginas y sin marca de agua estampada en tu trabajo. Si una herramienta todavía no hace lo que necesitas, lo dice en su tarjeta en vez de pedirte que te registres para averiguarlo.</p>
+
+        <h2 id="how-it-works">Cómo funciona</h2>
+        <p>Cuando eliges archivos, el navegador los lee en la memoria mediante la API File. Después la página usa bibliotecas de código abierto servidas desde este sitio: <strong>pdf-lib</strong> to copy and write PDF pages, <strong>pdf.js</strong> to draw the page previews, and converters such as PptxGenJS, mammoth, SheetJS and html2pdf for the Office and HTML formats. The finished file is handed back to your browser as a blob, and the download button simply saves it.</p>
+        <p>Como no se transmite nada, algunas cosas salen solas:</p>
+        <ul>
+          <li>Unir funciona en un avión, con el wifi del hotel y en modo avión después de la primera visita.</li>
+          <li>Cerrar la pestaña descarta los archivos y el resultado unido.</li>
+          <li>La velocidad depende de tu ordenador y del tamaño de los PDF, no de nuestro ancho de banda.</li>
+        </ul>
+
+        <h2 id="faq">Preguntas frecuentes</h2>
+
+        <h3>¿De verdad no se suben mis archivos?</h3>
+        <p>Correct. You can confirm it yourself: open your browser's developer tools, switch to the Network panel, and merge a file. You will see the page's own scripts and fonts, but no request carrying your document.</p>
+
+        <h3>¿Por qué a veces el botón de unir no hace nada?</h3>
+        <p>Sigue desactivado hasta que haya al menos un archivo en la lista. Si un PDF está protegido con contraseña, la herramienta te dice cuál es: desbloquea o vuelve a guardar ese archivo sin la contraseña y añádelo de nuevo.</p>
+
+        <h3>¿Hay un límite de tamaño de archivo?</h3>
+        <p>No fixed limit is imposed, but everything happens in your tab's memory. A few dozen normal PDFs are fine; a folder of 300&nbsp;MB scans will feel slow on a modest laptop. Close other heavy tabs if a big merge stalls.</p>
+
+        <h3>¿Puedo usar el resultado comercialmente?</h3>
+        <p>Sí. El resultado es tu documento, producido en tu equipo. No reclamamos ningún derecho sobre él: consulta los <a href="terms.html">terms of use</a>.</p>
+
+        <h3 id="browsers">¿Qué navegadores funcionan?</h3>
+        <p>Versiones recientes de Chrome, Edge, Firefox, Safari y sus equivalentes móviles. El modo oscuro sigue el ajuste de tu sistema, salvo que elijas uno con el botón de la cabecera.</p>
+
+        <h2 id="contact">Contacto</h2>
+        <p>¿Has encontrado un fallo o un PDF que no se une? Escribe a <a href="mailto:hello@mypdftoolbox.com">hello@mypdftoolbox.com</a> con el navegador que usaste y lo que ocurrió. No adjuntes documentos confidenciales: describe el archivo y trataremos de reproducir el problema con una muestra.</p>
+        <p>Todas las herramientas de la página de inicio funcionan hoy. Si alguna no hace lo que necesitas, dínoslo: los comentarios sobre el flujo de trabajo deciden qué se construye o mejora después.</p>
+        <p>Hay más detalles sobre qué enviar, y en cuánto tiempo esperar respuesta, en la <a href="contact.html">contact page</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Herramientas PDF pequeñas y concretas que funcionan del todo en tu navegador. Sin subidas, sin cuentas y sin marcas de agua.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pie de página">
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+              <li><a href="merge-pdf.html">Unir PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cómo funciona</a></li>
+              <li><a href="about.html#faq">Preguntas frecuentes</a></li>
+              <li><a href="privacy.html#file-handling">Tratamiento de archivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidad</a></li>
+              <li><a href="terms.html">Condiciones de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Acerca de</a></li>
+              <li><a href="about.html#promise">Nuestra promesa</a></li>
+              <li><a href="contact.html">Contacto</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Herramientas gratuitas para tus documentos de cada día.</p>
+        <p>Hecho para funcionar sin conexión en tu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* Translations: the language files, the translated pages and the language
+   selector in the navbar. */
+
+import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+
+const en = read("i18n/en.json");
+const languageFiles = fs
+  .readdirSync(path.join(ROOT, "i18n"))
+  .filter((file) => /^[a-z]{2}\.json$/.test(file) && file !== "en.json")
+  .sort();
+
+const translatedPages = (code) =>
+  fs
+    .readdirSync(path.join(ROOT, code))
+    .filter((file) => file.endsWith(".html"))
+    .sort();
+
+function pageText(file) {
+  const html = fs
+    .readFileSync(path.join(ROOT, file), "utf8")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ");
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z]+;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/* Long English sentences should never survive on a translated page. Brand
+   names and file formats are short, so a 30-character floor skips them. */
+const englishSentences = Object.keys(en).filter((key) => key.length >= 30);
+
+test("every language file has exactly the English keys", () => {
+  expect(languageFiles.length).toBeGreaterThan(0);
+  const expected = Object.keys(en).sort();
+  for (const file of languageFiles) {
+    const dictionary = read("i18n/" + file);
+    expect(Object.keys(dictionary).sort(), file).toEqual(expected);
+    for (const key of expected) {
+      expect(typeof dictionary[key], file + " " + key).toBe("string");
+      expect(dictionary[key].trim().length, file + " " + key).toBeGreaterThan(0);
+    }
+  }
+});
+
+test("no translated page keeps an English sentence", () => {
+  for (const file of languageFiles) {
+    const code = file.replace(".json", "");
+    const offenders = [];
+    for (const page of translatedPages(code)) {
+      const text = pageText(path.join(code, page));
+      for (const sentence of englishSentences) {
+        if (text.includes(sentence)) offenders.push(code + "/" + page + ": " + sentence.slice(0, 60));
+      }
+    }
+    expect(offenders.slice(0, 15), file).toEqual([]);
+  }
+});
+
+test("translated pages declare their language, canonical and alternates", () => {
+  const codes = languageFiles.map((file) => file.replace(".json", ""));
+  for (const code of codes) {
+    for (const page of translatedPages(code)) {
+      const html = pageText(path.join(code, page));
+      expect(html.length).toBeGreaterThan(0);
+    }
+
+    const home = fs.readFileSync(path.join(ROOT, code, "index.html"), "utf8");
+    expect(home).toMatch(new RegExp('<html lang="' + code + '"'));
+    expect(home).toContain('href="https://burrell001-max.github.io/MyPDFToolBox/' + code + '/index.html"');
+    expect(home).toContain('hreflang="' + code + '"');
+    expect(home).toContain('hreflang="en"');
+    expect(home).toContain('hreflang="x-default"');
+  }
+});
+
+test("every translated URL is in the sitemap", () => {
+  const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  for (const file of languageFiles) {
+    const code = file.replace(".json", "");
+    for (const page of translatedPages(code)) {
+      /* The error page is deliberately kept out of the sitemap. */
+      if (page === "404.html") continue;
+      /* The home page is listed as a folder, not as index.html. */
+      const url = page === "index.html" ? "/MyPDFToolBox/" + code + "/" : "/MyPDFToolBox/" + code + "/" + page;
+      expect(sitemap, code + "/" + page).toContain(url);
+    }
+  }
+});
+
+test("the language button sits between the tool menu and the theme toggle", async ({ page }) => {
+  await page.goto("/index.html");
+  const button = page.locator(".nav-lang .lang-btn");
+  await expect(button).toBeVisible();
+  await expect(button).toContainText("English");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+
+  const order = await page.evaluate(() => {
+    const navItems = Array.from(document.querySelectorAll(".nav-list > li"));
+    const lang = document.querySelector(".nav-lang");
+    const allTools = Array.from(document.querySelectorAll(".nav-dd")).pop();
+    const toggle = document.querySelector(".theme-toggle");
+    return {
+      langAfterTools: navItems.indexOf(lang) > navItems.indexOf(allTools),
+      langBeforeToggle: Boolean(lang.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING)
+    };
+  });
+  expect(order).toEqual({ langAfterTools: true, langBeforeToggle: true });
+});
+
+test("the panel opens, shows the active language and closes on Escape", async ({ page }) => {
+  await page.goto("/index.html");
+  const button = page.locator(".nav-lang .lang-btn");
+  const panel = page.locator(".lang-panel");
+
+  await expect(panel).toHaveCSS("visibility", "hidden");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toHaveCSS("visibility", "visible");
+  await expect(panel.locator(".lang-opt")).toHaveCount(2);
+  await expect(panel.locator(".lang-opt.is-active")).toContainText("English");
+  await expect(panel.locator(".lang-opt.is-active .lang-tick")).toHaveCount(1);
+
+  await page.keyboard.press("Escape");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(panel).toHaveCSS("visibility", "hidden");
+});
+
+test("the panel closes on an outside click and moves with the arrow keys", async ({ page }) => {
+  await page.goto("/index.html");
+  const button = page.locator(".nav-lang .lang-btn");
+  await button.click();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator(".lang-opt").nth(1)).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.locator(".lang-opt").nth(0)).toBeFocused();
+
+  await page.locator(".site-footer").click({ position: { x: 10, y: 10 } });
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+});
+
+test("choosing a language opens the translated page and is remembered", async ({ page }) => {
+  await page.goto("/index.html");
+  await page.locator(".nav-lang .lang-btn").click();
+  await page.locator('.lang-opt[hreflang="es"]').click();
+  await page.waitForURL("**/es/index.html");
+
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator(".lang-btn")).toContainText("Español");
+  await expect(page.locator(".lang-opt.is-active")).toContainText("Español");
+  const stored = await page.evaluate(() => localStorage.getItem("mypdftoolbox-lang"));
+  expect(stored).toBe("es");
+});
+
+test("the selector works in the dark theme", async ({ page }) => {
+  await page.goto("/index.html");
+  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+  await page.locator(".nav-lang .lang-btn").click();
+  const panel = page.locator(".lang-panel");
+  await expect(panel).toHaveCSS("visibility", "visible");
+  const colours = await panel.evaluate((node) => {
+    const style = getComputedStyle(node);
+    return { background: style.backgroundColor, colour: style.color };
+  });
+  expect(colours.background).not.toBe("rgb(255, 255, 255)");
+});
+
+test("the selector lives inside the hamburger menu on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto("/index.html");
+  const button = page.locator(".nav-lang .lang-btn");
+  await expect(button).toBeHidden();
+
+  await page.locator(".nav-toggle").click();
+  await expect(button).toBeVisible();
+  await button.click();
+  await expect(page.locator(".lang-panel")).toBeVisible();
+  const columns = await page
+    .locator(".lang-panel")
+    .evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(" ").length);
+  expect(columns).toBe(1);
+});
+
+test("the browser language is only suggested, never forced", async ({ browser }) => {
+  const context = await browser.newContext({ locale: "es-ES" });
+  const page = await context.newPage();
+  await page.goto("/index.html");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  const hint = page.locator(".lang-hint");
+  await expect(hint).toBeVisible();
+  await expect(hint.locator('a[hreflang="es"]')).toBeVisible();
+
+  await hint.locator("[data-lang-hint-close]").click();
+  await expect(hint).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(".lang-hint")).toHaveCount(0);
+  await context.close();
+});
+
+test("the Spanish pages load with no script errors", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.goto("/es/merge-pdf.html");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator(".lang-btn")).toContainText("Español");
+  expect(errors).toEqual([]);
+});

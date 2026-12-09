@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF a JPG gratis — MyPDFToolBox</title>
+  <meta name="description" content="Convierte cada página de un PDF en un JPEG gratis en tu navegador. Elige la resolución, descarga páginas sueltas o todas en un ZIP. Sin subidas.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/pdf-to-jpg.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/pdf-to-jpg.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/pdf-to-jpg.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/pdf-to-jpg.html">
+  <meta property="og:type" content="sitio web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="PDF a JPG gratis — MyPDFToolBox">
+  <meta property="og:description" content="Exporta cada página del PDF como JPEG y descarga todo el conjunto en un ZIP, todo en tu dispositivo.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/es/pdf-to-jpg.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF a JPG gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Exporta cada página del PDF como JPEG y descarga todo el conjunto en un ZIP, todo en tu dispositivo.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="convert">
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unir PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar al modo oscuro" title="Cambiar al modo oscuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Convertir · Gratis</span>
+        <h1>PDF a JPG</h1>
+        <p class="page-sub">Cada página se convierte en un JPEG que puedes usar en diapositivas, chats o documentos. Tómalos uno a uno o descarga todo el conjunto en un ZIP.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="10" y="9.4" width="11.4" height="10.2" rx="2.2"></rect>
+              <circle cx="14" cy="13.2" r="1.3"></circle>
+              <path d="m10.6 18.6 3.6-3.6 2.4 2.2 2-1.8 2.4 2.2"></path>
+              <path d="M6 12.6V4.6"></path>
+              <path d="m3.4 7.2 2.6-2.6 2.6 2.6"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arrastra y suelta un PDF aquí</span>
+          <span class="dropzone-sub">o <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF cada vez. No se sube nada: las páginas se generan localmente.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Tu documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Aún no hay archivo</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Quitar este documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Aún no hay documento. Añade un PDF arriba para ver sus páginas.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="image-size">Tamaño de imagen</label>
+                <select class="select" id="image-size">
+                  <option value="96">Web — 96 DPI</option>
+                  <option value="150" selected>Estándar — 150 DPI</option>
+                  <option value="220">Grande — 220 ppp</option>
+                  <option value="300">Impresión — 300 DPI</option>
+                </select>
+              </div>
+            </div>
+            <p class="field-hint">Los ajustes más altos dan imágenes más nítidas y archivos más grandes. Las páginas se guardan como JPEG con una calidad del 92 %.</p>
+
+            <div class="section-head">
+              <h3>Vistas previas de las páginas</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Esperando un archivo…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Convertir a JPG</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Borrar</button>
+            <p class="hint">Las páginas se dibujan con pdf.js y se codifican en tu dispositivo.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Tus imágenes están listas</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="pages.zip" hidden>Descargar ZIP</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Empezar de nuevo</button>
+          </div>
+
+          <ul class="result-list" id="result-list" hidden></ul>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Acerca de la herramienta PDF a JPG</h2>
+        <p class="tool-intro">PDF a JPG dibuja cada página de un documento y la guarda como imagen JPEG. Tú eliges el tamaño de imagen y la página se dibuja con ese ancho. Cada página tiene su propio enlace de descarga, y el conjunto completo también llega en un solo archivo ZIP.</p>
+        <p>Hay sitios que solo aceptan una imagen: una ventana de chat, un formulario que pide una foto, una diapositiva que necesita una captura o un álbum de fotos. Convertir la página en JPEG hace que el contenido encaje, y la imagen se ve igual en cualquier dispositivo.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cómo se usa</h3>
+            <ol class="info-steps">
+              <li>Añade un PDF y espera a que aparezca el número de páginas.</li>
+              <li>Elige un tamaño de imagen. Un tamaño mayor mantiene nítida la letra pequeña; uno menor da archivos más ligeros.</li>
+              <li>Pulsa Convertir a JPG. Cada página se dibuja por turno, así que un documento largo tarda un momento.</li>
+              <li>Guarda una página desde su propio enlace, o descarga el ZIP cuando quieras el conjunto completo.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por qué usar esta herramienta</h3>
+            <p>La imagen se hace a partir de la página tal como se dibuja en pantalla, así que la maquetación que ves es la que obtienes. Los colores, las fotos y los gráficos salen bien. Una página que mezcla un gráfico y un pie se queda de una pieza, porque la página entera se dibuja antes de guardarla.</p>
+            <p>Choose the size for the place the picture goes. Around 1000 pixels wide suits a chat or a web page, and a much larger size suits printing. If you need the words as words, <a href="pdf-to-word.html">PDF a Word</a> es la herramienta adecuada.</p>
+          </div>
+        </div>
+
+        <h3>Preguntas frecuentes</h3>
+        <div class="faq">
+          <details>
+            <summary>¿Qué tamaño de imagen debo elegir?</summary>
+            <p>Elige según dónde se verá la imagen. Una pantalla de móvil o una página web van bien con un tamaño modesto. Para imprimir, o para una página con letra muy pequeña, elige más grande y cuenta con un archivo más pesado.</p>
+          </details>
+          <details>
+            <summary>¿Puedo convertir solo una página?</summary>
+            <p>La herramienta dibuja todas las páginas, porque un documento se abre entero. Aun así descargas solo la página que quieres desde su propio enlace, e ignoras el ZIP.</p>
+          </details>
+          <details>
+            <summary>¿El texto sigue siendo buscable?</summary>
+            <p>No. Un JPEG contiene píxeles, no letras, así que una búsqueda en la imagen no encuentra nada. Conserva el PDF original cuando las palabras importen.</p>
+          </details>
+          <details>
+            <summary>¿Por qué las letras pequeñas se ven ásperas?</summary>
+            <p>JPEG es un formato comprimido y el texto pequeño es lo primero que sufre. Prueba un tamaño de imagen mayor. Si la página es casi todo texto, un tamaño mayor suele resolverlo.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se llaman los archivos?</summary>
+            <p>Las páginas se numeran en orden, empezando por page-1.jpg, así que el conjunto se ordena como se lee el documento.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>El PDF se abre y se dibuja dentro de esta pestaña. Ninguna página se sube y no se guarda copia al salir. Un archivo de más de 25 MB trae un aviso de que el trabajo es lento; uno de más de 100 MB se rechaza antes de leerlo.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Herramientas PDF pequeñas y concretas que funcionan del todo en tu navegador. Sin subidas, sin cuentas y sin marcas de agua.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pie de página">
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+              <li><a href="merge-pdf.html">Unir PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cómo funciona</a></li>
+              <li><a href="about.html#faq">Preguntas frecuentes</a></li>
+              <li><a href="privacy.html#file-handling">Tratamiento de archivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidad</a></li>
+              <li><a href="terms.html">Condiciones de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Acerca de</a></li>
+              <li><a href="about.html#promise">Nuestra promesa</a></li>
+              <li><a href="contact.html">Contacto</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Herramientas gratuitas para tus documentos de cada día.</p>
+        <p>Hecho para funcionar sin conexión en tu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../vendor/jszip.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/pdf-to-jpg.js"></script>
+</body>
+</html>

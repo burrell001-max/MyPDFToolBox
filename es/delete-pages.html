@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eliminar páginas de PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Elimina páginas de un PDF gratis en tu navegador. Haz clic en las páginas que quieres quitar, revísalas y descarga el archivo recortado. No se sube nada.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/delete-pages.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/delete-pages.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/delete-pages.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/delete-pages.html">
+  <meta property="og:type" content="sitio web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Eliminar páginas de PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Quita las páginas que no quieras de un PDF y descarga el archivo recortado.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/es/delete-pages.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eliminar páginas de PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Quita las páginas que no quieras de un PDF y descarga el archivo recortado.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unir PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar al modo oscuro" title="Cambiar al modo oscuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Organizar · Gratis</span>
+        <h1>Eliminar páginas de PDF</h1>
+        <p class="page-sub">Haz clic en las páginas que quieres quitar, revisa las vistas previas y descarga una copia sin ellas. Tu archivo original queda intacto.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 6.6h16"></path>
+              <path d="M9.2 6.6V4.4h5.6v2.2"></path>
+              <path d="M6.4 6.6 7.3 19a2.4 2.4 0 0 0 2.4 2.2h4.6a2.4 2.4 0 0 0 2.4-2.2l.9-12.4"></path>
+              <path d="M10.4 10.6v6.2M13.6 10.6v6.2"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arrastra y suelta un PDF aquí</span>
+          <span class="dropzone-sub">o <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF cada vez. Las vistas previas se dibujan localmente, así que nada sale de tu dispositivo.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Tu documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Aún no hay archivo</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Quitar este documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Aún no hay documento. Añade un PDF arriba para ver sus páginas.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="toolbar">
+              <button class="btn btn-ghost btn-sm" id="select-all" type="button">Seleccionar todas las páginas</button>
+              <button class="btn btn-ghost btn-sm" id="clear-selection" type="button">Quitar selección</button>
+            </div>
+
+            <div class="section-head">
+              <h3>Vistas previas de las páginas</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Esperando un archivo…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+            <p class="field-hint" id="selection-hint">Haz clic en una página para marcarla y eliminarla. Las páginas marcadas se resaltan en rojo.</p>
+            <p class="field-error" id="selection-error" role="alert" hidden></p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="delete-btn" type="button" disabled>Eliminar las páginas seleccionadas</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Borrar</button>
+            <p class="hint">Tiene que quedar al menos una página en el documento.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Tu PDF recortado está listo</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="trimmed.pdf" hidden>Descargar PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Empezar de nuevo</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Acerca de la herramienta Eliminar páginas</h2>
+        <p class="tool-intro">Muchos documentos llevan páginas que nadie necesita: una hoja en blanco entre capítulos, una lista de precios hecha para otro cliente, una nota interna. Eliminar páginas te deja señalar las hojas que no quieres y sacarlas del archivo.</p>
+        <p>El documento se abre como una cuadrícula de imágenes de página. No tienes que leer números de página para encontrar la hoja que buscas. Después la herramienta crea un PDF nuevo con lo que queda, y las páginas que conservas se siguen en el mismo orden que antes.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cómo se usa</h3>
+            <ol class="info-steps">
+              <li>Suelta un PDF en la página o usa el enlace de búsqueda para elegir uno de tu dispositivo.</li>
+              <li>Recorre las imágenes de las páginas y haz clic en cada página que quieras quitar. Haz clic otra vez para conservarla.</li>
+              <li>Para empezar desde un documento vacío, usa el botón que marca todas las páginas y desmarca después las pocas que necesites.</li>
+              <li>Borra todas las marcas con un clic si pierdes la cuenta y empieza de nuevo.</li>
+              <li>Pulsa el botón y descarga el archivo nuevo. Las páginas que conservas se copian tal como están.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por qué usar esta herramienta</h3>
+            <p>Un número de página por sí solo es una mala guía en un escaneo largo. Las imágenes de página muestran la hoja misma, así que puedes conservar una foto y descartar un reverso vacío sin abrir otro programa.</p>
+            <p>No se reescribe nada en las páginas que se quedan. El texto, las imágenes y el tamaño de página se copian, así que una página que conservas se ve exactamente igual que antes.</p>
+          </div>
+        </div>
+
+        <h3>Preguntas frecuentes</h3>
+        <div class="faq">
+          <details>
+            <summary>¿Esto cambia el archivo de mi ordenador?</summary>
+            <p>No. La herramienta lee el archivo que elegiste y escribe un segundo archivo. El original queda intacto, así que siempre puedes volver a él.</p>
+          </details>
+          <details>
+            <summary>¿Puedo quitar páginas de un escaneo sin texto?</summary>
+            <p>Sí. La cuadrícula muestra una imagen de cada página, y eso funciona igual para una carta fotografiada que para un documento hecho en un ordenador.</p>
+          </details>
+          <details>
+            <summary>¿Puedo elegir varias páginas de una vez?</summary>
+            <p>Sí. Cada página conserva su propia marca, así que puedes quitar una serie de páginas o tres páginas de partes distintas del archivo.</p>
+          </details>
+          <details>
+            <summary>¿Y si marco la página equivocada?</summary>
+            <p>Haz clic otra vez en la misma página para quitar la marca. Si has marcado muchas páginas y pierdes la cuenta, borra las marcas y empieza de nuevo.</p>
+          </details>
+          <details>
+            <summary>¿Se renumerarán las páginas restantes?</summary>
+            <p>El orden no cambia, pero el archivo es más corto. Los números impresos en las páginas se quedan como estaban, así que un documento que acababa en la página 12 puede acabar ahora en la 9. Usa <a href="page-numbers.html">Números de página</a> para empezar de nuevo.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>El archivo se lee y el nuevo se escribe dentro de esta pestaña del navegador. No se envía nada a un servidor, no se guarda nada al cerrar la página y no hay ninguna cuenta para entrar. Los archivos de más de 100 MB se rechazan antes de abrirlos, y a partir de 25 MB un aviso dice que pueden tardar en dibujarse.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Herramientas PDF pequeñas y concretas que funcionan del todo en tu navegador. Sin subidas, sin cuentas y sin marcas de agua.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pie de página">
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+              <li><a href="merge-pdf.html">Unir PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cómo funciona</a></li>
+              <li><a href="about.html#faq">Preguntas frecuentes</a></li>
+              <li><a href="privacy.html#file-handling">Tratamiento de archivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidad</a></li>
+              <li><a href="terms.html">Condiciones de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Acerca de</a></li>
+              <li><a href="about.html#promise">Nuestra promesa</a></li>
+              <li><a href="contact.html">Contacto</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Herramientas gratuitas para tus documentos de cada día.</p>
+        <p>Hecho para funcionar sin conexión en tu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/delete-pages.js"></script>
+</body>
+</html>

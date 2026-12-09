@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dividir archivos PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Divide un PDF gratis en tu navegador. Extrae páginas concretas a un PDF nuevo o guarda cada página como archivo aparte. Sin subidas y sin registro.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/split-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/split-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/split-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/split-pdf.html">
+  <meta property="og:type" content="sitio web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Dividir archivos PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Extrae páginas o divide un PDF en un archivo por página, todo en tu navegador.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/es/split-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dividir archivos PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Extrae páginas o divide un PDF en un archivo por página, todo en tu navegador.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unir PDF</a></li>
+          <li><a href="split-pdf.html" aria-current="page">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar al modo oscuro" title="Cambiar al modo oscuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Organizar · Gratis</span>
+        <h1>Dividir archivos PDF</h1>
+        <p class="page-sub">Lleva las páginas que necesitas a un documento nuevo, o guarda cada página como archivo aparte. El PDF se lee en esta pestaña y nunca se sube.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+              <path d="M12 3.5v17" stroke-dasharray="2.4 2.8"></path>
+              <path d="m7.6 9.2 1.8 2.8-1.8 2.8"></path>
+              <path d="m16.4 9.2-1.8 2.8 1.8 2.8"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arrastra y suelta un PDF aquí</span>
+          <span class="dropzone-sub">o <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF cada vez. No se sube nada: las páginas se previsualizan localmente.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Tu documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Aún no hay archivo</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Quitar este documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Aún no hay documento. Añade un PDF arriba para ver sus páginas.</p>
+
+          <div id="tool-controls" hidden>
+            <fieldset class="mode-field">
+              <legend class="sr-only">Modo de división</legend>
+              <div class="segmented">
+                <label>
+                  <input type="radio" name="split-mode" value="extraer" checked>
+                  <span>Extraer páginas</span>
+                </label>
+                <label>
+                  <input type="radio" name="split-mode" value="cada uno">
+                  <span>Dividir todas las páginas</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="extract-controls" id="extract-controls">
+              <label class="field-label" for="page-range">Páginas que extraer</label>
+              <input class="field" id="page-range" type="text" inputmode="numeric" placeholder="1-3, 5, 8-10" autocomplete="off" spellcheck="false" aria-describedby="range-hint range-error">
+              <p class="field-hint" id="range-hint">Separa las páginas con comas y usa un guion para los intervalos. Haz clic en una vista previa de abajo para añadir o quitar esa página.</p>
+              <p class="field-error" id="range-error" role="alert" hidden></p>
+            </div>
+
+            <div class="section-head">
+              <h3>Vistas previas de las páginas</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Esperando un archivo…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="split-btn" type="button" disabled>Extraer páginas</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Borrar</button>
+            <p class="hint">Las vistas previas las dibuja pdf.js en tu dispositivo.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Tus páginas están listas</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="paginas-extraidas.pdf" hidden>Descargar PDF</a>
+            <button class="btn btn-primary" id="download-all-btn" type="button" hidden>Descargar todo</button>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Empezar de nuevo</button>
+          </div>
+
+          <ul class="result-list" id="result-list" hidden></ul>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Acerca de la herramienta Dividir PDF</h2>
+        <p class="tool-intro">Los documentos largos suelen llevar páginas que el lector no necesita: una portada, un anexo, una tanda de escaneos en blanco al final. Dividir PDF copia las páginas que indiques en un archivo nuevo y más pequeño.</p>
+        <p>Describes las páginas como lo dirías en voz alta, por ejemplo 1-3, 5. La herramienta toma exactamente esas páginas, en ese orden, y deja intacto el documento original.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cómo se usa</h3>
+            <ol class="info-steps">
+              <li>Añade el PDF que quieres reducir. Su número de páginas aparece bajo el nombre del archivo.</li>
+              <li>Escribe las páginas que necesitas en el campo de intervalo. Las comas separan grupos, así que también vale 1, 4-6, 9.</li>
+              <li>Lee la línea de resultado antes de pulsar nada: indica cuántas páginas saldrán.</li>
+              <li>Pulsa Dividir PDF y descarga el documento nuevo.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por qué usar esta herramienta</h3>
+            <p>Escribir un intervalo es más fiable que ir haciendo clic en las miniaturas. Del cuatro al nueve no deja dudas, y la herramienta rechaza un número que esté fuera del documento en lugar de crear en silencio un archivo vacío.</p>
+            <p>Como las páginas se copian y no se mueven, un mismo original se puede dividir varias veces seguidas. Un trabajo por capítulos son tres divisiones del mismo archivo abierto en lugar de tres vueltas al original.</p>
+          </div>
+        </div>
+
+        <h3>Preguntas frecuentes</h3>
+        <div class="faq">
+          <details>
+            <summary>¿Puedo elegir páginas que no están seguidas?</summary>
+            <p>Sí. Escríbelas como una lista, por ejemplo 1, 4, 9-12. Las páginas salen en el orden en que las escribiste.</p>
+          </details>
+          <details>
+            <summary>¿Y si escribo un número de página que no existe?</summary>
+            <p>La herramienta se detiene y te dice qué número está fuera del documento. No se crea nada a partir de un intervalo que no tiene sentido.</p>
+          </details>
+          <details>
+            <summary>¿Dividir quita páginas del original?</summary>
+            <p>No. Escribe un archivo nuevo con las páginas que elijas. El original conserva todas sus páginas y no cambia.</p>
+          </details>
+          <details>
+            <summary>¿Puedo obtener un archivo por página?</summary>
+            <p>Esta página crea un PDF a partir de un intervalo. Para obtener un conjunto página a página, divide el mismo documento otra vez con un solo número cada vez.</p>
+          </details>
+          <details>
+            <summary>¿Funciona con un PDF escaneado?</summary>
+            <p>Sí. Dividir copia páginas enteras, así que un escaneo sin capa de texto se trata como cualquier otra página. No se lee nada del texto.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>El archivo se lee, se copian las páginas elegidas y el PDF nuevo se te entrega desde la memoria de esta pestaña. No hay paso de subida ni copia guardada. Los archivos muy grandes se paran en la puerta: más de 100 MB se rechazan, y más de 25 MB muestra un aviso antes de empezar el trabajo.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Herramientas PDF pequeñas y concretas que funcionan del todo en tu navegador. Sin subidas, sin cuentas y sin marcas de agua.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pie de página">
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+              <li><a href="merge-pdf.html">Unir PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cómo funciona</a></li>
+              <li><a href="about.html#faq">Preguntas frecuentes</a></li>
+              <li><a href="privacy.html#file-handling">Tratamiento de archivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidad</a></li>
+              <li><a href="terms.html">Condiciones de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Acerca de</a></li>
+              <li><a href="about.html#promise">Nuestra promesa</a></li>
+              <li><a href="contact.html">Contacto</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Herramientas gratuitas para tus documentos de cada día.</p>
+        <p>Hecho para funcionar sin conexión en tu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/split-pdf.js"></script>
+</body>
+</html>

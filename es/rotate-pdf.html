@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotar páginas de PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Gira páginas de un PDF gratis en tu navegador. Gira páginas sueltas o todo el documento, revisa el resultado y descarga. Tu archivo nunca se sube.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/rotate-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/rotate-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/rotate-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/rotate-pdf.html">
+  <meta property="og:type" content="sitio web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Rotar páginas de PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Endereza los escaneos torcidos y corrige la orientación de las páginas, directamente en tu navegador.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/es/rotate-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rotar páginas de PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Endereza los escaneos torcidos y corrige la orientación de las páginas, directamente en tu navegador.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unir PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar al modo oscuro" title="Cambiar al modo oscuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Editar · Gratis</span>
+        <h1>Girar páginas de un PDF</h1>
+        <p class="page-sub">Endereza los escaneos torcidos página a página o gira todo el documento de una vez. La rotación se guarda en el propio PDF.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8"></path>
+              <path d="M20.4 4.2v4.6h-4.6"></path>
+              <rect x="9" y="9" width="6" height="6" rx="1.4"></rect>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arrastra y suelta un PDF aquí</span>
+          <span class="dropzone-sub">o <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF cada vez. Previsualiza las páginas y gíralas sin salir de esta pestaña.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Tu documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Aún no hay archivo</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Quitar este documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Aún no hay documento. Añade un PDF arriba para ver sus páginas.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="toolbar">
+              <button class="btn btn-ghost btn-sm" id="rotate-all-left" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20.2 12a8.2 8.2 0 1 0-2.4 5.8"></path>
+                  <path d="M20.4 19.8v-4.6h-4.6"></path>
+                </svg>
+                Girar todo a la izquierda
+              </button>
+              <button class="btn btn-ghost btn-sm" id="rotate-all-right" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3.8 12a8.2 8.2 0 1 1 2.4 5.8"></path>
+                  <path d="M3.6 19.8v-4.6h4.6"></path>
+                </svg>
+                Girar todo a la derecha
+              </button>
+              <button class="btn btn-ghost btn-sm" id="reset-rotations" type="button" disabled>Restablecer giro</button>
+            </div>
+
+            <div class="section-head">
+              <h3>Vistas previas de las páginas</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Esperando un archivo…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Aplicar giro</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Borrar</button>
+            <p class="hint">Cada página gira en pasos de 90° y conserva su nueva orientación al guardar.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Tu PDF girado está listo</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="rotated.pdf" hidden>Descargar PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Empezar de nuevo</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Acerca de la herramienta Girar PDF</h2>
+        <p class="tool-intro">Las páginas llegan torcidas por motivos sencillos: el escáner gira la hoja, la foto del móvil se toma en el sentido largo o una herramienta de maquetación exporta con la orientación equivocada. Girar PDF pone las páginas derechas y las guarda así.</p>
+        <p>Puedes girar todo el documento de una vez o corregir una sola página que no sigue a las demás.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cómo se usa</h3>
+            <ol class="info-steps">
+              <li>Añade el PDF. Aparece una miniatura de cada página en su orientación actual.</li>
+              <li>Usa los dos botones redondos para girar todas las páginas a la vez, o fija el ángulo de una en una.</li>
+              <li>Mira las miniaturas, ya que la vista previa muestra la página tal como se guardará.</li>
+              <li>Pulsa Aplicar giro y descarga el archivo.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por qué usar esta herramienta</h3>
+            <p>The angle is written into the page, not into the viewer. A page turned here opens the same way in a desktop reader, on a phone, and in the print shop's system, so the fix travels with the file.</p>
+            <p>Los documentos mixtos necesitan el control página a página más que un giro general. Un plano horizontal dentro de un informe vertical debe seguir horizontal, mientras que el escaneo de al lado necesita un cuarto de vuelta. Ajustar cada página por separado mantiene correctos los dos.</p>
+          </div>
+        </div>
+
+        <h3>Preguntas frecuentes</h3>
+        <div class="faq">
+          <details>
+            <summary>¿Girar cambia el contenido de una página?</summary>
+            <p>No. El texto, las imágenes y los enlaces se quedan donde están. Solo cambia el ángulo de visión guardado con la página.</p>
+          </details>
+          <details>
+            <summary>¿Puedo girar páginas en los dos sentidos?</summary>
+            <p>Sí. Un cuarto de vuelta a la izquierda o a la derecha cubre todos los casos, porque cuatro cuartos de vuelta devuelven la página a donde empezó.</p>
+          </details>
+          <details>
+            <summary>¿Usará mi impresora la nueva orientación?</summary>
+            <p>La mayoría de los lectores respetan la rotación guardada, así que la vista previa de impresión debería mostrar la página corregida. Revisa la vista previa una vez antes de una impresión grande.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa con las páginas de tamaños distintos?</summary>
+            <p>Cada página gira sobre su propio centro y conserva su lugar en el documento. Una página ancha sigue ancha y una alta sigue alta.</p>
+          </details>
+          <details>
+            <summary>¿Puedo deshacer un giro?</summary>
+            <p>Vuelve a abrir el archivo guardado y gira la página al otro lado, o añade tres cuartos de vuelta más. Esta herramienta suma su giro al ángulo que ya tiene la página.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>El PDF nunca sale de esta pestaña. El navegador abre el archivo, los giros nuevos van a una copia recién hecha y tu descarga sale directamente de la memoria. No se registra nada y no queda nada al cerrar la pestaña. Los archivos de más de 100 MB se paran antes de leerlos, y los de más de 25 MB llevan un aviso y siguen funcionando.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Herramientas PDF pequeñas y concretas que funcionan del todo en tu navegador. Sin subidas, sin cuentas y sin marcas de agua.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pie de página">
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+              <li><a href="merge-pdf.html">Unir PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cómo funciona</a></li>
+              <li><a href="about.html#faq">Preguntas frecuentes</a></li>
+              <li><a href="privacy.html#file-handling">Tratamiento de archivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidad</a></li>
+              <li><a href="terms.html">Condiciones de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Acerca de</a></li>
+              <li><a href="about.html#promise">Nuestra promesa</a></li>
+              <li><a href="contact.html">Contacto</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Herramientas gratuitas para tus documentos de cada día.</p>
+        <p>Hecho para funcionar sin conexión en tu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/rotate-pdf.js"></script>
+</body>
+</html>

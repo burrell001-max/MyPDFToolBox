@@ -1,0 +1,185 @@
+/* Build the translated folders from i18n/<lang>.json and the English pages.
+   For every page it copies the English HTML, swaps the page text for the
+   translation, points assets at ../, and writes canonical and hreflang links.
+   The English pages get the same hreflang links.
+   Run from the site root:  node tools/i18n-build.mjs */
+
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const SITE = "https://burrell001-max.github.io/MyPDFToolBox/";
+
+/* Add a language here, translate i18n/<code>.json, run this script, and add the
+   code to js/nav.js. Only languages whose file is complete are enabled. */
+const LANGUAGES = [
+  { code: "en", name: "English", dir: "ltr", enabled: true },
+  { code: "es", name: "Español", dir: "ltr", enabled: true },
+  { code: "fr", name: "Français", dir: "ltr", enabled: false },
+  { code: "de", name: "Deutsch", dir: "ltr", enabled: false },
+  { code: "pt", name: "Português", dir: "ltr", enabled: false },
+  { code: "it", name: "Italiano", dir: "ltr", enabled: false },
+  { code: "ru", name: "Русский", dir: "ltr", enabled: false },
+  { code: "id", name: "Bahasa Indonesia", dir: "ltr", enabled: false }
+];
+
+const LIVE = LANGUAGES.filter((language) => language.enabled);
+const PAGES = fs
+  .readdirSync(ROOT)
+  .filter((name) => name.endsWith(".html"))
+  .sort();
+
+const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", file), "utf8"));
+
+function escapeRe(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/* A blank used for numbers, so "Page 12 is outside 1–40." still finds its key. */
+const numberless = (text) => text.replace(/\d+(?:[.,]\d+)?/g, "#");
+
+function makeDictionary(source) {
+  const exact = new Map();
+  const loose = new Map();
+  for (const [english, translated] of Object.entries(source)) {
+    if (translated === english) continue;
+    exact.set(english, translated);
+    const shape = numberless(english);
+    if (!loose.has(shape)) loose.set(shape, translated);
+  }
+  return { exact, loose };
+}
+
+function translateText(text, dictionary) {
+  const trimmed = text.trim();
+  if (!trimmed) return text;
+  const exact = dictionary.exact.get(trimmed);
+  if (exact) return text.replace(trimmed, exact);
+
+  /* Messages that carry a number: keep the number, translate the frame. */
+  const shape = numberless(trimmed);
+  const frame = dictionary.loose.get(shape);
+  if (frame) {
+    const numbers = trimmed.match(/\d+(?:[.,]\d+)?/g) || [];
+    let index = 0;
+    const filled = frame.replace(/#/g, () => numbers[index++] ?? "#");
+    return text.replace(trimmed, filled);
+  }
+  return text;
+}
+
+/* Translate the parts of the page a visitor reads, never script or style. */
+function translateHtml(html, dictionary) {
+  const blocks = [];
+  const stripped = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, (match) => {
+    blocks.push(match);
+    return "\u0000" + (blocks.length - 1) + "\u0000";
+  });
+
+  let out = stripped.replace(/>([^<>]+)</g, (match, text) => ">" + translateText(text, dictionary) + "<");
+  out = out.replace(/(content|title|aria-label|placeholder|alt|value|download)="([^"]*)"/g, (match, name, value) => {
+    if (!value || /^https?:/.test(value) || value.startsWith("#")) return match;
+    return name + '="' + translateText(value, dictionary) + '"';
+  });
+
+  return out.replace(/\u0000(\d+)\u0000/g, (match, index) => blocks[Number(index)]);
+}
+
+/* Assets live one folder up once a page sits in /es/ or /fr/. */
+function fixAssets(html) {
+  return html
+    .replace(/(href|src)="(css|js|vendor|assets|i18n)\//g, '$1="../$2/')
+    .replace(/url\('?(assets)\//g, "url('../$1/");
+}
+
+function headLinks(page, code) {
+  const alternates = LIVE.map(
+    (language) =>
+      `  <link rel="alternate" hreflang="${language.code}" href="${SITE}${
+        language.code === "en" ? "" : language.code + "/"
+      }${page}">`
+  );
+  alternates.push(`  <link rel="alternate" hreflang="x-default" href="${SITE}${page}">`);
+  return alternates.join("\n");
+}
+
+function setDocumentHead(html, page, code) {
+  const language = LIVE.find((item) => item.code === code) || LANGUAGES[0];
+  const ownUrl = SITE + (code === "en" ? "" : code + "/") + page;
+
+  /* Clear the tags this script owns, so a rebuild never stacks duplicates. */
+  html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?/g, "");
+
+  html = html.replace(/<html[^>]*>/, (tag) => {
+    const rest = tag
+      .replace(/^<html/, "")
+      .replace(/\s*\b(?:lang|dir|data-lang-base)="[^"]*"/g, "")
+      .replace(/\s*>$/, "");
+    return `<html lang="${code}" dir="${language.dir}" data-lang-base="${
+      code === "en" ? "" : "../"
+    }"${rest}>`;
+  });
+
+  html = html.replace(
+    /[ \t]*<link rel="canonical" href="[^"]*">/,
+    `  <link rel="canonical" href="${ownUrl}">\n${headLinks(page, code)}`
+  );
+
+  html = html.replace(
+    /<meta property="og:url" content="[^"]*">/,
+    `<meta property="og:url" content="${ownUrl}">`
+  );
+
+  if (code !== "en" && !/js\/i18n-runtime\.js/.test(html)) {
+    html = html.replace(
+      /(<script src="(?:\.\.\/)?js\/pdf-tools-common\.js"><\/script>|<script src="(?:\.\.\/)?js\/nav\.js"><\/script>)/,
+      (match) => match + '\n  <script src="../js/i18n-runtime.js"></script>'
+    );
+  }
+
+  return html;
+}
+
+let written = 0;
+for (const language of LIVE) {
+  const dictionary = makeDictionary(language.code === "en" ? {} : readJson(language.code + ".json"));
+  const folder = language.code === "en" ? ROOT : path.join(ROOT, language.code);
+  if (language.code !== "en") fs.mkdirSync(folder, { recursive: true });
+
+  for (const page of PAGES) {
+    const source = fs.readFileSync(path.join(ROOT, page), "utf8");
+    let html = language.code === "en" ? source : translateHtml(fixAssets(source), dictionary);
+    html = setDocumentHead(html, page, language.code);
+    fs.writeFileSync(path.join(folder, page), html);
+    written++;
+  }
+}
+
+/* Add the translated URLs to the sitemap. Old translated entries go first so a
+   rebuild never stacks duplicates. */
+const sitemapPath = path.join(ROOT, "sitemap.xml");
+let sitemap = fs.readFileSync(sitemapPath, "utf8");
+const translatedCodes = LIVE.filter((language) => language.code !== "en").map((language) => language.code);
+if (translatedCodes.length) {
+  const pattern = new RegExp(
+    `[ \\t]*<url>\\s*<loc>[^<]*/(?:${translatedCodes.join("|")})/[^<]*</loc>[\\s\\S]*?</url>\\n?`,
+    "g"
+  );
+  sitemap = sitemap.replace(pattern, "");
+}
+
+const englishUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+let extra = "";
+for (const code of translatedCodes) {
+  for (const url of englishUrls) {
+    if (!url.startsWith(SITE)) continue;
+    const local = url.slice(SITE.length);
+    extra +=
+      "  <url>\n    <loc>" + SITE + code + "/" + local + "</loc>\n" +
+      "    <lastmod>2026-12-09</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n";
+  }
+}
+sitemap = sitemap.replace("</urlset>", extra + "</urlset>");
+fs.writeFileSync(sitemapPath, sitemap);
+
+console.log("pages written:", written, "languages:", LIVE.map((l) => l.code).join(", "));

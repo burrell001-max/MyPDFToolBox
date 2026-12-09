@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recortar PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Recorta páginas de PDF gratis en tu navegador. Ajusta los márgenes de cada borde, mira el resultado en las vistas previas y descarga el documento recortado. Sin subidas.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/crop-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/crop-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/crop-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/crop-pdf.html">
+  <meta property="og:type" content="sitio web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Recortar PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Recorta márgenes y bordes de escáner en todas las páginas, con una vista previa de lo que queda.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/es/crop-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Recortar PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Recorta márgenes y bordes de escáner en todas las páginas, con una vista previa de lo que queda.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unir PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar al modo oscuro" title="Cambiar al modo oscuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Editar · Gratis</span>
+        <h1>Recortar páginas de PDF</h1>
+        <p class="page-sub">Recorta los bordes del escáner y los márgenes amplios de todas las páginas. Indica cuánto cortar de cada lado y revisa el recuadro discontinuo en las vistas previas antes de guardar.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6.2 2.8v13.4a2 2 0 0 0 2 2h13"></path>
+              <path d="M2.8 6.2h13.4a2 2 0 0 1 2 2v13"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arrastra y suelta un PDF aquí</span>
+          <span class="dropzone-sub">o <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF cada vez. No se sube nada: las páginas se previsualizan localmente.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Tu documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Aún no hay archivo</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Quitar este documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Aún no hay documento. Añade un PDF arriba para ver sus páginas.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="crop-top">Recortar arriba (mm)</label>
+                <input class="field" id="crop-top" type="number" min="0" max="500" step="1" value="10" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="crop-right">Recortar derecha (mm)</label>
+                <input class="field" id="crop-right" type="number" min="0" max="500" step="1" value="10" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="crop-bottom">Recortar abajo (mm)</label>
+                <input class="field" id="crop-bottom" type="number" min="0" max="500" step="1" value="10" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="crop-left">Recortar izquierda (mm)</label>
+                <input class="field" id="crop-left" type="number" min="0" max="500" step="1" value="10" inputmode="numeric">
+              </div>
+            </div>
+
+            <p class="field-hint" id="crop-summary">El recuadro discontinuo de cada vista previa muestra lo que se queda. Pon cualquier lado en 0 para no tocarlo.</p>
+            <p class="field-error" id="options-error" role="alert" hidden></p>
+
+            <div class="section-head">
+              <h3>Vistas previas de las páginas</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Esperando un archivo…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Recortar páginas</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Borrar</button>
+            <p class="hint">Las vistas previas las dibuja pdf.js en tu dispositivo.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Tu PDF recortado está listo</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="cropped.pdf" hidden>Descargar PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Empezar de nuevo</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Acerca de la herramienta Recortar PDF</h2>
+        <p class="tool-intro">Recortar PDF ajusta el borde alrededor de las páginas de un documento. Indicas un margen en milímetros para cada lado y la herramienta reduce la página en esa cantidad. Las palabras y las imágenes se quedan donde están, así que aparece la misma página, solo que más cerca del borde.</p>
+        <p>Los escáneres suelen dejar una franja oscura en un lado, y la foto de un papel trae también la mesa que hay detrás. Quitar ese borde da una página más limpia para leer y una hoja más pequeña para imprimir. Los marcos de las vistas previas muestran el resultado antes de que descargues nada. Si un marco corta el texto, baja la cifra y vuelve a comprobarlo.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cómo se usa</h3>
+            <ol class="info-steps">
+              <li>Suelta un PDF en la página o elige uno de tu dispositivo. Cada página aparece como vista previa con un marco dibujado encima.</li>
+              <li>Indica los milímetros que quieres quitar arriba, a la derecha, abajo y a la izquierda.</li>
+              <li>Mira los marcos. La parte dentro de un marco es lo que conservará la página.</li>
+              <li>Pulsa Recortar PDF y luego descarga el archivo nuevo.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por qué usar esta herramienta</h3>
+            <p>Recortar aquí es un cambio de página, no una edición de la imagen. La herramienta reescribe el marco de la página, así que el nuevo tamaño se mantiene en cualquier lector y el borde no vuelve cuando otra persona imprime el archivo.</p>
+            <p>It suits a scan with a wide rim, a screenshot that holds one column and a lot of empty space, or a two-up scan that leaves a blank half. When a page needs a different order as well, <a href="organize-pdf.html">Organizar PDF</a> hace esa parte.</p>
+          </div>
+        </div>
+
+        <h3>Preguntas frecuentes</h3>
+        <div class="faq">
+          <details>
+            <summary>¿Recortar borra lo que queda fuera del marco?</summary>
+            <p>No. Cambia el marco de la página, así que el contenido de fuera queda oculto, no eliminado. No uses el recorte para esconder texto privado. Elimina esa página o usa una herramienta de censura adecuada cuando la tengas.</p>
+          </details>
+          <details>
+            <summary>¿Tendrá cada página el mismo margen?</summary>
+            <p>Sí. Los cuatro números se aplican a todas las páginas del documento, lo que hace que una pila de escaneos se vea uniforme.</p>
+          </details>
+          <details>
+            <summary>¿Puedo añadir un margen blanco en lugar de quitarlo?</summary>
+            <p>No. Esta herramienta solo quita espacio. Para añadir un borde, imprime en un papel más grande.</p>
+          </details>
+          <details>
+            <summary>¿Son exactas mis medidas?</summary>
+            <p>Son parecidas. La herramienta convierte milímetros a puntos, la unidad que usa un PDF. Una impresora puede desviarse uno o dos milímetros.</p>
+          </details>
+          <details>
+            <summary>¿El texto cambia al recortar?</summary>
+            <p>No. El texto y las imágenes no se tocan. Solo se hace más pequeña la parte visible de cada página.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Tu PDF se abre en esta pestaña y el archivo nuevo se crea en la memoria. No se envía nada a un servidor y no se guarda nada, así que la descarga solo existe mientras la página siga abierta. Un archivo de más de 25 MB muestra un aviso de que el trabajo puede ser lento; uno de más de 100 MB se rechaza.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Herramientas PDF pequeñas y concretas que funcionan del todo en tu navegador. Sin subidas, sin cuentas y sin marcas de agua.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pie de página">
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+              <li><a href="merge-pdf.html">Unir PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cómo funciona</a></li>
+              <li><a href="about.html#faq">Preguntas frecuentes</a></li>
+              <li><a href="privacy.html#file-handling">Tratamiento de archivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidad</a></li>
+              <li><a href="terms.html">Condiciones de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Acerca de</a></li>
+              <li><a href="about.html#promise">Nuestra promesa</a></li>
+              <li><a href="contact.html">Contacto</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Herramientas gratuitas para tus documentos de cada día.</p>
+        <p>Hecho para funcionar sin conexión en tu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/crop-pdf.js"></script>
+</body>
+</html>

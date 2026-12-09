@@ -288,6 +288,196 @@
   );
   allToolsItem.parentNode.removeChild(allToolsItem);
 
+  /* ---------- Language selector ---------- */
+  /* Only languages with a complete file in i18n/ are listed. To add one:
+     translate i18n/<code>.json, run tools/i18n-build.mjs, then add it here
+     and in the LANGUAGES list inside the build script. */
+  var LANGUAGES = [
+    { code: "en", name: "English" },
+    { code: "es", name: "Español" }
+  ];
+
+  var currentLang = document.documentElement.getAttribute("lang") || "en";
+  var langBase = document.documentElement.getAttribute("data-lang-base") || "";
+  var thisPage = (window.location.pathname.split("/").pop() || "index.html").split("?")[0] || "index.html";
+
+  function pageFor(code) {
+    return langBase + (code === "en" ? "" : code + "/") + thisPage;
+  }
+
+  var GLOBE =
+    '<svg class="icon lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="12" r="8.6"></circle>' +
+    '<path d="M3.6 12h16.8"></path>' +
+    '<path d="M12 3.4c2.4 2.6 3.6 5.5 3.6 8.6s-1.2 6-3.6 8.6c-2.4-2.6-3.6-5.5-3.6-8.6s1.2-6 3.6-8.6Z"></path>' +
+    "</svg>";
+
+  var TICK =
+    '<svg class="lang-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="m5 12.6 4.4 4.4 9.6-9.8"></path></svg>';
+
+  if (document.querySelector(".nav-lang")) {
+    return;
+  }
+
+  var langItem = document.createElement("li");
+  langItem.className = "nav-lang";
+  langItem.innerHTML =
+    '<button class="lang-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="lang-panel">' +
+    GLOBE +
+    '<span class="lang-name">' +
+    (LANGUAGES.filter(function (l) { return l.code === currentLang; })[0] || LANGUAGES[0]).name +
+    "</span>" +
+    '<span class="chevron" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"></path></svg>' +
+    "</span></button>" +
+    '<div class="lang-panel" id="lang-panel" role="group" aria-label="Choose a language">' +
+    LANGUAGES.map(function (language) {
+      var active = language.code === currentLang;
+      return (
+        '<a class="lang-opt' + (active ? " is-active" : "") + '" href="' + pageFor(language.code) + '"' +
+        ' hreflang="' + language.code + '" lang="' + language.code + '"' +
+        (active ? ' aria-current="true"' : "") + ">" +
+        '<span class="lang-opt-name">' + language.name + "</span>" +
+        (active ? TICK : "") +
+        "</a>"
+      );
+    }).join("") +
+    "</div>";
+
+  list.appendChild(langItem);
+
+  var langButton = langItem.querySelector(".lang-btn");
+  var langPanel = langItem.querySelector(".lang-panel");
+
+  function openLang(open) {
+    langItem.setAttribute("data-open", String(open));
+    langButton.setAttribute("aria-expanded", String(open));
+    if (open) {
+      var current = langPanel.querySelector(".is-active") || langPanel.querySelector("a");
+      if (current) current.focus({ preventScroll: true });
+    }
+  }
+
+  langButton.addEventListener("click", function () {
+    openLang(langItem.getAttribute("data-open") !== "true");
+  });
+
+  function focusOption(step) {
+    var options = Array.prototype.slice.call(langPanel.querySelectorAll("a"));
+    var at = options.indexOf(document.activeElement);
+    var next = at === -1 ? (step > 0 ? 0 : options.length - 1) : (at + step + options.length) % options.length;
+    if (options[next]) options[next].focus({ preventScroll: true });
+  }
+
+  langButton.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (langItem.getAttribute("data-open") === "true") {
+        focusOption(event.key === "ArrowDown" ? 1 : -1);
+      } else {
+        openLang(true);
+      }
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLang(langItem.getAttribute("data-open") !== "true");
+    } else if (event.key === "Escape") {
+      openLang(false);
+    }
+  });
+
+  langPanel.addEventListener("keydown", function (event) {
+    var options = Array.prototype.slice.call(langPanel.querySelectorAll("a"));
+    var at = options.indexOf(document.activeElement);
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      options[(at + 1) % options.length].focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      options[(at - 1 + options.length) % options.length].focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      options[0].focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      options[options.length - 1].focus();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      openLang(false);
+      langButton.focus();
+    } else if (event.key === "Tab") {
+      openLang(false);
+    }
+  });
+
+  langPanel.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest("a[hreflang]") : null;
+    if (!link) return;
+    try {
+      localStorage.setItem("mypdftoolbox-lang", link.getAttribute("hreflang"));
+    } catch (e) {
+      /* Storage can be blocked; the link still works. */
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!langItem.contains(event.target)) {
+      openLang(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && langItem.getAttribute("data-open") === "true") {
+      openLang(false);
+      langButton.focus();
+    }
+  });
+
+  /* ---------- Suggest the browser language, once ---------- */
+  (function suggestLanguage() {
+    var stored = null;
+    try {
+      stored = localStorage.getItem("mypdftoolbox-lang") || localStorage.getItem("mypdftoolbox-lang-hint");
+    } catch (e) {
+      return;
+    }
+    if (stored || currentLang !== "en") {
+      return;
+    }
+
+    var wanted = String(navigator.language || "").slice(0, 2).toLowerCase();
+    var match = LANGUAGES.filter(function (l) { return l.code === wanted && l.code !== "en"; })[0];
+    if (!match) {
+      return;
+    }
+
+    var bar = document.createElement("div");
+    bar.className = "lang-hint";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Language suggestion");
+    bar.innerHTML =
+      '<p class="lang-hint-text"><span class="lang-hint-globe">' + GLOBE + "</span>" +
+      "This site is also available in <strong>" + match.name + "</strong>.</p>" +
+      '<div class="lang-hint-actions">' +
+      '<a class="btn btn-primary btn-small" href="' + pageFor(match.code) + '" hreflang="' + match.code + '">' +
+      "View in " + match.name + "</a>" +
+      '<button class="btn btn-ghost btn-small" type="button" data-lang-hint-close>Not now</button>' +
+      "</div>";
+    document.body.appendChild(bar);
+
+    bar.querySelector("a").addEventListener("click", function () {
+      try {
+        localStorage.setItem("mypdftoolbox-lang", match.code);
+      } catch (e) {}
+    });
+    bar.querySelector("[data-lang-hint-close]").addEventListener("click", function () {
+      try {
+        localStorage.setItem("mypdftoolbox-lang-hint", "off");
+      } catch (e) {}
+      bar.remove();
+    });
+  })();
+
   /* ---------- Mobile toggle ---------- */
   var MENU_ICON = svg('<path d="M4 7h16M4 12h16M4 17h16"></path>');
   var CLOSE_ICON = svg('<path d="M18 6 6 18M6 6l12 12"></path>');
@@ -303,6 +493,7 @@
 
   function setNavOpen(open) {
     nav.setAttribute("data-open", String(open));
+    openLang(false);
     navToggle.setAttribute("aria-expanded", String(open));
     navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     navToggle.innerHTML = open ? CLOSE_ICON : MENU_ICON;
@@ -311,7 +502,10 @@
     }
   }
 
-  navToggle.addEventListener("click", function () {
+  navToggle.addEventListener("click", function (event) {
+    /* The icon is replaced in this click, so the document handler below would
+       see a detached target and close the panel again. */
+    event.stopPropagation();
     setNavOpen(nav.getAttribute("data-open") !== "true");
   });
 

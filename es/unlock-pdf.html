@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desbloquear PDF: quita la contraseña de un PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Quita la contraseña de un PDF tuyo, en tu navegador. Escribe la contraseña, desbloquea el archivo y descarga una copia que se abre en cualquier sitio. Sin subidas.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/unlock-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/unlock-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/unlock-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/unlock-pdf.html">
+  <meta property="og:type" content="sitio web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Desbloquear PDF: quita la contraseña de un PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Quita una contraseña que ya conoces de tu propio PDF. Gratis, en el navegador y sin subir nada.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/es/unlock-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Desbloquear PDF: quita la contraseña de un PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Quita una contraseña que ya conoces de tu propio PDF. Gratis, en el navegador y sin subir nada.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="security">
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unir PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar al modo oscuro" title="Cambiar al modo oscuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <style>
+    .unlock-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.6rem;
+      margin: 0 0 1.1rem;
+    }
+    .unlock-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1 1 220px;
+    }
+    .unlock-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted, #5a6072);
+    }
+    .unlock-field input {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink, #1c1e2b);
+      background: var(--surface, #fff);
+      border: 1px solid var(--border, #e2e3ec);
+      border-radius: 10px;
+    }
+    .unlock-field input:focus-visible {
+      outline: 2px solid var(--accent, #4f46e5);
+      outline-offset: 2px;
+    }
+    .unlock-limits {
+      margin: 0.9rem 0 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--ink-muted, #5a6072);
+    }
+    .unlock-limits strong {
+      color: var(--ink, #1c1e2b);
+    }
+    .unlock-status {
+      margin: 0 0 1.1rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--ink-muted, #5a6072);
+    }
+  </style>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Seguridad · Gratis</span>
+        <h1>Desbloquear archivos PDF</h1>
+        <p class="page-sub">Escribe la contraseña que se puso a tu archivo y esta página escribe una copia sin ella. El archivo se abre y se vuelve a escribir en esta pestaña, y no se sube nada.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="4.4" y="10.6" width="15.2" height="10.2" rx="2.4"></rect>
+              <path d="M7.8 10.6V7.8a4.2 4.2 0 0 1 8-1.8"></path>
+              <circle cx="12" cy="15.6" r="1.3"></circle>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arrastra y suelta un PDF protegido aquí</span>
+          <span class="dropzone-sub">o <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Elige el PDF cuya contraseña ya tienes. El archivo se lee localmente y desaparece al cerrar la pestaña.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="files-title">
+          <div class="file-panel-head">
+            <h2 id="files-title">Tu archivo</h2>
+            <p class="file-summary" id="file-summary">Aún no hay archivo</p>
+          </div>
+
+          <p class="unlock-status" id="file-status" role="status">Añade un PDF arriba para ver si está protegido.</p>
+
+          <div class="unlock-row">
+            <span class="unlock-field">
+              <label for="password-input">Contraseña de este archivo</label>
+              <input id="password-input" type="password" autocomplete="current-password" spellcheck="false" placeholder="La contraseña que se le puso">
+            </span>
+            <button class="btn btn-ghost" id="show-btn" type="button" aria-pressed="false">Mostrar</button>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4.4" y="10.6" width="15.2" height="10.2" rx="2.4"></rect>
+                <path d="M7.8 10.6V7.8a4.2 4.2 0 0 1 8-1.8"></path>
+              </svg>
+              Desbloquear PDF
+            </button>
+            <button class="btn btn-ghost" id="clear-btn" type="button">Borrar</button>
+          </div>
+
+          <p class="unlock-limits"><strong>Necesita la contraseña real.</strong> Esta herramienta no adivina, no descifra ni prueba listas de palabras. Un archivo que no puedes abrir en un visor no se puede abrir aquí. El resultado son las mismas páginas sin cifrado; también se eliminan las restricciones de impresión y copia, y las firmas digitales dejan de ser válidas.</p>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Abriendo tu archivo…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>Tu PDF desbloqueado está listo</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="unlocked.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Descargar PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Empezar de nuevo</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Acerca de la herramienta Desbloquear PDF</h2>
+        <p class="tool-intro">Una contraseña en un PDF cumple bien su función, hasta el día en que necesitas imprimir una factura antigua, citar una cláusula o guardar el archivo en un archivo que no lo abrirá. Si conoces la contraseña, esta herramienta quita el bloqueo y escribe una copia sin protección.</p>
+        <p>La copia tiene las mismas páginas, en el mismo orden, con el mismo texto y las mismas imágenes. Lo que cambia es el cierre: el archivo nuevo se abre sin contraseña. La herramienta pide la contraseña una vez, la usa para abrir el documento y no guarda nada después de la descarga.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cómo se usa</h3>
+            <ol class="info-steps">
+              <li>Añade el PDF protegido, arrastrándolo a la página o eligiéndolo en tu dispositivo.</li>
+              <li>Lee la línea bajo el nombre del archivo. Indica si el archivo está realmente protegido.</li>
+              <li>Escribe la contraseña que se puso al archivo. Usa el botón Mostrar para comprobar lo que has escrito.</li>
+              <li>Pulsa Desbloquear PDF. La página abre el documento con esa contraseña y escribe una copia nueva.</li>
+              <li>Descarga la copia. Conserva el original hasta que compruebes que la nueva se abre donde la necesitas.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por qué usar esta herramienta</h3>
+            <p>Las contraseñas viajan mal. Un archivo que un compañero envió hace dos años sigue pidiendo una contraseña que nadie apuntó, y un archivo que debe durar diez años no debería depender de que una persona recuerde una frase. Quitar el cierre mientras aún se conoce la contraseña ahorra ese trabajo después.</p>
+            <p>Las imprentas, los escáneres y algunos programas de oficina antiguos rechazan los archivos protegidos sin más. Una copia sin contraseña pasa, y las páginas siguen igual. Como el trabajo ocurre en esta pestaña, un contrato privado o una carta médica no salen de tu ordenador para perder el cierre.</p>
+          </div>
+        </div>
+
+        <h3>Preguntas frecuentes</h3>
+        <div class="faq">
+          <details>
+            <summary>¿Puede esta herramienta abrir un archivo cuya contraseña no tengo?</summary>
+            <p>No. Nunca adivina, ni prueba palabras habituales, ni ataca el cifrado. Escribe la contraseña que le das, igual que lo haría un lector de PDF, y se detiene si esa contraseña no funciona. Un archivo que no puedes abrir en ningún sitio no se puede abrir aquí.</p>
+          </details>
+          <details>
+            <summary>Sé la contraseña, pero la herramienta sigue diciendo que es incorrecta.</summary>
+            <p>Revisa primero el idioma del teclado y las mayúsculas, porque una contraseña escrita con otra distribución falla sin avisar. Luego intenta abrir el archivo en tu visor de PDF habitual: si también pide contraseña, la que tienes no es la correcta. Algunos archivos llevan dos contraseñas, una para abrir y otra para cambiar, y aquí solo sirve la de abrir.</p>
+          </details>
+          <details>
+            <summary>¿La copia conserva la misma calidad?</summary>
+            <p>Sí. Las páginas se vuelven a escribir, no se fotografían, así que el texto sigue siendo texto, las imágenes conservan su resolución y los enlaces siguen funcionando. Los marcadores y el índice del documento normalmente también se conservan. Una firma digital no sobrevive a la reescritura, porque el archivo que firmó ya no existe byte a byte.</p>
+          </details>
+          <details>
+            <summary>What happens to the "printing not allowed" setting?</summary>
+            <p>Se va con la contraseña. La copia es un PDF normal sin restricciones, así que se puede imprimir, copiar y editar. Hazlo solo con un archivo que tengas derecho a cambiar, como un documento propio o uno cuyo dueño te haya pedido desbloquearlo.</p>
+          </details>
+          <details>
+            <summary>¿Se envía mi archivo o mi contraseña a algún sitio?</summary>
+            <p>No. El archivo se lee en esta pestaña del navegador y la contraseña solo llega al código de descifrado que se ejecuta en esta página. No hay ningún servidor que reciba ninguno de los dos, y no se guarda ninguna copia. Al cerrar o recargar la pestaña se pierde el trabajo.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Tu PDF y su contraseña se quedan en esta pestaña. El archivo se abre y se vuelve a escribir en tu dispositivo, y no se envía nada a un servidor, porque esta página no tiene ningún servidor detrás. Los archivos de más de 100 MB se rechazan antes de leerse, y los de más de 25 MB muestran un aviso de que el trabajo puede ser lento. Si se recarga la página, todo se borra.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Inicio de MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Herramientas PDF pequeñas y concretas que funcionan del todo en tu navegador. Sin subidas, sin cuentas y sin marcas de agua.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pie de página">
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas las herramientas PDF</a></li>
+              <li><a href="merge-pdf.html">Unir PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cómo funciona</a></li>
+              <li><a href="about.html#faq">Preguntas frecuentes</a></li>
+              <li><a href="privacy.html#file-handling">Tratamiento de archivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidad</a></li>
+              <li><a href="terms.html">Condiciones de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Acerca de</a></li>
+              <li><a href="about.html#promise">Nuestra promesa</a></li>
+              <li><a href="contact.html">Contacto</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Herramientas gratuitas para tus documentos de cada día.</p>
+        <p>Hecho para funcionar sin conexión en tu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../vendor/qpdf/qpdf.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/unlock-pdf.js"></script>
+</body>
+</html>
