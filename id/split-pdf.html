@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pisahkan Berkas PDF Gratis — MyPDFToolBox</title>
+  <meta name="description" content="Pisahkan PDF gratis di peramban Anda. Ambil halaman tertentu ke PDF baru atau simpan setiap halaman sebagai berkas sendiri. Tanpa unggah, tanpa pendaftaran.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/id/split-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/split-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/split-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/split-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/split-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/split-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/split-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/split-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/split-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/split-pdf.html">
+  <meta property="og:type" content="situs web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Pisahkan Berkas PDF Gratis — MyPDFToolBox">
+  <meta property="og:description" content="Ekstrak halaman atau pisahkan PDF menjadi satu berkas per halaman, sepenuhnya di peramban Anda.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/id/split-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pisahkan Berkas PDF Gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Ekstrak halaman atau pisahkan PDF menjadi satu berkas per halaman, sepenuhnya di peramban Anda.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Lompat ke isi utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Utama">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+          <li><a href="split-pdf.html" aria-current="page">Pisahkan PDF</a></li>
+          <li><a href="compress-pdf.html">Kompres PDF</a></li>
+          <li><a href="index.html#tools">Semua Alat PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Beralih ke mode gelap" title="Beralih ke mode gelap">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Atur · Gratis</span>
+        <h1>Pisahkan berkas PDF</h1>
+        <p class="page-sub">Tarik halaman yang Anda perlukan ke dokumen baru, atau simpan setiap halaman sebagai berkas sendiri. PDF dibaca di tab ini dan tidak pernah diunggah.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+              <path d="M12 3.5v17" stroke-dasharray="2.4 2.8"></path>
+              <path d="m7.6 9.2 1.8 2.8-1.8 2.8"></path>
+              <path d="m16.4 9.2-1.8 2.8 1.8 2.8"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Seret &amp; jatuhkan PDF di sini</span>
+          <span class="dropzone-sub">atau <span class="dropzone-link">pilih berkas</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Satu PDF setiap kali. Tidak ada yang diunggah — halamannya dipratinjau secara lokal.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Dokumen Anda</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Belum ada berkas</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Hapus dokumen ini">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Belum ada dokumen yang dimuat. Tambahkan PDF di atas untuk melihat halamannya.</p>
+
+          <div id="tool-controls" hidden>
+            <fieldset class="mode-field">
+              <legend class="sr-only">Mode pisah</legend>
+              <div class="segmented">
+                <label>
+                  <input type="radio" name="split-mode" value="extract" checked>
+                  <span>Ekstrak halaman</span>
+                </label>
+                <label>
+                  <input type="radio" name="split-mode" value="each">
+                  <span>Pisahkan setiap halaman</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="extract-controls" id="extract-controls">
+              <label class="field-label" for="page-range">Halaman yang diambil</label>
+              <input class="field" id="page-range" type="text" inputmode="numeric" placeholder="1-3, 5, 8-10" autocomplete="off" spellcheck="false" aria-describedby="range-hint range-error">
+              <p class="field-hint" id="range-hint">Pisahkan halaman dengan koma dan gunakan tanda hubung untuk rentang. Klik pratinjau di bawah untuk menambah atau menghapus halaman itu.</p>
+              <p class="field-error" id="range-error" role="alert" hidden></p>
+            </div>
+
+            <div class="section-head">
+              <h3>Pratinjau halaman</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Menunggu berkas…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="split-btn" type="button" disabled>Ekstrak halaman</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Bersihkan</button>
+            <p class="hint">Pratinjau halaman digambar oleh pdf.js di perangkat Anda.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Menyiapkan…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Halaman Anda siap</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="extracted-pages.pdf" hidden>Unduh PDF</a>
+            <button class="btn btn-primary" id="download-all-btn" type="button" hidden>Unduh semua</button>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Mulai ulang</button>
+          </div>
+
+          <ul class="result-list" id="result-list" hidden></ul>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Tentang alat Pisahkan PDF</h2>
+        <p class="tool-intro">Dokumen panjang sering membawa halaman yang tidak dibutuhkan pembaca: halaman sampul, lampiran, atau tumpukan hasil pindai kosong di bagian akhir. Pisahkan PDF menyalin halaman yang Anda sebut ke berkas baru yang lebih kecil.</p>
+        <p>Anda menyebut halamannya seperti saat mengucapkannya, misalnya 1-3, 5. Alat ini mengambil halaman itu persis, dalam urutan tersebut, dan membiarkan dokumen aslinya utuh.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cara memakainya</h3>
+            <ol class="info-steps">
+              <li>Tambahkan PDF yang ingin diperkecil. Jumlah halamannya muncul di bawah nama berkas.</li>
+              <li>Ketik halaman yang Anda butuhkan di kotak rentang. Koma memisahkan kelompok, jadi 1, 4-6, 9 juga bisa.</li>
+              <li>Baca baris hasil sebelum menekan apa pun: baris itu menyebut berapa halaman yang akan dihasilkan.</li>
+              <li>Tekan Pisahkan PDF lalu unduh dokumen barunya.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Mengapa memakai alat ini</h3>
+            <p>Mengetik rentang lebih cepat dipercaya daripada mengklik thumbnail satu per satu. Empat sampai sembilan tidak ambigu, dan alat ini menolak nomor di luar dokumen alih-alih diam-diam membuat berkas kosong.</p>
+            <p>Karena halaman disalin, bukan dipindah, satu sumber bisa dipisah beberapa kali berturut-turut. Pekerjaan per bab menjadi tiga pemisahan pada berkas yang sama yang masih terbuka, bukan tiga kali kembali ke berkas asli.</p>
+          </div>
+        </div>
+
+        <h3>Pertanyaan yang sering diajukan</h3>
+        <div class="faq">
+          <details>
+            <summary>Bisakah saya memilih halaman yang tidak berdekatan?</summary>
+            <p>Ya. Tulis sebagai daftar, misalnya 1, 4, 9-12. Halamannya keluar sesuai urutan yang Anda ketik.</p>
+          </details>
+          <details>
+            <summary>Bagaimana bila saya mengetik nomor halaman yang tidak ada?</summary>
+            <p>Alat berhenti dan memberi tahu nomor mana yang berada di luar dokumen. Tidak ada yang disusun dari rentang yang tidak masuk akal.</p>
+          </details>
+          <details>
+            <summary>Apakah pemisahan menghapus halaman dari aslinya?</summary>
+            <p>Tidak. Alat ini menulis berkas baru yang berisi halaman pilihan Anda. Berkas sumber tetap menyimpan semua halaman dan tidak berubah.</p>
+          </details>
+          <details>
+            <summary>Bisakah saya dapat satu berkas untuk tiap halaman?</summary>
+            <p>Halaman ini membuat satu PDF dari satu rentang. Untuk hasil per halaman, pisahkan dokumen yang sama lagi dengan satu nomor setiap kali.</p>
+          </details>
+          <details>
+            <summary>Apakah ini bekerja pada PDF hasil pindai?</summary>
+            <p>Ya. Pemecahan menyalin halaman secara utuh, jadi pindaian tanpa lapisan teks ditangani seperti halaman lain. Tidak ada yang dibaca dari teks.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Berkas dibaca, halaman yang dipilih disalin, dan PDF baru dikirim ke Anda dari memori tab ini. Tidak ada tahap unggah dan tidak ada salinan yang disimpan. Berkas sangat besar dicegat di awal: di atas 100 MB ditolak, dan di atas 25 MB ada peringatan sebelum pekerjaan dimulai.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Alat PDF kecil dan terfokus yang berjalan sepenuhnya di peramban Anda. Tanpa unggahan, tanpa akun, tanpa tanda air.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Kaki halaman">
+          <div class="footer-col">
+            <h2>Produk</h2>
+            <ul>
+              <li><a href="index.html#tools">Semua alat PDF</a></li>
+              <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+              <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+              <li><a href="compress-pdf.html">Kompres PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Sumber daya</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cara kerjanya</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Penanganan berkas</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Hukum</h2>
+            <ul>
+              <li><a href="privacy.html">Kebijakan privasi</a></li>
+              <li><a href="terms.html">Ketentuan penggunaan</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Perusahaan</h2>
+            <ul>
+              <li><a href="about.html">Tentang</a></li>
+              <li><a href="about.html#promise">Janji kami</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Alat gratis untuk dokumen sehari-hari.</p>
+        <p>Dibuat untuk berjalan luring di peramban Anda.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/split-pdf.js"></script>
+</body>
+</html>

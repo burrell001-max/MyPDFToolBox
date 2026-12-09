@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar PDF grátis — adicionar texto, imagens e marcas — MyPDFToolBox</title>
+  <meta name="description" content="Edite um PDF no navegador: adicione texto, imagens, caixas, destaques e rabiscos, mova tudo e salve um novo PDF. Nada é enviado a um servidor.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/pt/edit-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/edit-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/edit-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/edit-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/edit-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/edit-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/edit-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/edit-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/edit-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/edit-pdf.html">
+  <meta property="og:type" content="site">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Editar PDF grátis — adicionar texto, imagens e marcas — MyPDFToolBox">
+  <meta property="og:description" content="Adicione texto, imagens, caixas, destaques e rabiscos a um PDF e salve um novo arquivo. Grátis, sem cadastro, e seu arquivo nunca sai do seu aparelho.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/pt/edit-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Editar PDF grátis — adicionar texto, imagens e marcas — MyPDFToolBox">
+  <meta name="twitter:description" content="Adicione texto, imagens, caixas, destaques e rabiscos a um PDF e salve um novo arquivo. Grátis, sem cadastro, e seu arquivo nunca sai do seu aparelho.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Editor-only styles; the shared look comes from css/styles.css. */
+    .ed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.85rem;
+    }
+
+    .ed-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-2, #f2f2f8);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .ed-tool:hover {
+      border-color: var(--accent);
+    }
+
+    .ed-tool[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .ed-tool:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .ed-field {
+      min-width: 220px;
+      flex: 1 1 220px;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    .ed-field:disabled {
+      opacity: 0.55;
+    }
+
+    .ed-pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1rem 0.5rem 1.4rem;
+      max-height: 70vh;
+      overflow: auto;
+      background: var(--surface-2, #f2f2f8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .ed-page {
+      position: relative;
+      line-height: 0;
+      background: #fff;
+      box-shadow: 0 8px 24px -16px rgba(20, 22, 40, 0.45);
+      touch-action: none;
+    }
+
+    .ed-page canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .ed-layer {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .ed-layer.is-select {
+      cursor: default;
+    }
+
+    .ed-item {
+      position: absolute;
+      box-sizing: border-box;
+      cursor: move;
+      user-select: none;
+    }
+
+    .ed-item--text {
+      color: #14162a;
+      font-family: Helvetica, Arial, sans-serif;
+      line-height: 1.2;
+      white-space: pre;
+    }
+
+    .ed-item--rect {
+      border: 2px solid #1f2a44;
+    }
+
+    .ed-item--highlight {
+      background: rgba(255, 214, 10, 0.4);
+      mix-blend-mode: multiply;
+    }
+
+    .ed-item--image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .ed-item.is-selected {
+      outline: 1.5px dashed #2563eb;
+      outline-offset: 1px;
+    }
+
+    .ed-item--pen {
+      overflow: visible;
+    }
+
+    .ed-item--pen svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ed-handle {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #2563eb;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      cursor: nwse-resize;
+      display: none;
+    }
+
+    .ed-item.is-selected .ed-handle {
+      display: block;
+    }
+
+    .ed-empty {
+      margin: 0;
+      padding: 1.5rem 1rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .ed-summary {
+      margin: 0.4rem 0 0.9rem;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Início do MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Juntar PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">TODAS AS FERRAMENTAS PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Editar · Grátis</span>
+        <h1>Editar PDF</h1>
+        <p class="page-sub">Adicione texto, uma imagem, uma caixa, um destaque ou um rabisco sobre qualquer página. Mova e redimensione cada item e salve um novo PDF. Tudo acontece nesta aba.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16.2V4.4"></path>
+              <path d="m7.4 8.6 4.6-4.2 4.6 4.2"></path>
+              <path d="M4.2 14.6v3.4a2.4 2.4 0 0 0 2.4 2.4h10.8a2.4 2.4 0 0 0 2.4-2.4v-3.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arraste e solte um PDF aqui</span>
+          <span class="dropzone-sub">ou <span class="dropzone-link">escolher um arquivo</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Um PDF de até 100 MB. O arquivo é lido nesta aba e nunca é enviado.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+        <section class="file-panel" id="editor-panel" aria-labelledby="doc-title" hidden>
+          <div class="file-panel-head">
+            <h2 id="doc-title">Seu documento</h2>
+            <p class="file-summary" id="file-summary"></p>
+          </div>
+
+          <p class="ed-summary" id="edit-summary">Nenhuma marca ainda. Escolha uma ferramenta abaixo e clique ou arraste na página.</p>
+
+          <div class="ed-toolbar" role="toolbar" aria-label="Ferramentas de edição">
+            <button class="ed-tool" type="button" data-tool="select" aria-pressed="true">Selecionar</button>
+            <button class="ed-tool" type="button" data-tool="text" aria-pressed="false">Texto</button>
+            <button class="ed-tool" type="button" data-tool="image" aria-pressed="false">Imagem</button>
+            <button class="ed-tool" type="button" data-tool="rect" aria-pressed="false">Caixa</button>
+            <button class="ed-tool" type="button" data-tool="highlight" aria-pressed="false">Realçar</button>
+            <button class="ed-tool" type="button" data-tool="pen" aria-pressed="false">Rabisco</button>
+            <button class="btn btn-ghost" id="undo-btn" type="button" disabled>Desfazer</button>
+            <button class="btn btn-ghost" id="delete-btn" type="button" disabled>Remover item</button>
+          </div>
+
+          <div class="ed-toolbar">
+            <label class="sr-only" for="text-input">Texto a adicionar</label>
+            <input class="ed-field" id="text-input" type="text" maxlength="200" placeholder="Digite as palavras a adicionar e clique em uma página" autocomplete="off">
+            <input class="sr-only" id="image-input" type="file" accept="image/png,image/jpeg">
+          </div>
+
+          <p class="hint" id="editor-hint">Escolha Texto, digite acima e clique na página. Escolha Caixa, Destaque ou Rabisco e arraste na página. Selecione um item para movê-lo e arraste o canto azul para redimensionar.</p>
+
+          <div class="ed-pages" id="pages"></div>
+          <p class="ed-empty" id="pages-empty" hidden>Não há páginas para mostrar.</p>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Salvar PDF
+            </button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Limpar marcas</button>
+            <p class="hint">O texto é desenhado com a fonte padrão Helvetica. Os itens ficam por cima da página; palavras já impressas no PDF não podem ser alteradas ou removidas aqui.</p>
+          </div>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando seu arquivo…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>Seu PDF editado está pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="edited.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Baixar PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Recomeçar</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Sobre a ferramenta Editar PDF</h2>
+        <p class="tool-intro">Alguns documentos precisam apenas de um pequeno acréscimo: uma linha de assinatura que faltou, uma caixa em volta de uma figura, uma nota na margem. Esta página coloca essas marcas na página e as salva em um novo arquivo.</p>
+        <p>Você escolhe uma ferramenta, trabalha na página e vê o resultado onde ele vai ficar. Nada é aplicado até você apertar Salvar PDF.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Como usar</h3>
+            <ol class="info-steps">
+              <li>Solte seu PDF na página, ou clique na caixa e escolha o arquivo.</li>
+              <li>Escolha uma ferramenta: Texto, Imagem, Caixa, Realce ou Desenho. O botão continua pressionado para você adicionar mais de uma marca.</li>
+              <li>Digite as palavras que quer no campo e clique na página onde elas ficam. Para caixas, destaques e desenho, pressione e arraste.</li>
+              <li>Mude para Selecionar e arraste um item para movê-lo. Arraste a alça azul do canto para aumentar ou diminuir.</li>
+              <li>Aperte Remover item para uma marca selecionada, ou Desfazer para a última alteração.</li>
+              <li>Aperte Salvar PDF e baixe o arquivo novo.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por que usar esta ferramenta</h3>
+            <p>Um formulário que pede um número de protocolo, ou um diagrama que precisa de uma etiqueta: os editores comuns fazem isso, mas primeiro pedem uma conta.</p>
+            <p>O trabalho fica na sua máquina e leva uma visita. O arquivo que você baixa é um PDF normal com o seu texto como texto de verdade, não uma imagem dele.</p>
+          </div>
+        </div>
+
+        <h3>Perguntas que as pessoas fazem</h3>
+        <div class="faq">
+          <details>
+            <summary>Posso mudar as palavras que já estão no PDF?</summary>
+            <p>Não. Esta ferramenta adiciona itens acima da página. O texto existente faz parte da página, e mudá-lo significa reconstruir a página, o que é trabalho para um editor completo. Uma caixa pode cobrir uma palavra, mas as palavras continuam embaixo.</p>
+          </details>
+          <details>
+            <summary>O texto que adiciono será pesquisável?</summary>
+            <p>Sim. Cada linha é gravada no PDF como texto, então a busca a encontra e o leitor pode copiá-la. A fonte cobre bem letras simples e números, mas não todo símbolo ou alfabeto não latino.</p>
+          </details>
+          <details>
+            <summary>O que a alça azul do canto faz no texto?</summary>
+            <p>Ele deixa as palavras maiores ou menores. O texto fica em uma linha, então escreva linhas curtas e coloque uma embaixo da outra.</p>
+          </details>
+          <details>
+            <summary>Posso editar o mesmo arquivo duas vezes?</summary>
+            <p>Sim. Salve uma vez, abra o arquivo salvo nesta página e adicione mais marcas. Cada gravação cria um arquivo novo e nunca altera o que você abriu.</p>
+          </details>
+          <details>
+            <summary>Meu arquivo é enviado enquanto eu edito?</summary>
+            <p>Não. A página é desenhada e alterada nesta aba por scripts que vieram com o site. Não há servidor para enviá-la, e fechar a aba descarta o trabalho.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Seu PDF é aberto, desenhado e reconstruído nesta aba do navegador. Nada é enviado a lugar nenhum, e nenhuma cópia fica guardada. Arquivos acima de 100 MB são recusados antes da leitura, e acima de 25 MB mostram um aviso.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Início do MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Ferramentas de PDF pequenas e focadas que rodam inteiras no navegador. Sem envio, sem contas, sem marca d'água.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Rodapé">
+          <div class="footer-col">
+            <h2>Produto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas as ferramentas PDF</a></li>
+              <li><a href="merge-pdf.html">Juntar PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Como funciona</a></li>
+              <li><a href="about.html#faq">Perguntas frequentes</a></li>
+              <li><a href="privacy.html#file-handling">Manuseio de arquivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Jurídico</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidade</a></li>
+              <li><a href="terms.html">Termos de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Sobre</a></li>
+              <li><a href="about.html#promise">Nossa promessa</a></li>
+              <li><a href="contact.html">Contato</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Ferramentas gratuitas para documentos do dia a dia.</p>
+        <p>Feito para funcionar offline no seu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/edit-pdf.js"></script>
+</body>
+</html>

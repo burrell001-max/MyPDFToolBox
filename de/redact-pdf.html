@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF kostenlos schwärzen — Text endgültig verdecken — MyPDFToolBox</title>
+  <meta name="description" content="Schwärzen Sie vertrauliche Stellen eines PDFs im Browser. Ziehen Sie Rahmen über die Worte und laden Sie dann eine Kopie herunter, in der der verdeckte Text weg ist. Nichts wird hochgeladen.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/redact-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/redact-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/redact-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/redact-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/redact-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/redact-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/redact-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/redact-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/redact-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/redact-pdf.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="PDF kostenlos schwärzen — Text endgültig verdecken — MyPDFToolBox">
+  <meta property="og:description" content="Ziehen Sie Rahmen über die Worte, die verborgen werden müssen, und laden Sie ein PDF herunter, in dem dieser Text wirklich weg ist. Kostenlos, im Browser, ohne Upload.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/redact-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF kostenlos schwärzen — Text endgültig verdecken — MyPDFToolBox">
+  <meta name="twitter:description" content="Ziehen Sie Rahmen über die Worte, die verborgen werden müssen, und laden Sie ein PDF herunter, in dem dieser Text wirklich weg ist. Kostenlos, im Browser, ohne Upload.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .redact-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      margin-top: 1.2rem;
+    }
+
+    .redact-page {
+      margin: 0;
+    }
+
+    .redact-page-label {
+      margin: 0 0 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .redact-stage {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .redact-stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .redact-overlay {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .redact-overlay:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .redact-box {
+      position: absolute;
+      background: #101014;
+      border-radius: 1px;
+      cursor: pointer;
+    }
+
+    .redact-box::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border: 1px dashed rgba(255, 255, 255, 0.55);
+      border-radius: 3px;
+      opacity: 0;
+    }
+
+    .redact-box:hover::after {
+      opacity: 1;
+    }
+
+    .redact-drawing {
+      position: absolute;
+      background: rgba(16, 16, 20, 0.55);
+      border: 1px dashed rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+    }
+
+    .redact-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .redact-tools .hint {
+      margin: 0;
+    }
+
+    .redact-tools .tool-actions {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    #image-warning {
+      margin-top: 1.2rem;
+    }
+
+    /* The badge sits beside the title, but the heading keeps its own name. */
+    .redact-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="security">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="tool-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Sicherheit · Kostenlos</span>
+        <div class="redact-title">
+          <h1>PDF schwärzen</h1>
+          <span class="badge badge--basic badge-basic">Basis</span>
+        </div>
+        <p class="page-sub">Zeichnen Sie einen schwarzen Rahmen über alles Vertrauliche und laden Sie dann eine Kopie herunter, in der dieser Text weg ist. Jede Seite wird als Bild gespeichert, deshalb lassen sich die Worte unter einem Rahmen später nicht markieren, kopieren oder durchsuchen.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16.2V4.4"></path>
+              <path d="m7.4 8.6 4.6-4.2 4.6 4.2"></path>
+              <path d="M4.2 14.6v3.4a2.4 2.4 0 0 0 2.4 2.4h10.8a2.4 2.4 0 0 0 2.4-2.4v-3.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF auf einmal. Die Datei wird in diesem Tab gelesen und nie hochgeladen.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <p class="notice notice-warn" id="image-warning">
+          <strong>Seiten werden Bilder.</strong> Der Text unter jedem Rahmen wird endgültig gelöscht, weil die Seite als Bild gespeichert wird. Der neue Text ist nicht durchsuchbar, nicht markierbar und braucht oft mehr Platz als das Original.
+        </p>
+
+        <section class="file-panel" aria-labelledby="pages-title">
+          <div class="file-panel-head">
+            <h2 id="pages-title">Ihre Seiten</h2>
+            <p class="file-summary" id="file-summary">Noch keine Datei</p>
+          </div>
+
+          <div class="redact-tools" id="redact-tools" hidden>
+            <p class="hint">Ziehen Sie über eine Seite, um einen Rahmen zu zeichnen. Klicken Sie auf einen Rahmen, um ihn zu entfernen.</p>
+            <div class="tool-actions">
+              <button class="btn btn-ghost" id="undo-btn" type="button" disabled>Letzten Rahmen rückgängig</button>
+              <button class="btn btn-ghost" id="clear-boxes-btn" type="button" disabled>Alle Rahmen entfernen</button>
+            </div>
+          </div>
+
+          <p class="list-empty" id="empty-state">Hier ist noch nichts — fügen Sie oben ein PDF hinzu, um seine Seiten zu sehen.</p>
+
+          <div class="redact-pages" id="page-list"></div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 2.8h7.2L18.6 8v13.2H6z"></path>
+                <path d="M13 2.9V8.2h5.2"></path>
+                <rect x="8.4" y="12" width="7.2" height="2.8" rx="1"></rect>
+              </svg>
+              Schwärzen und herunterladen
+            </button>
+            <p class="hint" id="limits-note">Jede Seite wird in doppelter Größe gezeichnet. Sehr lange oder sehr große Dateien können den Speicher füllen, halten Sie diesen Tab also offen. Dateien über 100 MB werden abgelehnt.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Ihre Seiten werden vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>Ihr geschwärztes PDF ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="redacted.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              PDF herunterladen
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „PDF schwärzen“</h2>
+        <p class="tool-intro">Schwärzen heißt entfernen, was auf einer Seite steht, nicht nur abdecken. Dieses Werkzeug zeichnet einen schwarzen Rahmen, wo Sie ziehen, und schreibt dann jede Seite als Bild aus, in das der Rahmen eingemalt ist. Die Worte hinter dem Rahmen sind in der Datei nicht verborgen — sie sind nicht mehr da.</p>
+        <p>Das ist ein stärkeres Ergebnis als ein schwarzes Rechteck, das über lebendigen Text gelegt wird und das jeder mit einem Editor entfernen kann. Der Preis ist, dass die fertigen Seiten Bilder sind, ihr Text lässt sich also nicht durchsuchen oder markieren.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Legen Sie Ihr PDF auf der Seite ab oder klicken Sie auf das Feld, um es von Ihrem Gerät zu wählen.</li>
+              <li>Finden Sie die Zeile, die Sie verbergen müssen, und ziehen Sie mit Maus oder Finger darüber.</li>
+              <li>Prüfen Sie, ob der Rahmen die ganze Zeile abdeckt, einschließlich des letzten Zeichens und einer Unterschrift.</li>
+              <li>Klicken Sie auf einen falschen Rahmen, um ihn zu entfernen, oder nutzen Sie „Letzten Rahmen rückgängig“ nur für den letzten.</li>
+              <li>Drücken Sie „Schwärzen“ und laden Sie herunter, dann öffnen Sie die neue Datei, um sicher zu sein, dass nichts durchscheint.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>Kontoauszüge für einen Vermieter, eine ärztliche Bescheinigung für einen Arbeitgeber, ein Vertrag für eine Kundin oder einen Kunden: Jede dieser Seiten trägt ein bis zwei Zeilen, die nur manche Leser sehen sollten. Über die Zeile zu zeichnen geht schnell, und weil die Seite neu gezeichnet wird, lässt sich das Detail später nicht wieder hervorholen.</p>
+            <p>Work stays in the tab, so a private document never travels to a stranger's server just to be cleaned. Nothing is stored after the page closes.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Kann jemand den schwarzen Rahmen später entfernen?</summary>
+            <p>Nein. Der Rahmen wird in das Bild gemalt, bevor das neue PDF geschrieben wird, es gibt also keine Ebene zum Abschalten. Der Text wird in der Datei gar nicht gespeichert.</p>
+          </details>
+          <details>
+            <summary>Why can't I search the text any more?</summary>
+            <p>Jede Seite wird als Bild gespeichert. Suche, Kopieren und Markieren von Text funktionieren nicht mehr, weil ein Bild keinen Text enthält. Wenn Sie durchsuchbaren Text brauchen, schicken Sie die geschwärzte Datei durch „PDF-OCR“, um eine neue Textebene über den sichtbaren Worten zu erhalten.</p>
+          </details>
+          <details>
+            <summary>Wird die Datei größer?</summary>
+            <p>Meist ja. Eine Seite mit getipptem Text ist klein, dieselbe Seite als Bild braucht viel mehr Platz. Ein kurzes Dokument bleibt bescheiden; ein langer Scan kann stark wachsen.</p>
+          </details>
+          <details>
+            <summary>Was geschieht mit Links und Formularfeldern?</summary>
+            <p>Sie sind in der Kopie weg. Links, Knöpfe, Formulare und Lesezeichen gehören zur Textebene, und diese Ebene wird durch das Bild ersetzt.</p>
+          </details>
+          <details>
+            <summary>Sollte ich die Datei prüfen, bevor ich sie sende?</summary>
+            <p>Ja. Öffnen Sie den Download in Ihrem gewohnten PDF-Programm, versuchen Sie, ein verborgenes Wort zu markieren, und sehen Sie die Seite in großer Vergrößerung an. Ein Rahmen, der etwas vor dem Text endet, lässt den Rest lesbar.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Your PDF is opened, painted and written again inside this browser tab. There is no server behind this page, so no copy of your file is sent anywhere or kept after you close or reload the tab. Boxes are measured in the page's own units, so zooming or resizing the window does not move them. The 100 MB limit is checked on your device before a file is read.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/redact-pdf.js"></script>
+</body>
+</html>

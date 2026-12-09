@@ -20,8 +20,10 @@ function isPageText(text) {
   if (/^(high|low|eng|spa|fra|por|ita|deu|rus|ind|auto|none)$/i.test(text)) return false;
   if (/^(jsPDF|pdf-lib|summary_large_image|noindex|spa|use strict)$/.test(text)) return false;
   if (/^mypdftoolbox-/.test(text)) return false;
-  if (/^[a-z][a-z-]*( [a-z][a-z-]*)+$/.test(text)) return false; // class lists
+  if (/--/.test(text)) return false; // class names with modifiers
   if (/^(initializing|loading|no pdf\.js|diagonal|docx)$/i.test(text)) return false;
+  if (/^(initializing|loading)\b/.test(text)) return false;
+  if (/^[a-z-]+ [a-z-]+$/.test(text) && /(is-|notice|card|layer|item)/.test(text)) return false;
   if (/@/.test(text)) return false;
   if (!/\p{L}/u.test(text)) return false;
   return true;
@@ -29,8 +31,18 @@ function isPageText(text) {
 
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", file), "utf8"));
 
-const parts = [1, 2, 3, 4].map((n) => read(`${lang}-${n}.json`));
-const merged = Object.assign({}, ...parts);
+/* Translated chunks live in i18n/work/<lang>-1.json, <lang>-2.json, ... */
+const workDir = path.join(ROOT, "i18n", "work");
+const parts = (fs.existsSync(workDir) ? fs.readdirSync(workDir) : [])
+  .filter((file) => new RegExp(`^${lang}-\\d+\\.json$`).test(file))
+  .sort((a, b) => Number(a.match(/-(\d+)\./)[1]) - Number(b.match(/-(\d+)\./)[1]))
+  .map((file) => JSON.parse(fs.readFileSync(path.join(workDir, file), "utf8")));
+
+/* With no chunks, the finished file is the source: this re-filters it after a
+   change to the rules. */
+const merged = parts.length
+  ? Object.assign({}, ...parts)
+  : JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", `${lang}.json`), "utf8"));
 const en = read("en.json");
 
 const keptEn = {};

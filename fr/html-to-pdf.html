@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML vers PDF gratuit — MyPDFToolBox</title>
+  <meta name="description" content="Collez du HTML, suivez l'aperçu en direct et enregistrez-le en PDF dans votre navigateur. Les scripts sont retirés et rien n'est envoyé.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/fr/html-to-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/html-to-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/html-to-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/html-to-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/html-to-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/html-to-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/html-to-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/html-to-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/html-to-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/html-to-pdf.html">
+  <meta property="og:type" content="site web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="HTML vers PDF gratuit — MyPDFToolBox">
+  <meta property="og:description" content="Collez du HTML, voyez l'aperçu en direct et téléchargez un PDF. La conversion se fait localement dans votre navigateur.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/fr/html-to-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML vers PDF gratuit — MyPDFToolBox">
+  <meta name="twitter:description" content="Collez du HTML, voyez l'aperçu en direct et téléchargez un PDF. La conversion se fait localement dans votre navigateur.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="convert">
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Accueil MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Fusionner PDF</a></li>
+          <li><a href="split-pdf.html">Diviser le PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimer PDF</a></li>
+          <li><a href="index.html#tools">Tous les outils PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer au mode sombre" title="Passer au mode sombre">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Convertir · Gratuit</span>
+        <h1>HTML vers PDF</h1>
+        <p style="margin:0.35rem 0 0.7rem"><span class="badge badge--basic">Basique</span></p>
+        <p class="page-sub">Idéal pour le balisage simple. Les scripts sont retirés, les images externes et les polices web peuvent ne pas se charger, et les longues pages sont coupées selon le contenu plutôt que selon les règles d'impression.</p>
+      </div>
+
+      <div class="tool-shell">
+        <section class="file-panel" aria-labelledby="editor-title">
+          <div class="file-panel-head">
+            <h2 id="editor-title">Collez votre code</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Document d'exemple chargé</p>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="html-input">HTML</label>
+            <textarea class="code-input" id="html-input" spellcheck="false" aria-describedby="html-hint"><h1>Rapport trimestriel</h1>
+<p>Ce PDF a été créé à partir de HTML collé, entièrement dans votre navigateur.</p>
+<table>
+  <tr><th>Élément</th><th>Montant</th></tr>
+  <tr><td>Hébergement</td><td>€12</td></tr>
+  <tr><td>Domaine</td><td>€9</td></tr>
+</table></textarea>
+          </div>
+          <p class="field-hint" id="html-hint">Les balises, les styles et les tableaux sont conservés. Les scripts, les cadres et les attributs d’événement sont retirés avant tout dessin.</p>
+
+          <div class="section-head">
+            <h3>Aperçu</h3>
+            <p class="pages-status" id="pages-status" aria-live="polite">Mise à jour au fil de la frappe…</p>
+          </div>
+          <div class="doc-preview" id="html-preview"></div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button">Convertir en PDF</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button">Réinitialiser</button>
+            <p class="hint">L'aperçu et le PDF sont produits sur votre appareil par html2pdf.js.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Préparation…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Votre PDF est prêt</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="document.pdf" hidden>Télécharger le PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Recommencer</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">À propos de l'outil HTML vers PDF</h2>
+        <p class="tool-intro">HTML vers PDF transforme le code que vous collez en un document A4 imprimable. L'aperçu sous la zone se met à jour pendant la saisie, et c'est cet aperçu qui sera imprimé quand vous appuyez sur le bouton.</p>
+        <p>Parfois un système vous montre un rapport ou une facture sous forme de balisage et ne propose aucune touche d’impression. Copiez le balisage, collez-le ici, et vous obtenez un fichier à conserver, signer ou joindre à un e-mail.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Comment l'utiliser</h3>
+            <ol class="info-steps">
+              <li>Collez votre HTML dans la zone. Les titres, paragraphes, listes et tableaux sont les éléments habituels.</li>
+              <li>Lisez l'aperçu. Corrigez une balise cassée ou un élément non fermé avant de continuer.</li>
+              <li>Cliquez sur Convertir en PDF. La page est remise en page à la largeur A4, puis imprimée.</li>
+              <li>Téléchargez le fichier et ouvrez-le une fois pour vérifier les sauts de page.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Pourquoi utiliser cet outil</h3>
+            <p>Vous gardez la main sur le balisage. Ce qui est dans la zone est ce qui est imprimé, sans barres de menu, publicités ni éléments de page d’un autre site ajoutés par-dessus. Un tableau qui dépasse le bas d’une feuille continue sur la suivante.</p>
+            <p>Styling that you write inside the pasted text, in a style block or an inline attribute, is kept. Scripts, frames and event attributes are stripped before anything is drawn, so a copied page cannot run code in your browser. For a Word document, <a href="word-to-pdf.html">Word en PDF</a> est le chemin le plus court.</p>
+          </div>
+        </div>
+
+        <h3>Questions fréquentes</h3>
+        <div class="faq">
+          <details>
+            <summary>Puis-je coller une page web entière ?</summary>
+            <p>Vous pouvez coller son balisage. Les images et les styles chargés depuis un autre site peuvent manquer, car l’aperçu n’a que ce que vous lui donnez.</p>
+          </details>
+          <details>
+            <summary>Quelles balises fonctionnent le mieux ?</summary>
+            <p>Les titres, paragraphes, listes, tableaux, textes en gras et en italique passent bien. Les mises en page compliquées, faites de nombreux blocs imbriqués, sont les premières à mal sortir.</p>
+          </details>
+          <details>
+            <summary>Puis-je utiliser mon propre CSS ?</summary>
+            <p>Oui. Placez-la dans un bloc de style en haut du texte collé et restez simple. Les règles qui chargent un fichier depuis un autre site ne seront pas là.</p>
+          </details>
+          <details>
+            <summary>Pourquoi mon grand tableau est-il coupé ?</summary>
+            <p>La page est fixée à la largeur A4, et un tableau plus large doit se replier ou perdre des colonnes. Raccourcissez la colonne la plus longue, ou coupez le tableau en deux.</p>
+          </details>
+          <details>
+            <summary>Puis-je sélectionner le texte du résultat ?</summary>
+            <p>Non. La page est imprimée comme une image, à la manière d'une impression depuis le navigateur : les mots sont des pixels. Gardez le code collé si vous devrez modifier les mots plus tard, ou passez le PDF par PDF vers Word.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Le balisage reste dans cet onglet. Il n’est envoyé nulle part et disparaît quand vous fermez la page ou appuyez sur Réinitialiser. Cet outil n’envoie aucun fichier, donc aucune limite de taille ne s’applique ; une très longue page met simplement plus de temps à être dessinée.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Accueil MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>De petits outils PDF précis qui fonctionnent entièrement dans votre navigateur. Aucun envoi, aucun compte, aucun filigrane.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pied de page">
+          <div class="footer-col">
+            <h2>Produit</h2>
+            <ul>
+              <li><a href="index.html#tools">Tous les outils PDF</a></li>
+              <li><a href="merge-pdf.html">Fusionner PDF</a></li>
+              <li><a href="split-pdf.html">Diviser le PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimer PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Comment ça marche</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Traitement des fichiers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Mentions légales</h2>
+            <ul>
+              <li><a href="privacy.html">Politique de confidentialité</a></li>
+              <li><a href="terms.html">Conditions d’utilisation</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Société</h2>
+            <ul>
+              <li><a href="about.html">À propos</a></li>
+              <li><a href="about.html#promise">Notre promesse</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Des outils gratuits pour vos documents du quotidien.</p>
+        <p>Conçu pour fonctionner hors ligne dans votre navigateur.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/html2pdf.bundle.min.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/html-to-pdf.js"></script>
+</body>
+</html>

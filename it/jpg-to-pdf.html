@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Da JPG a PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Trasforma immagini JPG e PNG in un solo PDF gratis nel tuo browser. Aggiungi le tue immagini, trascinale nell'ordine che vuoi e scarica un unico documento. Niente viene caricato.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/it/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/jpg-to-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/jpg-to-pdf.html">
+  <meta property="og:type" content="sito">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Da JPG a PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Raccogli foto e screenshot in un solo PDF, nell'ordine che scegli, senza caricare nulla.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/it/jpg-to-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Da JPG a PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Raccogli foto e screenshot in un solo PDF, nell'ordine che scegli, senza caricare nulla.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="convert">
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principale">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unisci PDF</a></li>
+          <li><a href="split-pdf.html">Dividi PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+          <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passa alla modalità scura" title="Passa alla modalità scura">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Converti · Gratis</span>
+        <h1>Da JPG a PDF</h1>
+        <p class="page-sub">Trascina foto, scansioni o screenshot, mettili nell'ordine che vuoi e scarica un solo PDF. Ogni immagine diventa una pagina: tutto in questa scheda.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="2.6" y="4.4" width="11.4" height="10.2" rx="2.2"></rect>
+              <circle cx="6.6" cy="8.2" r="1.3"></circle>
+              <path d="m3.4 13.4 3.2-3.2 2.6 2.6 1.8-1.8 2.6 2.4"></path>
+              <path d="M18.4 11.4v8"></path>
+              <path d="m15.8 16.8 2.6 2.6 2.6-2.6"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Trascina qui le immagini</span>
+          <span class="dropzone-sub">oppure <span class="dropzone-link">scegli un file</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">File JPG e PNG. Una pagina per immagine. Niente viene caricato: le immagini restano sul tuo dispositivo.</span>
+          <input class="sr-only" id="file-input" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="files-title">
+          <div class="file-panel-head">
+            <h2 id="files-title">Le tue immagini</h2>
+            <p class="file-summary" id="file-summary">Nessuna immagine</p>
+          </div>
+
+          <ol class="file-list" id="file-list"></ol>
+          <p class="list-empty" id="empty-state">Ancora niente: aggiungi qualche immagine qui sopra per creare il tuo PDF.</p>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="create-btn" type="button" disabled>Crea PDF</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Cancella tutto</button>
+            <p class="hint">Trascina una riga dalla maniglia, o usa le frecce, per cambiare l'ordine delle pagine.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparazione…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Il tuo PDF è pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="images.pdf" hidden>Scarica PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Ricomincia</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Informazioni sullo strumento Da JPG a PDF</h2>
+        <p class="tool-intro">Da JPG a PDF mette le immagini in un unico documento, una per pagina. Puoi aggiungere foto, screenshot o scansioni fatte col telefono in JPG o PNG, poi decidere l'ordine. Quando l'elenco è pronto, lo strumento crea un solo PDF da inviare o stampare.</p>
+        <p>Una cartella di immagini sparse è scomoda da passare. Un PDF si apre su qualsiasi dispositivo, mantiene l'ordine scelto e si stampa senza impostazioni aggiuntive. La dimensione della pagina segue ogni immagine: lo strumento legge i pixel del file e li trasforma in una pagina a 96 pixel per pollice.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Come si usa</h3>
+            <ol class="info-steps">
+              <li>Trascina le immagini sulla pagina o sfoglia per sceglierle. JPG e PNG vanno bene entrambi e puoi sceglierne più di una alla volta.</li>
+              <li>Controlla le anteprime. Usa le frecce o trascina una riga per cambiare l'ordine delle pagine.</li>
+              <li>Togli un'immagine con il suo pulsante a croce se l'hai aggiunta per errore.</li>
+              <li>Fai clic su Crea PDF e attendi il link. La riga del risultato indica il numero di pagine e la dimensione del file.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Perché usare questo strumento</h3>
+            <p>È pensato per un piccolo gruppo di immagini che stanno insieme: uno scontrino con le sue foto, quattro pagine di un modulo o qualche screenshot che raccontano una storia. Nulla viene ridimensionato a un foglio fisso, così uno screenshot lungo di un telefono mantiene la sua forma.</p>
+            <p>If your text lives in a document rather than a picture, <a href="word-to-pdf.html">Word in PDF</a> conserva le parole e ti dà un vero livello di testo.</p>
+          </div>
+        </div>
+
+        <h3>Le domande più frequenti</h3>
+        <div class="faq">
+          <details>
+            <summary>Posso mescolare JPG e PNG in un solo PDF?</summary>
+            <p>Sì. Vanno bene entrambe e possono stare nello stesso documento, in qualsiasi ordine.</p>
+          </details>
+          <details>
+            <summary>Perché ogni pagina ha una dimensione diversa?</summary>
+            <p>Ogni pagina è costruita dall'immagine stessa, quindi un'immagine piccola fa una pagina piccola. Le immagini molto grandi vengono ridotte a una misura che si stampa bene, il che mantiene il file gestibile.</p>
+          </details>
+          <details>
+            <summary>Le mie foto vengono compresse una seconda volta?</summary>
+            <p>Un JPG viene inserito nel PDF così com'è. Un PNG viene salvato nella forma che un PDF può contenere, il che può cambiare i byte ma non ciò che vedi.</p>
+          </details>
+          <details>
+            <summary>Posso mettere una didascalia sotto un'immagine?</summary>
+            <p>No. Questo strumento aggiunge solo immagini, una per pagina. Per il testo tra le immagini, usa Da Word a PDF o Da HTML a PDF.</p>
+          </details>
+          <details>
+            <summary>Quante immagini posso aggiungere?</summary>
+            <p>Non c'è un numero fisso. Il limite è la memoria del browser, quindi qualche decina di foto normali va bene. Un singolo file oltre i 25 MB mostra un avviso, e uno oltre i 100 MB viene rifiutato.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Le tue immagini vengono lette in questa scheda e il PDF viene costruito in memoria. Nessun file viene caricato e niente resta dopo che chiudi la pagina. Le serie grandi possono essere lente, perché il browser tiene in memoria ogni immagine mentre lavora.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Strumenti PDF piccoli e mirati che funzionano interamente nel browser. Nessun caricamento, nessun account, nessuna filigrana.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Piè di pagina">
+          <div class="footer-col">
+            <h2>Prodotto</h2>
+            <ul>
+              <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+              <li><a href="merge-pdf.html">Unisci PDF</a></li>
+              <li><a href="split-pdf.html">Dividi PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Risorse</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Come funziona</a></li>
+              <li><a href="about.html#faq">Domande frequenti</a></li>
+              <li><a href="privacy.html#file-handling">Gestione dei file</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Note legali</h2>
+            <ul>
+              <li><a href="privacy.html">Informativa sulla privacy</a></li>
+              <li><a href="terms.html">Termini d'uso</a></li>
+              <li><a href="privacy.html#cookies">Cookie</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Azienda</h2>
+            <ul>
+              <li><a href="about.html">Informazioni</a></li>
+              <li><a href="about.html#promise">La nostra promessa</a></li>
+              <li><a href="contact.html">Contatti</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Strumenti gratuiti per i documenti di ogni giorno.</p>
+        <p>Pensato per funzionare offline nel browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/jpg-to-pdf.js"></script>
+</body>
+</html>

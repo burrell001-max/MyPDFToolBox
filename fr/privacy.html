@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité — MyPDFToolBox</title>
+  <meta name="description" content="Politique de confidentialité MyPDFToolBox : aucun envoi de fichier, aucun compte, aucun cookie de suivi. Ce qui est stocké et ce qui ne l'est pas.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/fr/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/privacy.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/privacy.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/privacy.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/privacy.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/privacy.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/privacy.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/privacy.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/privacy.html">
+  <meta property="og:type" content="site web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Politique de confidentialité — MyPDFToolBox">
+  <meta property="og:description" content="Aucun envoi de fichier, aucun compte, aucun cookie de suivi.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/fr/privacy.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Accueil MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Fusionner PDF</a></li>
+          <li><a href="split-pdf.html">Diviser le PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimer PDF</a></li>
+          <li><a href="index.html#tools">Tous les outils PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer au mode sombre" title="Passer au mode sombre">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Mentions légales</span>
+        <h1>Politique de confidentialité</h1>
+        <p class="page-sub">Dernière mise à jour le 9 décembre 2026. En bref : vos documents restent sur votre appareil.</p>
+      </div>
+
+      <div class="prose">
+        <h2 id="file-handling">Ce qu’il advient de vos fichiers</h2>
+        <p>Les fichiers que vous choisissez sur ce site sont ouverts directement par votre navigateur et traités en mémoire sur votre appareil. Ils ne nous sont jamais transmis, ne sont jamais stockés sur un serveur et ne sont partagés avec personne. Quand vous fermez ou rechargez l'onglet, les fichiers et tout résultat fusionné en mémoire sont effacés.</p>
+        <p>You can verify this yourself. Open your browser's developer tools, go to the Network panel and run any tool: no request carries your file. The open-source code libraries that do the converting — pdf.js, pdf-lib, PptxGenJS, mammoth.js, html2pdf.js (which loads html2canvas and jsPDF), SheetJS, jsPDF-AutoTable, docx and JSZip — are served from this site itself, so downloading them is an ordinary request to this page's host and no outside service is involved. None of them is ever sent your document, and no page uploads anything.</p>
+        <p>Les cinq outils de conversion « Basic » gardent aussi le travail dans le navigateur. Ils lisent le fichier choisi, le convertissent localement et rendent un téléchargement ; les bibliothèques ci-dessus ne sont que du code.</p>
+
+        <h2>Informations que nous ne collectons pas</h2>
+        <ul>
+          <li>Aucun compte, aucune adresse e-mail ni coordonnées de paiement.</li>
+          <li>Aucun contenu de document, nom de fichier ni nombre de pages.</li>
+          <li>Aucun profil publicitaire ni identifiant de suivi entre sites.</li>
+          <li>Aucun enregistrement de session, aucune carte de chaleur ni analyse comportementale.</li>
+        </ul>
+
+        <h2 id="cookies">Cookies et stockage local</h2>
+        <p>This site sets no cookies. It stores exactly one value in your browser's local storage: <code>mypdftoolbox-theme</code>, which remembers whether you chose the light or dark theme. That value never leaves your device and can be cleared at any time through your browser settings.</p>
+
+        <h2>Hébergement</h2>
+        <p>Le site est servi sous forme de fichiers statiques par un hébergeur. Comme tout serveur web, cet hébergeur peut conserver des journaux d’accès standards — adresse IP, page demandée, heure et agent utilisateur — pour la sécurité et la fiabilité. Ces journaux ne contiennent pas le contenu des documents, car les documents ne sont jamais envoyés au serveur.</p>
+        <p>L’outil OCR PDF suit la même règle. Le moteur de lecture et les fichiers de langue (entre 0,6 Mo et 2 Mo par langue) sont stockés ici, à côté des autres scripts : le premier passage de l’outil les télécharge depuis ce site et le navigateur les garde pour la fois suivante. Aucun fichier de langue et aucune page de votre document n’est envoyé nulle part.</p>
+        <p>The web font is served by this site as well: the Inter files live in this repository, next to the converter scripts, so loading a page sends no request to any other domain. Everything the site loads — pages, styles, scripts, the converter libraries and the font files — comes from this site's own host.</p>
+
+        <h2>Publicité</h2>
+        <p>Ce site n’affiche aucune publicité aujourd’hui. Aucune page ne charge de script publicitaire ni ne pose de cookie publicitaire. Si de la publicité est ajoutée plus tard pour couvrir les frais d’hébergement, cette politique sera mise à jour avant toute apparition, et le réseau sera nommé ici avec les données qu’il collecte et les choix dont vous disposez.</p>
+
+        <h2>Enfants</h2>
+        <p>Le site est un utilitaire généraliste et ne s’adresse pas aux enfants de moins de 13 ans. Comme aucune information personnelle n’est collectée, il n’y a rien à supprimer sur demande.</p>
+
+        <h2>Vos droits</h2>
+        <p>Les lois sur la vie privée comme le RGPD et le CCPA vous donnent des droits sur les données personnelles détenues à votre sujet. Nous n'en détenons aucune : pas de comptes, pas de fichiers envoyés, pas de liste de contacts. Si vous nous avez écrit, ce message existe dans notre boîte et vous pouvez demander sa suppression à tout moment.</p>
+
+        <h2>Modifications et contact</h2>
+        <p>Si cette politique change, la date en haut de la page changera aussi. Les questions peuvent être envoyées à <a href="mailto:hello@mypdftoolbox.com">hello@mypdftoolbox.com</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Accueil MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>De petits outils PDF précis qui fonctionnent entièrement dans votre navigateur. Aucun envoi, aucun compte, aucun filigrane.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pied de page">
+          <div class="footer-col">
+            <h2>Produit</h2>
+            <ul>
+              <li><a href="index.html#tools">Tous les outils PDF</a></li>
+              <li><a href="merge-pdf.html">Fusionner PDF</a></li>
+              <li><a href="split-pdf.html">Diviser le PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimer PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Comment ça marche</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Traitement des fichiers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Mentions légales</h2>
+            <ul>
+              <li><a href="privacy.html">Politique de confidentialité</a></li>
+              <li><a href="terms.html">Conditions d’utilisation</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Société</h2>
+            <ul>
+              <li><a href="about.html">À propos</a></li>
+              <li><a href="about.html#promise">Notre promesse</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Des outils gratuits pour vos documents du quotidien.</p>
+        <p>Conçu pour fonctionner hors ligne dans votre navigateur.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

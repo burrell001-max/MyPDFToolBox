@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juntar PDF grátis — MyPDFToolBox</title>
+  <meta name="description" content="Junte arquivos PDF de graça, direto no navegador. Solte os PDFs, arraste para a ordem certa e baixe um único arquivo. Nada é enviado para um servidor.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/pt/merge-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/merge-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/merge-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/merge-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/merge-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/merge-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/merge-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/merge-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/merge-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/merge-pdf.html">
+  <meta property="og:type" content="site">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Juntar PDF grátis — MyPDFToolBox">
+  <meta property="og:description" content="Junte PDFs no navegador em segundos. Grátis, sem cadastro, e seus arquivos nunca saem do seu aparelho.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/pt/merge-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Juntar PDF grátis — MyPDFToolBox">
+  <meta name="twitter:description" content="Junte PDFs no navegador em segundos. Grátis, sem cadastro, e seus arquivos nunca saem do seu aparelho.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Início do MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html" aria-current="page">Juntar PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">TODAS AS FERRAMENTAS PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Organizar · Grátis</span>
+        <h1>Juntar arquivos PDF</h1>
+        <p class="page-sub">Solte seus PDFs abaixo, coloque na ordem que você quer e baixe um documento único. O trabalho acontece nesta aba — seus arquivos nunca são enviados.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16.2V4.4"></path>
+              <path d="m7.4 8.6 4.6-4.2 4.6 4.2"></path>
+              <path d="M4.2 14.6v3.4a2.4 2.4 0 0 0 2.4 2.4h10.8a2.4 2.4 0 0 0 2.4-2.4v-3.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arraste e solte arquivos PDF aqui</span>
+          <span class="dropzone-sub">ou <span class="dropzone-link">escolher um arquivo</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Escolha dois ou mais PDFs. Os arquivos são lidos localmente e somem quando você fecha a aba.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" multiple tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="files-title">
+          <div class="file-panel-head">
+            <h2 id="files-title">Seus arquivos</h2>
+            <p class="file-summary" id="file-summary">Nenhum arquivo ainda</p>
+          </div>
+
+          <ol class="file-list" id="file-list"></ol>
+          <p class="list-empty" id="empty-state">Nada aqui ainda — adicione PDFs acima para começar a montar seu documento.</p>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="merge-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="8" height="8" rx="2.2"></rect>
+                <rect x="13" y="13" width="8" height="8" rx="2.2"></rect>
+                <path d="M11 7h4.2A1.8 1.8 0 0 1 17 8.8V11"></path>
+                <path d="M13 17H8.8A1.8 1.8 0 0 1 7 15.2V13"></path>
+              </svg>
+              Juntar PDFs
+            </button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Limpar tudo</button>
+            <p class="hint">Arraste uma linha pela alça, ou use as setas, para mudar a ordem.</p>
+          </div>
+
+          <p class="notice notice-error" id="merge-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando seus arquivos…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>Seu PDF unido está pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="merged.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Baixar PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Recomeçar</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Sobre a ferramenta Juntar PDF</h2>
+        <p class="tool-intro">Dois documentos que pertencem juntos muitas vezes chegam como arquivos separados. Esta ferramenta os junta em um PDF: você adiciona os arquivos, define a ordem e pressiona Juntar PDF.</p>
+        <p>As páginas são copiadas para um novo documento na sequência que você vê na tela. Nada é reorganizado por conta própria e nada é adivinhado. O resultado abre em qualquer leitor, e seus arquivos originais ficam como estavam.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Como usar</h3>
+            <ol class="info-steps">
+              <li>Solte seus PDFs na página, ou clique na caixa para escolhê-los no seu aparelho.</li>
+              <li>Confira a lista: cada arquivo mostra o nome, o tamanho e quantas páginas tem.</li>
+              <li>Mova um arquivo com os botões para cima e para baixo até a ordem ficar correta.</li>
+              <li>Remova um arquivo com o botão de X se escolheu por engano.</li>
+              <li>Aperte Juntar PDF e baixe o documento único que aparecer.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por que usar esta ferramenta</h3>
+            <p>Um contrato com seus anexos, uma pilha de notas fiscais para o contador, um conjunto de desenhos que precisa viajar como um só arquivo: tudo isso começa como documentos separados e termina como um. Juntá-los aqui não altera as partes.</p>
+            <p>A ordem fica visível antes de você confirmar. Cada linha mostra a contagem de páginas, então um anexo longo que devia ser o último é fácil de ver antes de o arquivo sair. Mover um documento inteiro é um clique, não um arrastar página por página.</p>
+          </div>
+        </div>
+
+        <h3>Perguntas que as pessoas fazem</h3>
+        <div class="faq">
+          <details>
+            <summary>Juntar muda meus arquivos originais?</summary>
+            <p>Não. A ferramenta lê cada arquivo e grava um PDF novo. Os documentos no seu disco não são modificados nem substituídos.</p>
+          </details>
+          <details>
+            <summary>Marcadores e campos de formulário passam?</summary>
+            <p>Não. As páginas são copiadas, então links, campos de formulário, anexos e assinaturas digitais não viajam com elas. Texto, imagens e tamanho de página continuam como estavam.</p>
+          </details>
+          <details>
+            <summary>Posso juntar arquivos com tamanhos de página diferentes?</summary>
+            <p>Sim. Cada página mantém o próprio tamanho e orientação, então uma carta A4 e um desenho largo podem ficar lado a lado no mesmo documento.</p>
+          </details>
+          <details>
+            <summary>O que acontece se eu adicionar um arquivo que não é PDF?</summary>
+            <p>Ele é recusado com uma mensagem e fica fora da lista. Só arquivos .pdf são aceitos nesta página.</p>
+          </details>
+          <details>
+            <summary>Existe limite no tamanho de um arquivo?</summary>
+            <p>Arquivos acima de 100 MB são recusados antes da leitura, porque uma aba do navegador não consegue guardá-los com segurança. Arquivos acima de 25 MB são adicionados com o aviso de que a junção pode demorar.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Seus arquivos são abertos, unidos e gravados de novo dentro desta aba do navegador. Nada é enviado a um servidor, porque esta página não tem servidor por trás. Nenhuma cópia fica guardada, e fechar ou recarregar a aba apaga o trabalho. A verificação de tamanho também roda no seu aparelho: arquivos acima de 100 MB são recusados e acima de 25 MB mostram um aviso.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Início do MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Ferramentas de PDF pequenas e focadas que rodam inteiras no navegador. Sem envio, sem contas, sem marca d'água.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Rodapé">
+          <div class="footer-col">
+            <h2>Produto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas as ferramentas PDF</a></li>
+              <li><a href="merge-pdf.html">Juntar PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Como funciona</a></li>
+              <li><a href="about.html#faq">Perguntas frequentes</a></li>
+              <li><a href="privacy.html#file-handling">Manuseio de arquivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Jurídico</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidade</a></li>
+              <li><a href="terms.html">Termos de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Sobre</a></li>
+              <li><a href="about.html#promise">Nossa promessa</a></li>
+              <li><a href="contact.html">Contato</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Ferramentas gratuitas para documentos do dia a dia.</p>
+        <p>Feito para funcionar offline no seu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/merge-pdf.js"></script>
+</body>
+</html>

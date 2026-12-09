@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OCR PDF Gratis — Buat PDF Pindai Bisa Dicari — MyPDFToolBox</title>
+  <meta name="description" content="Tambahkan lapisan teks yang bisa dicari ke PDF hasil pindai dengan OCR, langsung di peramban Anda. Pilih bahasanya, ikuti kemajuannya, lalu unduh. Tidak ada yang diunggah.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/id/ocr-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/ocr-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/ocr-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/ocr-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/ocr-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/ocr-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/ocr-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/ocr-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/ocr-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/ocr-pdf.html">
+  <meta property="og:type" content="situs web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="OCR PDF Gratis — Buat PDF Pindai Bisa Dicari — MyPDFToolBox">
+  <meta property="og:description" content="Ubah kata dalam pindaian menjadi teks yang dapat dipilih di peramban Anda. Gratis, tanpa pendaftaran, dan berkas Anda tidak pernah keluar dari perangkat.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/id/ocr-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OCR PDF Gratis — Buat PDF Pindai Bisa Dicari — MyPDFToolBox">
+  <meta name="twitter:description" content="Ubah kata dalam pindaian menjadi teks yang dapat dipilih di peramban Anda. Gratis, tanpa pendaftaran, dan berkas Anda tidak pernah keluar dari perangkat.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .ocr-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ocr-title-row h1 {
+      margin: 0;
+    }
+
+    .ocr-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ocr-note {
+      margin: 0 0 0.9rem;
+    }
+
+    #ocr-language {
+      max-width: 22rem;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="optimize">
+  <a class="skip-link" href="#main">Lompat ke isi utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Utama">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+          <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+          <li><a href="compress-pdf.html">Kompres PDF</a></li>
+          <li><a href="index.html#tools">Semua Alat PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Beralih ke mode gelap" title="Beralih ke mode gelap">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Optimalkan · Gratis</span>
+        <div class="ocr-title-row">
+          <h1>OCR PDF</h1>
+          <span class="badge-basic ocr-badge">Dasar</span>
+        </div>
+        <p class="page-sub">Tambahkan lapisan teks ke hasil pindai agar bisa dicari dan katanya bisa dipilih. Halaman dibaca oleh Tesseract di tab ini, dan berkasnya tidak pernah diunggah.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 8.4V6a2 2 0 0 1 2-2h2.4M15.6 4H18a2 2 0 0 1 2 2v2.4"></path>
+              <path d="M20 15.6V18a2 2 0 0 1-2 2h-2.4M8.4 20H6a2 2 0 0 1-2-2v-2.4"></path>
+              <path d="M8 9.6h8M8 14.4h5"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Seret &amp; jatuhkan PDF hasil pindai di sini</span>
+          <span class="dropzone-sub">atau <span class="dropzone-link">pilih berkas</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Satu PDF setiap kali. Halamannya dibaca secara lokal dan berkasnya hilang saat tab ditutup.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Dokumen Anda</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Belum ada berkas</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Hapus dokumen ini">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Belum ada dokumen yang dimuat. Tambahkan PDF di atas untuk membaca halamannya.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="ocr-language">Bahasa dalam hasil pindai</label>
+                <select class="select" id="ocr-language">
+                  <option value="eng" selected>English</option>
+                  <option value="deu">Deutsch</option>
+                  <option value="fra">Français</option>
+                  <option value="spa">Spanyol</option>
+                  <option value="ita">Italiano</option>
+                  <option value="por">Português</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="field-hint">Pilih bahasa yang tercetak di halaman. Bahasa yang salah menghasilkan kata tanpa arti, jadi periksa halaman yang Anda kenal sebelum memproses dokumen panjang.</p>
+
+            <p class="notice notice-warn ocr-note" id="ocr-download-note">
+              Penggunaan pertama mengunduh data bahasa (sekitar 2 MB untuk bahasa Inggris) dari situs ini. Peramban Anda menyimpannya, jadi penggunaan berikutnya langsung mulai. Membaca memang lambat: sediakan sekitar satu detik per halaman, lebih lama di ponsel.
+            </p>
+
+            <p class="field-hint"><strong>Mutu dasar.</strong> Lapisan teks ditebak kata demi kata dari gambarnya. Teks cetak yang bersih terbaca baik; tulisan tangan, pindaian samar, dan huruf tidak biasa sering salah. Halamannya sendiri tetap gambar yang sama.</p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Tambahkan lapisan teks</button>
+            <button class="btn btn-ghost" id="cancel-btn" type="button" hidden>Hentikan</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Bersihkan</button>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Menyiapkan…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">PDF yang bisa dicari Anda siap</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="searchable.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Unduh PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Mulai ulang</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Tentang alat OCR PDF</h2>
+        <p class="tool-intro">Hasil pindai adalah gambar halaman. Hurufnya berupa bentuk, bukan teks, jadi pencarian tidak menemukan apa pun dan tidak ada yang bisa disalin. Pengenalan karakter optik membaca bentuk itu lalu menuliskan katanya kembali.</p>
+        <p>Alat ini melakukan pekerjaan itu di peramban Anda. Setiap halaman digambar, Tesseract diminta menemukan kata-katanya, lalu kata itu ditulis kembali di atas halaman sebagai teks tak terlihat. Pikselnya tidak berubah, jadi halaman terlihat sama. Yang Anda dapat adalah lapisan teks di atas kata tercetak: pilih satu baris dan bisa disalin, cari dalam berkas dan hasilnya muncul.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cara memakainya</h3>
+            <ol class="info-steps">
+              <li>Tambahkan PDF hasil pindai, lalu tunggu sampai jumlah halaman muncul.</li>
+              <li>Pilih bahasa yang tercetak di halaman. Untuk dokumen campuran, mulai dari bagian yang lebih besar.</li>
+              <li>Tekan Tambahkan lapisan teks dan perhatikan kemajuannya. Proses pertama juga memuat data bahasanya.</li>
+              <li>Tekan Hentikan jika berkasnya lebih besar dari yang Anda duga. Tidak ada yang ditulis saat Anda menghentikan.</li>
+              <li>Unduh PDF baru lalu cari kata yang terlihat di halaman.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Mengapa memakai alat ini</h3>
+            <p>Hasil pindai yang bisa dicari berbeda dari yang bisu: faktur yang bisa dicari dengan nomornya, kontrak dengan satu klausul, tumpukan struk dengan nama toko.</p>
+            <p>Lapisan teks juga membuat pindaian berguna bagi pembaca layar dan untuk salin-tempel, yang tidak pernah bisa dilakukan gambar biasa. Gambarnya tetap disimpan, jadi tidak ada yang sebelumnya terbaca menjadi kabur.</p>
+          </div>
+        </div>
+
+        <h3>Pertanyaan yang sering diajukan</h3>
+        <div class="faq">
+          <details>
+            <summary>Apakah OCR mengubah tampilan halaman?</summary>
+            <p>Tidak. Halamannya tetap gambar yang sama dengan ukuran yang sama, dan teks barunya tidak terlihat. Anda melihat hasil pindai aslinya; hanya pencarian atau penyorotan yang menunjukkan bahwa ada kata yang ditambahkan.</p>
+          </details>
+          <details>
+            <summary>Bahasa apa yang bisa dibaca?</summary>
+            <p>Inggris, Jerman, Prancis, Spanyol, Italia, dan Portugis. Pilih bahasa yang tercetak di halaman; satu bahasa sekali jalan memberi hasil paling bersih.</p>
+          </details>
+          <details>
+            <summary>Mengapa penggunaan pertama lebih lama?</summary>
+            <p>Mesin memerlukan data bahasa sebelum bisa membaca. Halaman ini mengunduh data itu hanya pada penggunaan pertama; peramban Anda menyimpannya, jadi berkas berikutnya langsung diproses.</p>
+          </details>
+          <details>
+            <summary>Hasil pindai saya pudar atau miring. Apakah ini tetap berhasil?</summary>
+            <p>Tergantung. Cetakan yang bersih, lurus, dan gelap terbaca dengan baik. Salinan samar, foto miring, tulisan tangan, atau huruf dekoratif sering salah terbaca. Periksa satu halaman yang Anda kenal sebelum memercayai dokumen panjang.</p>
+          </details>
+          <details>
+            <summary>Apakah ada batas ukuran?</summary>
+            <p>Berkas di atas 100 MB ditolak sebelum dibaca. Berkas di atas 25 MB diterima dengan peringatan, dan dokumen panjang perlu sekitar satu detik per halaman, lebih lama di ponsel.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>PDF Anda dibuka, dibaca, dan ditulis ulang di dalam tab peramban ini. Mesin dan data bahasanya adalah berkas dari situs ini, jadi tidak ada halaman yang dikirim ke mana pun. Menutup atau memuat ulang tab menghapus pekerjaannya. Pemeriksaan ukuran juga berjalan di perangkat Anda: berkas di atas 100 MB ditolak, dan berkas di atas 25 MB menampilkan peringatan.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Alat PDF kecil dan terfokus yang berjalan sepenuhnya di peramban Anda. Tanpa unggahan, tanpa akun, tanpa tanda air.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Kaki halaman">
+          <div class="footer-col">
+            <h2>Produk</h2>
+            <ul>
+              <li><a href="index.html#tools">Semua alat PDF</a></li>
+              <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+              <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+              <li><a href="compress-pdf.html">Kompres PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Sumber daya</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cara kerjanya</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Penanganan berkas</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Hukum</h2>
+            <ul>
+              <li><a href="privacy.html">Kebijakan privasi</a></li>
+              <li><a href="terms.html">Ketentuan penggunaan</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Perusahaan</h2>
+            <ul>
+              <li><a href="about.html">Tentang</a></li>
+              <li><a href="about.html#promise">Janji kami</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Alat gratis untuk dokumen sehari-hari.</p>
+        <p>Dibuat untuk berjalan luring di peramban Anda.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/tesseract/tesseract.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/ocr-pdf.js"></script>
+</body>
+</html>

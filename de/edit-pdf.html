@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF kostenlos bearbeiten — Text, Bilder und Markierungen — MyPDFToolBox</title>
+  <meta name="description" content="Bearbeiten Sie ein PDF im Browser: Text, Bilder, Rahmen, Hervorhebungen und Freihandmarkierungen hinzufügen, verschieben und dann ein neues PDF speichern. Nichts wird auf einen Server hochgeladen.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/edit-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/edit-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/edit-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/edit-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/edit-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/edit-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/edit-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/edit-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/edit-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/edit-pdf.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="PDF kostenlos bearbeiten — Text, Bilder und Markierungen — MyPDFToolBox">
+  <meta property="og:description" content="Fügen Sie einem PDF Text, Bilder, Rahmen, Hervorhebungen und Stiftmarkierungen hinzu und speichern Sie dann eine neue Datei. Kostenlos, ohne Anmeldung, und Ihre Datei verlässt nie Ihr Gerät.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/edit-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF kostenlos bearbeiten — Text, Bilder und Markierungen — MyPDFToolBox">
+  <meta name="twitter:description" content="Fügen Sie einem PDF Text, Bilder, Rahmen, Hervorhebungen und Stiftmarkierungen hinzu und speichern Sie dann eine neue Datei. Kostenlos, ohne Anmeldung, und Ihre Datei verlässt nie Ihr Gerät.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Editor-only styles; the shared look comes from css/styles.css. */
+    .ed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.85rem;
+    }
+
+    .ed-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-2, #f2f2f8);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .ed-tool:hover {
+      border-color: var(--accent);
+    }
+
+    .ed-tool[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .ed-tool:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .ed-field {
+      min-width: 220px;
+      flex: 1 1 220px;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    .ed-field:disabled {
+      opacity: 0.55;
+    }
+
+    .ed-pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1rem 0.5rem 1.4rem;
+      max-height: 70vh;
+      overflow: auto;
+      background: var(--surface-2, #f2f2f8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .ed-page {
+      position: relative;
+      line-height: 0;
+      background: #fff;
+      box-shadow: 0 8px 24px -16px rgba(20, 22, 40, 0.45);
+      touch-action: none;
+    }
+
+    .ed-page canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .ed-layer {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .ed-layer.is-select {
+      cursor: default;
+    }
+
+    .ed-item {
+      position: absolute;
+      box-sizing: border-box;
+      cursor: move;
+      user-select: none;
+    }
+
+    .ed-item--text {
+      color: #14162a;
+      font-family: Helvetica, Arial, sans-serif;
+      line-height: 1.2;
+      white-space: pre;
+    }
+
+    .ed-item--rect {
+      border: 2px solid #1f2a44;
+    }
+
+    .ed-item--highlight {
+      background: rgba(255, 214, 10, 0.4);
+      mix-blend-mode: multiply;
+    }
+
+    .ed-item--image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .ed-item.is-selected {
+      outline: 1.5px dashed #2563eb;
+      outline-offset: 1px;
+    }
+
+    .ed-item--pen {
+      overflow: visible;
+    }
+
+    .ed-item--pen svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ed-handle {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #2563eb;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      cursor: nwse-resize;
+      display: none;
+    }
+
+    .ed-item.is-selected .ed-handle {
+      display: block;
+    }
+
+    .ed-empty {
+      margin: 0;
+      padding: 1.5rem 1rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .ed-summary {
+      margin: 0.4rem 0 0.9rem;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Bearbeiten · Kostenlos</span>
+        <h1>PDF bearbeiten</h1>
+        <p class="page-sub">Fügen Sie Text, ein Bild, einen Rahmen, eine Hervorhebung oder eine Freihandmarkierung über jeder Seite hinzu. Verschieben und skalieren Sie jedes Element und speichern Sie dann ein neues PDF. Alles geschieht in diesem Tab.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16.2V4.4"></path>
+              <path d="m7.4 8.6 4.6-4.2 4.6 4.2"></path>
+              <path d="M4.2 14.6v3.4a2.4 2.4 0 0 0 2.4 2.4h10.8a2.4 2.4 0 0 0 2.4-2.4v-3.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF bis 100 MB. Die Datei wird in diesem Tab gelesen und nie hochgeladen.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+        <section class="file-panel" id="editor-panel" aria-labelledby="doc-title" hidden>
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ihr Dokument</h2>
+            <p class="file-summary" id="file-summary"></p>
+          </div>
+
+          <p class="ed-summary" id="edit-summary">Noch keine Markierungen. Wählen Sie unten ein Werkzeug und klicken oder ziehen Sie dann auf einer Seite.</p>
+
+          <div class="ed-toolbar" role="toolbar" aria-label="Bearbeitungswerkzeuge">
+            <button class="ed-tool" type="button" data-tool="select" aria-pressed="true">Auswählen</button>
+            <button class="ed-tool" type="button" data-tool="text" aria-pressed="false">Text</button>
+            <button class="ed-tool" type="button" data-tool="image" aria-pressed="false">Bild</button>
+            <button class="ed-tool" type="button" data-tool="rect" aria-pressed="false">Rahmen</button>
+            <button class="ed-tool" type="button" data-tool="highlight" aria-pressed="false">Hervorheben</button>
+            <button class="ed-tool" type="button" data-tool="pen" aria-pressed="false">Zeichnen</button>
+            <button class="btn btn-ghost" id="undo-btn" type="button" disabled>Rückgängig</button>
+            <button class="btn btn-ghost" id="delete-btn" type="button" disabled>Element entfernen</button>
+          </div>
+
+          <div class="ed-toolbar">
+            <label class="sr-only" for="text-input">Text zum Hinzufügen</label>
+            <input class="ed-field" id="text-input" type="text" maxlength="200" placeholder="Tippen Sie die Worte zum Hinzufügen und klicken Sie dann auf eine Seite" autocomplete="off">
+            <input class="sr-only" id="image-input" type="file" accept="image/png,image/jpeg">
+          </div>
+
+          <p class="hint" id="editor-hint">Wählen Sie „Text“, tippen Sie oben und klicken Sie auf die Seite. Wählen Sie „Rahmen“, „Hervorheben“ oder „Zeichnen“ und ziehen Sie auf der Seite. Wählen Sie ein Element, um es zu verschieben, und ziehen Sie seine blaue Ecke, um es zu skalieren.</p>
+
+          <div class="ed-pages" id="pages"></div>
+          <p class="ed-empty" id="pages-empty" hidden>Es gibt keine Seiten zum Anzeigen.</p>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              PDF speichern
+            </button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Markierungen entfernen</button>
+            <p class="hint">Text wird in der Standardschrift Helvetica gezeichnet. Elemente liegen über der Seite; bereits im PDF gedruckte Worte lassen sich hier nicht ändern oder entfernen.</p>
+          </div>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Ihre Datei wird vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>Ihr bearbeitetes PDF ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="edited.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              PDF herunterladen
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „PDF bearbeiten“</h2>
+        <p class="tool-intro">Manche Dokumente brauchen nur eine kleine Ergänzung: eine vergessene Unterschriftszeile, einen Rahmen um eine Abbildung, eine Notiz am Rand. Diese Seite setzt solche Markierungen auf die Seite und speichert sie in eine neue Datei.</p>
+        <p>Sie wählen ein Werkzeug, arbeiten auf der Seite und sehen das Ergebnis dort, wo es landen wird. Nichts wird angewendet, bis Sie „PDF speichern“ drücken.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Legen Sie Ihr PDF auf der Seite ab oder klicken Sie auf das Feld und wählen Sie die Datei.</li>
+              <li>Wählen Sie ein Werkzeug: Text, Bild, Rahmen, Hervorheben oder Zeichnen. Der Knopf bleibt gedrückt, damit Sie mehr als eine Markierung setzen können.</li>
+              <li>Tippen Sie die Worte, die Sie wollen, in das Feld und klicken Sie dann auf die Seite, auf die sie gehören. Für Rahmen, Hervorhebungen und Zeichnen drücken und ziehen Sie.</li>
+              <li>Wechseln Sie zu „Auswählen“ und ziehen Sie dann ein Element, um es zu verschieben. Ziehen Sie den blauen Eckgriff, um es größer oder kleiner zu machen.</li>
+              <li>Drücken Sie „Element entfernen“ für eine ausgewählte Markierung oder „Rückgängig“ für die letzte Änderung.</li>
+              <li>Drücken Sie „PDF speichern“ und laden Sie dann die neue Datei herunter.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>Ein Formular, das eine Aktenzeichennummer verlangt, oder ein Schaubild, das eine Beschriftung braucht: Die üblichen Programme können das, verlangen aber zuerst ein Konto.</p>
+            <p>Die Arbeit bleibt auf Ihrem Rechner und braucht einen Besuch. Die Datei, die Sie herunterladen, ist ein normales PDF mit Ihrem Text als echtem Text, nicht als Bild davon.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Kann ich die Worte ändern, die schon im PDF stehen?</summary>
+            <p>Nein. Dieses Werkzeug setzt Elemente über die Seite. Vorhandener Text ist Teil der Seite, und ihn zu ändern heißt, die Seite neu zu bauen, was Aufgabe eines vollen Editors ist. Ein Rahmen kann ein Wort verdecken, die Worte bleiben aber darunter.</p>
+          </details>
+          <details>
+            <summary>Ist der Text, den ich hinzufüge, durchsuchbar?</summary>
+            <p>Ja. Jede Zeile wird als Text ins PDF geschrieben, eine Suche findet sie also, und ein Leser kann sie kopieren. Die Schrift deckt einfache Buchstaben und Zahlen gut ab, aber nicht jedes Symbol und nicht jedes nicht-lateinische Alphabet.</p>
+          </details>
+          <details>
+            <summary>Was macht der blaue Eckgriff bei Text?</summary>
+            <p>Es macht die Worte größer oder kleiner. Text bleibt in einer Zeile, schreiben Sie also kürzere Zeilen und setzen Sie sie untereinander.</p>
+          </details>
+          <details>
+            <summary>Kann ich dieselbe Datei zweimal bearbeiten?</summary>
+            <p>Ja. Speichern Sie einmal, öffnen Sie die gespeicherte Datei auf dieser Seite und fügen Sie weitere Markierungen hinzu. Jedes Speichern schreibt eine neue Datei und ändert nie die geöffnete.</p>
+          </details>
+          <details>
+            <summary>Wird meine Datei während der Bearbeitung hochgeladen?</summary>
+            <p>Nein. Die Seite wird in diesem Tab von Skripten gezeichnet und verändert, die mit der Website kamen. Es gibt keinen Server, an den sie gehen könnte, und Schließen des Tabs verwirft die Arbeit.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Ihr PDF wird in diesem Browser-Tab geöffnet, gezeichnet und neu gebaut. Nichts wird irgendwohin gesendet, und keine Kopie wird behalten. Dateien über 100 MB werden vor dem Lesen abgelehnt, Dateien über 25 MB zeigen einen Hinweis.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/edit-pdf.js"></script>
+</body>
+</html>

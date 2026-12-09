@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizza le pagine del PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Riordina le pagine di un PDF gratis nel browser. Trascina le miniature nell'ordine che vuoi e scarica il documento ricostruito. Nessun caricamento, nessuna registrazione.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/it/organize-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/organize-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/organize-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/organize-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/organize-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/organize-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/organize-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/organize-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/organize-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/organize-pdf.html">
+  <meta property="og:type" content="sito">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Organizza le pagine del PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Trascina le anteprime delle pagine in un nuovo ordine e salva il PDF ricostruito, tutto nel browser.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/it/organize-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Organizza le pagine del PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Trascina le anteprime delle pagine in un nuovo ordine e salva il PDF ricostruito, tutto nel browser.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principale">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unisci PDF</a></li>
+          <li><a href="split-pdf.html">Dividi PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+          <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passa alla modalità scura" title="Passa alla modalità scura">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Organizza · Gratis</span>
+        <h1>Organizza le pagine del PDF</h1>
+        <p class="page-sub">Trascina le anteprime delle pagine nell'ordine che vuoi e salva una nuova copia del documento. Tutto avviene in questa scheda: nessun file lascia il tuo dispositivo.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="7" height="7" rx="1.8"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.8"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.8"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.8"></rect>
+            </svg>
+          </span>
+          <span class="dropzone-title">Trascina qui un PDF</span>
+          <span class="dropzone-sub">oppure <span class="dropzone-link">scegli un file</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF per volta. Niente viene caricato: le pagine si vedono in anteprima in locale.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Il tuo documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Nessun file</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Rimuovi questo documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Nessun documento caricato. Aggiungi un PDF qui sopra per vederne le pagine.</p>
+
+          <div id="tool-controls" hidden>
+            <p class="field-hint">Trascina un'anteprima in un nuovo punto, o usa le sue frecce. La prima scheda diventa la pagina 1 del nuovo file; nulla viene salvato finché non premi il pulsante qui sotto.</p>
+
+            <div class="section-head">
+              <h3>Ordine delle pagine</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">In attesa di un file…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Salva il nuovo ordine</button>
+            <button class="btn btn-ghost" id="reset-order-btn" type="button" disabled>Reimposta l'ordine</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Cancella</button>
+            <p class="hint">Le anteprime delle pagine sono disegnate da pdf.js sul tuo dispositivo.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparazione…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Il tuo PDF riordinato è pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="organized.pdf" hidden>Scarica PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Ricomincia</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Informazioni sullo strumento Organizza PDF</h2>
+        <p class="tool-intro">Spesso le pagine arrivano fuori ordine. Un contratto firmato può avere il foglio delle firme in mezzo, e una raccolta di lettere può aprirsi con l'ultima risposta. Organizza PDF ti permette di trascinare i fogli nell'ordine giusto e di salvare quell'ordine in un nuovo file.</p>
+        <p>Ogni pagina appare come una piccola immagine, quindi il lavoro consiste nel guardare e spostare, non nel digitare numeri in una casella. Le immagini vengono dallo stesso visualizzatore che disegna l'anteprima in questa pagina, quindi l'ordine sullo schermo è l'ordine nel documento salvato.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Come si usa</h3>
+            <ol class="info-steps">
+              <li>Aggiungi un PDF con l'area di rilascio o con il link per sfogliare.</li>
+              <li>Attendi un momento mentre le immagini delle pagine si riempiono.</li>
+              <li>Trascina una pagina dove deve andare e ripeti finché la sequenza non si legge nell'ordine giusto.</li>
+              <li>Controlla la prima e l'ultima pagina, dove gli errori si notano di più.</li>
+              <li>Salva il documento e scarica il nuovo PDF.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Perché usare questo strumento</h3>
+            <p>Ordinare un documento a occhio richiede meno tempo che stamparlo e mescolare fogli, e vedi l'intera serie in una volta invece di una pagina alla volta.</p>
+            <p>Le pagine stesse vengono copiate, non ricostruite. Una fotografia mantiene la sua dimensione, una tabella mantiene le sue colonne e nulla passa attraverso un secondo giro di compressione in uscita.</p>
+          </div>
+        </div>
+
+        <h3>Le domande più frequenti</h3>
+        <div class="faq">
+          <details>
+            <summary>Lo strumento cambia il contenuto di una pagina?</summary>
+            <p>No. Cambia solo la sequenza delle pagine. Testo, immagini e formato di ogni pagina passano intatti.</p>
+          </details>
+          <details>
+            <summary>Posso spostare l'ultima pagina all'inizio?</summary>
+            <p>Sì. Trascinala all'estremità sinistra della riga. Ogni pagina può andare ovunque, e puoi continuare a spostare le pagine finché l'ordine non ti soddisfa.</p>
+          </details>
+          <details>
+            <summary>Le pagine hanno già dei numeri stampati. Cambieranno?</summary>
+            <p>I numeri stampati fanno parte dell'immagine della pagina e restano dove sono. Se il nuovo ordine li lascia fuori sequenza, aggiungi una nuova numerazione con <a href="page-numbers.html">Numeri di pagina</a> strumento.</p>
+          </details>
+          <details>
+            <summary>Quanto può essere lungo un documento da ordinare?</summary>
+            <p>Sono accettati file fino a 100 MB, che coprono la maggior parte di report e scansioni. Un file di diverse centinaia di pagine richiede più tempo, perché ogni immagine di pagina viene creata nella scheda.</p>
+          </details>
+          <details>
+            <summary>Il file originale viene conservato?</summary>
+            <p>Sì. L'originale sul tuo disco viene solo letto. Il nuovo ordine viene scritto in un download separato, così puoi confrontare i due prima di decidere quale tenere.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Il tuo documento viene aperto e riordinato dentro questa scheda. Nessuna parte viene caricata, salvata su un server o conservata dopo che esci dalla pagina, perché lo strumento non ha un server con cui parlare. I file molto grandi vengono fermati prima di essere letti, a 100 MB, e un avviso compare da 25 MB perché le immagini delle pagine richiedono più tempo per essere disegnate.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Strumenti PDF piccoli e mirati che funzionano interamente nel browser. Nessun caricamento, nessun account, nessuna filigrana.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Piè di pagina">
+          <div class="footer-col">
+            <h2>Prodotto</h2>
+            <ul>
+              <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+              <li><a href="merge-pdf.html">Unisci PDF</a></li>
+              <li><a href="split-pdf.html">Dividi PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Risorse</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Come funziona</a></li>
+              <li><a href="about.html#faq">Domande frequenti</a></li>
+              <li><a href="privacy.html#file-handling">Gestione dei file</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Note legali</h2>
+            <ul>
+              <li><a href="privacy.html">Informativa sulla privacy</a></li>
+              <li><a href="terms.html">Termini d'uso</a></li>
+              <li><a href="privacy.html#cookies">Cookie</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Azienda</h2>
+            <ul>
+              <li><a href="about.html">Informazioni</a></li>
+              <li><a href="about.html#promise">La nostra promessa</a></li>
+              <li><a href="contact.html">Contatti</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Strumenti gratuiti per i documenti di ogni giorno.</p>
+        <p>Pensato per funzionare offline nel browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/organize-pdf.js"></script>
+</body>
+</html>

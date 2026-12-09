@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprimir PDF grátis — MyPDFToolBox</title>
+  <meta name="description" content="Reduza PDFs pesados com imagens de graça no navegador. Cada página é renderizada de novo como JPEG na qualidade escolhida, e nada é baixado a menos que o arquivo fique mesmo menor.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/pt/compress-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/compress-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/compress-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/compress-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/compress-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/compress-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/compress-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/compress-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/compress-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/compress-pdf.html">
+  <meta property="og:type" content="site">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Comprimir PDF grátis — MyPDFToolBox">
+  <meta property="og:description" content="Renderize de novo as páginas de um PDF pesado em um tamanho menor, e baixe só se o arquivo realmente ficou menor.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/pt/compress-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comprimir PDF grátis — MyPDFToolBox">
+  <meta name="twitter:description" content="Renderize de novo as páginas de um PDF pesado em um tamanho menor, e baixe só se o arquivo realmente ficou menor.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="optimize">
+  <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Início do MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Juntar PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">TODAS AS FERRAMENTAS PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Otimizar · Grátis</span>
+        <h1>Comprimir PDF</h1>
+        <p class="page-sub">Deixe um PDF pesado mais fácil de enviar. As páginas são geradas de novo em um tamanho e uma qualidade que você escolhe, e o download só aparece se o resultado for realmente menor.</p>
+      </div>
+
+      <p class="notice notice-info">
+        <strong>Como isso funciona, com honestidade.</strong> As páginas são redesenhadas como imagens JPEG, então o novo arquivo costuma ficar bem menor para digitalizações, fotos e documentos com muitas imagens. Como o texto passa a fazer parte da imagem, ele deixa de ser selecionável ou pesquisável. Um PDF que já é só texto costuma ficar <em>maior</em> desse jeito — se isso acontecer aqui, nada é baixado e você verá os dois tamanhos.
+      </p>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="4" y="2.8" width="16" height="18.4" rx="2.6"></rect>
+              <path d="M8 8.5h8M8 15.5h8"></path>
+              <path d="M12 5.4v1.4M12 17.2v1.4"></path>
+              <path d="m9.8 11 2.2 2.2L14.2 11"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arraste e solte um PDF aqui</span>
+          <span class="dropzone-sub">ou <span class="dropzone-link">escolher um arquivo</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Um PDF por vez. Nada é enviado — as páginas são renderizadas localmente.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Seu documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Nenhum arquivo ainda</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Remover este documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Nenhum documento carregado ainda. Adicione um PDF acima para ver as páginas.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="quality">Qualidade</label>
+                <select class="select" id="quality">
+                  <option value="high">Alta — 150 DPI, o mais próxima do original</option>
+                  <option value="balanced" selected>Equilibrado — 120 DPI, bom para telas</option>
+                  <option value="smallest">Menor — 96 DPI, ideal para e-mail</option>
+                </select>
+              </div>
+            </div>
+            <p class="field-hint">Configurações menores geram arquivos menores e imagens mais suaves. Tudo é codificado no seu dispositivo.</p>
+
+            <div class="section-head">
+              <h3>Prévias das páginas</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Aguardando um arquivo…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Comprimir PDF</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Limpar</button>
+            <p class="hint">As prévias das páginas são desenhadas pelo pdf.js no seu dispositivo.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Seu PDF comprimido está pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="compressed.pdf" hidden>Baixar PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Recomeçar</button>
+          </div>
+
+          <p class="notice notice-warn" id="no-gain" role="status" hidden></p>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Sobre a ferramenta Comprimir PDF</h2>
+        <p class="tool-intro">Um PDF cheio de páginas fotografadas pode ser muitas vezes maior do que precisa. O Comprimir PDF redesenha cada página como JPEG na qualidade que você escolher e depois coloca essas imagens de volta em um PDF.</p>
+        <p>Ele serve para digitalizações, fotos de papel tiradas com o celular e apresentações exportadas. Um arquivo com muito texto digitado costuma crescer, e a ferramenta avisa em vez de entregar um arquivo pior.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Como usar</h3>
+            <ol class="info-steps">
+              <li>Adicione o PDF e confira o número de páginas e o tamanho atual.</li>
+              <li>Escolha uma qualidade: Leve, Equilibrada ou Mínima. A Mínima dá a maior redução.</li>
+              <li>Aperte Comprimir PDF. Cada página é desenhada de novo, então um arquivo longo leva um instante.</li>
+              <li>Leia a linha de resultado. Quando o arquivo fica menor, você recebe um download; quando não fica, o original é mantido.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por que usar esta ferramenta</h3>
+            <p>A troca é fácil de imaginar: um arquivo menor parece mais suave. Em uma carta digitalizada, o ajuste do meio mantém as palavras claras. Em uma foto de quadro branco, o ajuste mais forte costuma bastar e economiza mais espaço.</p>
+            <p>Alguns documentos não devem ser comprimidos de jeito nenhum. Quando a página tem só texto e linhas finas, desenhá-la como imagem aumenta o peso em vez de reduzi-lo. Esta ferramenta mede os dois tamanhos e avisa quando o resultado fica pior, para você manter o arquivo com que começou.</p>
+          </div>
+        </div>
+
+        <h3>Perguntas que as pessoas fazem</h3>
+        <div class="faq">
+          <details>
+            <summary>Por que meu arquivo ficou maior?</summary>
+            <p>Cada página virou uma imagem. Imagens ocupam mais espaço que texto, então um documento cheio de texto cresce. A ferramenta mostra os dois tamanhos e não oferece esse arquivo para download.</p>
+          </details>
+          <details>
+            <summary>O texto vai continuar selecionável?</summary>
+            <p>Não. As páginas do resultado são imagens, então o texto não pode mais ser pesquisado, copiado ou lido em voz alta por um leitor de tela.</p>
+          </details>
+          <details>
+            <summary>Com qual ajuste devo começar?</summary>
+            <p>Equilibrado, para a mistura normal de scans e impressão. Mude para Leve quando o texto pequeno precisar ficar nítido, e para Mínimo quando o arquivo tiver de caber em um limite fixo de envio.</p>
+          </details>
+          <details>
+            <summary>Posso comprimir só algumas páginas?</summary>
+            <p>O documento inteiro é redesenhado em uma única qualidade. Para deixar páginas intactas, tire-as primeiro com <a href="split-pdf.html">Dividir PDF</a> e trabalhe na parte que precisa.</p>
+          </details>
+          <details>
+            <summary>O resultado ainda é um PDF normal?</summary>
+            <p>Sim. Ele abre em qualquer leitor, mantém a contagem de páginas, e cada página mantém o tamanho e a orientação.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>O documento é lido, desenhado e salvo de novo dentro desta aba. Nada vai para um servidor e nenhuma cópia fica depois que você fecha a página. Um arquivo acima de 100 MB é recusado antes de ser aberto; um acima de 25 MB avisa antes que o trabalho pode demorar.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Início do MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Ferramentas de PDF pequenas e focadas que rodam inteiras no navegador. Sem envio, sem contas, sem marca d'água.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Rodapé">
+          <div class="footer-col">
+            <h2>Produto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas as ferramentas PDF</a></li>
+              <li><a href="merge-pdf.html">Juntar PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Como funciona</a></li>
+              <li><a href="about.html#faq">Perguntas frequentes</a></li>
+              <li><a href="privacy.html#file-handling">Manuseio de arquivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Jurídico</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidade</a></li>
+              <li><a href="terms.html">Termos de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Sobre</a></li>
+              <li><a href="about.html#promise">Nossa promessa</a></li>
+              <li><a href="contact.html">Contato</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Ferramentas gratuitas para documentos do dia a dia.</p>
+        <p>Feito para funcionar offline no seu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/compress-pdf.js"></script>
+</body>
+</html>

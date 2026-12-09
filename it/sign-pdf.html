@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firma PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Disegna, scrivi o carica una firma e mettila su qualsiasi pagina di un PDF. Gratis, nel browser, senza caricare nulla.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/it/sign-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/sign-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/sign-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/sign-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/sign-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/sign-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/sign-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/sign-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/sign-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/sign-pdf.html">
+  <meta property="og:type" content="sito">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Firma PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Firma un PDF nel browser: disegna, scrivi o carica la firma, trascinala al suo posto e scarica.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/it/sign-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Firma PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Firma un PDF nel browser: disegna, scrivi o carica la firma, trascinala al suo posto e scarica.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principale">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unisci PDF</a></li>
+          <li><a href="split-pdf.html">Dividi PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+          <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passa alla modalità scura" title="Passa alla modalità scura">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <div class="sign-title">
+          <h1>Firma PDF</h1>
+        </div>
+        <p class="page-sub">Disegna, scrivi o carica la tua firma, poi trascinala su qualsiasi pagina. Il documento resta in questa scheda e non viene mai caricato.</p>
+        <p class="notice notice-warn" id="signature-note">Firma visiva (non una firma digitale certificata)</p>
+        <p class="notice notice-warn" id="limits-note">La firma è un'immagine messa sulla pagina, quindi non dimostra a un lettore PDF chi ha firmato il file e non blocca il documento. Chi apre il file può ancora modificarlo o copiarlo.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16.2V4.4"></path>
+              <path d="m7.4 8.6 4.6-4.2 4.6 4.2"></path>
+              <path d="M4.2 14.6v3.4a2.4 2.4 0 0 0 2.4 2.4h10.8a2.4 2.4 0 0 0 2.4-2.4v-3.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Trascina qui un PDF</span>
+          <span class="dropzone-sub">oppure <span class="dropzone-link">scegli un file</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF fino a 100 MB. I file vengono letti in locale e spariscono quando chiudi la scheda.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="sign-editor" id="editor" hidden aria-labelledby="editor-title">
+          <h2 id="editor-title" class="sign-editor-title">Il tuo documento</h2>
+          <p class="sign-file-line" id="file-line"></p>
+
+          <div class="sign-pad">
+            <div class="sign-tabs" role="tablist" aria-label="Metodo">
+              <button class="sign-tab is-active" type="button" role="tab" aria-selected="true" data-mode="draw" id="tab-draw">Disegno</button>
+              <button class="sign-tab" type="button" role="tab" aria-selected="false" data-mode="type" id="tab-type">Tipo</button>
+              <button class="sign-tab" type="button" role="tab" aria-selected="false" data-mode="upload" id="tab-upload">Carica</button>
+            </div>
+
+            <div class="sign-panel" data-panel="draw">
+              <canvas id="sig-canvas" width="640" height="220" aria-label="Disegna qui la tua firma"></canvas>
+              <div class="sign-panel-row">
+                <p class="hint">Disegna con il mouse, un dito o una penna.</p>
+                <button class="btn btn-ghost btn-small" type="button" id="sig-clear">Cancella</button>
+              </div>
+            </div>
+
+            <div class="sign-panel" data-panel="type" hidden>
+              <label class="field-label" for="sig-name">Il tuo nome</label>
+              <input class="field" id="sig-name" type="text" value="Jane Sample" autocomplete="off" spellcheck="false">
+              <p class="hint">Il nome viene disegnato con uno stile corsivo e salvato come immagine.</p>
+            </div>
+
+            <div class="sign-panel" data-panel="upload" hidden>
+              <label class="field-label" for="sig-file">Un'immagine della tua firma</label>
+              <input class="field" id="sig-file" type="file" accept="image/png,image/jpeg">
+              <p class="hint">Un PNG trasparente funziona meglio. L'immagine viene usata così com'è.</p>
+            </div>
+
+            <div class="sign-preview-wrap">
+              <p class="field-label">Trascina la firma su una pagina</p>
+              <div class="sign-preview" id="sig-preview" tabindex="0" role="button" aria-label="Anteprima della firma. Trascinala su una pagina, oppure premi Invio per metterla nella pagina 1.">
+                <img id="sig-preview-img" alt="La tua firma" hidden>
+                <span class="sign-preview-empty" id="sig-preview-empty">La tua firma apparirà qui</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sign-pages" id="pages" tabindex="0" aria-label="Pagine del documento"></div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Salva il PDF firmato
+            </button>
+            <button class="btn btn-ghost" id="reset-btn-top" type="button">Ricomincia</button>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparazione del tuo file…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>Il tuo PDF firmato è pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="signed.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Scarica PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Ricomincia</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Informazioni sullo strumento Firma PDF</h2>
+        <p class="tool-intro">Un modulo che chiede una firma di solito aspetta una stampante e uno scanner. Qui firmi sullo schermo: disegni con il puntatore, scrivi il tuo nome o aggiungi una foto della tua firma che hai già, poi la trascini sulla pagina.</p>
+        <p>La firma è un'immagine di inchiostro, non un timbro crittografico. Basta per una fattura, un'autorizzazione o un breve accordo in cui l'altra parte deve solo vedere che hai accettato. Per un documento che deve dimostrare per legge chi ha firmato, usa un servizio di firma digitale certificata.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Come si usa</h3>
+            <ol class="info-steps">
+              <li>Trascina il PDF sulla pagina, o fai clic sulla casella per scegliere il file.</li>
+              <li>Scegli Disegna, Scrivi o Carica e crea la tua firma. L'anteprima mostra cosa verrà posizionato.</li>
+              <li>Trascina l'anteprima su una pagina e rilascia dove deve andare la firma.</li>
+              <li>Sposta una firma posizionata trascinandola; tira la maniglia d'angolo per ingrandirla o rimpicciolirla.</li>
+              <li>Aggiungi altre copie su altre pagine allo stesso modo, poi premi Salva PDF firmato.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Perché usare questo strumento</h3>
+            <p>Firmare una pagina non dovrebbe richiedere uno scanner. La pagina si apre, disegni una volta, e la firma si copia su una seconda o terza pagina in pochi secondi.</p>
+            <p>Because the file never leaves the tab, a signed contract on your laptop is not sent to a stranger's server to be stamped. Close the tab and nothing remains.</p>
+          </div>
+        </div>
+
+        <h3>Le domande più frequenti</h3>
+        <div class="faq">
+          <details>
+            <summary>È una firma digitale?</summary>
+            <p>No. È una firma visiva: un'immagine della tua scrittura sulla pagina. Una firma digitale richiede un certificato e una chiave di firma, e questo strumento non ne usa.</p>
+          </details>
+          <details>
+            <summary>Posso firmare più di una pagina?</summary>
+            <p>Sì. Trascina l'anteprima su quante pagine ti servono, e ogni copia si può spostare e ridimensionare da sola.</p>
+          </details>
+          <details>
+            <summary>La firma resterà nitida quando stampata?</summary>
+            <p>La firma viene salvata come immagine alla dimensione che vedi sullo schermo, così resta nitida alla dimensione normale di lettura. Rendila grande sulla pagina invece di allungare una firma molto piccola.</p>
+          </details>
+          <details>
+            <summary>Il documento si apre ancora in altri lettori PDF?</summary>
+            <p>Sì. A ogni pagina viene aggiunta solo un'immagine, quindi il testo esistente, i link e i campi modulo restano come erano, e il file resta un normale PDF.</p>
+          </details>
+          <details>
+            <summary>Cosa succede al mio file e alla mia firma?</summary>
+            <p>Entrambi restano in questa scheda. Niente viene caricato, nessuna copia viene conservata e chiudere o ricaricare la pagina cancella tutto.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Il PDF viene aperto, disegnato e salvato di nuovo dentro questa scheda del browser. Il tuo file e la tua firma non vanno mai a un server. Lo strumento controlla anche la dimensione del file sul tuo dispositivo: un file oltre i 100 MB viene rifiutato e uno oltre i 25 MB mostra un avviso.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Strumenti PDF piccoli e mirati che funzionano interamente nel browser. Nessun caricamento, nessun account, nessuna filigrana.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Piè di pagina">
+          <div class="footer-col">
+            <h2>Prodotto</h2>
+            <ul>
+              <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+              <li><a href="merge-pdf.html">Unisci PDF</a></li>
+              <li><a href="split-pdf.html">Dividi PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Risorse</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Come funziona</a></li>
+              <li><a href="about.html#faq">Domande frequenti</a></li>
+              <li><a href="privacy.html#file-handling">Gestione dei file</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Note legali</h2>
+            <ul>
+              <li><a href="privacy.html">Informativa sulla privacy</a></li>
+              <li><a href="terms.html">Termini d'uso</a></li>
+              <li><a href="privacy.html#cookies">Cookie</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Azienda</h2>
+            <ul>
+              <li><a href="about.html">Informazioni</a></li>
+              <li><a href="about.html#promise">La nostra promessa</a></li>
+              <li><a href="contact.html">Contatti</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Strumenti gratuiti per i documenti di ogni giorno.</p>
+        <p>Pensato per funzionare offline nel browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    .sign-title { display: flex; align-items: center; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
+    #signature-note, #limits-note { max-width: 760px; margin: 0.9rem auto 0; }
+    .sign-editor { margin-top: 1.4rem; }
+    .sign-editor-title { font-size: 1.1rem; margin: 0 0 0.2rem; }
+    .sign-file-line { margin: 0 0 1rem; color: var(--ink-muted); font-size: 0.92rem; }
+    .sign-pad {
+      display: grid;
+      gap: 0.9rem;
+      padding: 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm, 14px);
+      background: var(--surface-2);
+      margin-bottom: 1.2rem;
+    }
+    .sign-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .sign-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .sign-tab.is-active { border-color: var(--accent); background: var(--accent-tint); color: var(--accent-text); }
+    #sig-canvas {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      aspect-ratio: 640 / 220;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .sign-panel-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .sign-preview-wrap { display: grid; gap: 0.35rem; }
+    .sign-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 92px;
+      padding: 0.6rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      cursor: grab;
+      touch-action: none;
+    }
+    .sign-preview:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sign-preview img { max-height: 70px; max-width: 100%; }
+    .sign-preview-empty { color: var(--ink-muted); font-size: 0.9rem; }
+    .sign-pages { display: grid; gap: 1rem; justify-items: center; margin-bottom: 1.2rem; }
+    .sign-page {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .sign-page canvas { display: block; width: 100%; height: auto; }
+    .sign-layer { position: absolute; inset: 0; }
+    .sign-page.is-target { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sign-item {
+      position: absolute;
+      border: 1px solid transparent;
+      cursor: move;
+      touch-action: none;
+    }
+    .sign-item img { width: 100%; height: 100%; display: block; pointer-events: none; }
+    .sign-item.is-selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+    .sign-item-delete {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .sign-item.is-selected .sign-item-delete { display: flex; }
+    .sign-resize {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid #fff;
+      background: var(--accent);
+      cursor: nwse-resize;
+      display: none;
+    }
+    .sign-item.is-selected .sign-resize { display: block; }
+    .sign-ghost {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.85;
+      z-index: 60;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+    }
+    .btn-small { padding: 0.25rem 0.7rem; font-size: 0.85rem; }
+    @media (max-width: 640px) {
+      .sign-pages { gap: 0.6rem; }
+    }
+  </style>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/sign-pdf.js"></script>
+</body>
+</html>

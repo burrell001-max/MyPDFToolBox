@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF mit Passwort schützen — MyPDFToolBox</title>
+  <meta name="description" content="Fügen Sie einem PDF im Browser ein Öffnungspasswort hinzu. AES-256-Verschlüsselung, kein Upload, kein Konto — die Datei wird auf Ihrem Gerät gesperrt.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/protect-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/protect-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/protect-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/protect-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/protect-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/protect-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/protect-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/protect-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/protect-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/protect-pdf.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="PDF mit Passwort schützen — MyPDFToolBox">
+  <meta property="og:description" content="Sperren Sie ein PDF mit einem Passwort Ihrer Wahl. AES-256-Verschlüsselung, im Browser ausgeführt.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/protect-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF mit Passwort schützen — MyPDFToolBox">
+  <meta name="twitter:description" content="Sperren Sie ein PDF mit einem Passwort Ihrer Wahl. AES-256-Verschlüsselung, im Browser ausgeführt.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="security">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Sicherheit · Kostenlos</span>
+        <h1>PDF schützen</h1>
+        <p class="page-sub">Setzen Sie ein Passwort auf ein PDF, damit es vor dem Öffnen danach fragt. Die Sperre entsteht in diesem Tab, und Ihre Datei wird nie hochgeladen.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 2.8 19.4 6v6.2c0 4.4-3.1 7.6-7.4 9-4.3-1.4-7.4-4.6-7.4-9V6z"></path>
+              <path d="m8.8 11.8 2.2 2.2 4.2-4.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF auf einmal. Es wird auf Ihrem Gerät gelesen und gesperrt.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ihr Dokument</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Noch keine Datei</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Dieses Dokument entfernen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Noch kein Dokument geladen. Fügen Sie oben ein PDF hinzu, um es zu sperren.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="user-password">Passwort zum Öffnen der Datei</label>
+                <input class="field" id="user-password" type="password" autocomplete="new-password" maxlength="128" spellcheck="false" aria-describedby="password-hint">
+                <p class="field-hint" id="password-hint">Das Leseprogramm fragt nach diesem Passwort, bevor die Seiten erscheinen. Bewahren Sie es sicher auf: Ein verlorenes Passwort lässt sich hier nicht wiederherstellen.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="owner-password">Besitzerpasswort (optional)</label>
+                <input class="field" id="owner-password" type="password" autocomplete="new-password" maxlength="128" spellcheck="false" aria-describedby="owner-hint">
+                <p class="field-hint" id="owner-hint">Wird verwendet, um Berechtigungen später zu ändern. Lassen Sie es leer, um dasselbe Passwort wie oben zu nutzen.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="show-passwords">
+                <input type="checkbox" id="show-passwords" style="margin-right:0.45rem;vertical-align:-1px"> Die Passwörter beim Tippen anzeigen
+              </label>
+            </div>
+
+            <p class="field-error" id="options-error" role="alert" hidden></p>
+            <p class="hint" id="limits-note">Das ist Passwortschutz und keine zertifizierte digitale Signatur. Es wird AES-256 verwendet, und die Datei wird neu geschrieben, deshalb können ungewöhnliche Funktionen wie manche digitale Signaturen verloren gehen.</p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>PDF schützen</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Leeren</button>
+            <p class="hint">qpdf läuft in diesem Tab, das Passwort verlässt Ihr Gerät also nie.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Wird vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Ihr geschütztes PDF ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="protected.pdf" hidden>PDF herunterladen</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „PDF schützen“</h2>
+        <p class="tool-intro">Manche Dokumente sollen nicht für jeden aufgehen, der die Datei findet. Eine Rechnung, ein Arztbrief oder ein Vertrag lässt sich mit einem Passwort Ihrer Wahl sperren, damit die Seiten erst erscheinen, wenn das richtige Wort getippt ist.</p>
+        <p>Diese Seite schreibt eine neue Kopie der Datei mit einem Öffnungspasswort und einem zweiten Passwort für den Besitzer. Die Verschlüsselung ist AES-256, derselbe Standard, den Firmensoftware nutzt. Nichts über die Sperre wird irgendwohin gesendet: die Datei wird in diesem Tab neu gebaut.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Fügen Sie das PDF hinzu, das Sie sperren möchten.</li>
+              <li>Tippen Sie das Passwort, das ein Leser zum Öffnen eingeben muss.</li>
+              <li>Tippen Sie ein Besitzerpasswort, wenn jemand später die Berechtigungen ändern könnten. Lassen Sie es leer, wird das Öffnungspasswort verwendet.</li>
+              <li>Drücken Sie „PDF schützen“ und laden Sie dann die neue Datei herunter.</li>
+              <li>Öffnen Sie den Download einmal oder senden Sie ihn sich selbst, um sicher zu sein, dass die Passwortabfrage erscheint.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>E-Mail ist ein schlechter Umschlag. Ein Kontoauszug oder ein unterschriebener Brief, der als einfaches PDF unterwegs ist, kann von jedem gelesen werden, der eine Kopie bekommt, auf einem gemeinsam genutzten Laptop oder in einer weitergeleiteten Nachricht. Ein Passwort macht die Datei zu etwas, das ein Fremder nicht öffnen kann.</p>
+            <p>Weil die Arbeit auf Ihrem Gerät geschieht, wird das Passwort nie in ein Formular auf einem Server getippt. Das zählt am meisten bei Dateien, die Sie sonst gar nicht hochladen würden.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Ist das eine digitale Signatur?</summary>
+            <p>Nein. Diese Seite gibt Ihnen Passwortschutz, keine zertifizierte digitale Signatur. Eine zertifizierte Signatur braucht ein Zertifikat einer Stelle und beweist, wer die Datei signiert hat. Wenn Sie das brauchen, nutzen Sie einen Signaturdienst, der Zertifikate ausstellt.</p>
+          </details>
+          <details>
+            <summary>Was passiert, wenn ich das Passwort vergesse?</summary>
+            <p>Die Datei lässt sich hier nicht öffnen, und diese Website bietet keine Rettung: Es gibt keine Kopie Ihrer Datei und keinen Schlüssel. Bewahren Sie das Passwort an einem Ort auf, dem Sie trauen, bevor Sie das ungeschützte Original löschen.</p>
+          </details>
+          <details>
+            <summary>Fragt jedes PDF-Leseprogramm nach dem Passwort?</summary>
+            <p>Ja, bei einer Datei, die den Standard unterstützt. Adobe Reader, Browser, Handys und Office-Pakete fragen alle nach dem Öffnungspasswort, bevor sie eine Seite zeichnen. Ein sehr altes oder sehr einfaches Leseprogramm zeigt stattdessen vielleicht einen Fehler.</p>
+          </details>
+          <details>
+            <summary>Verhindert das Passwort auch Kopieren und Drucken?</summary>
+            <p>Das Öffnungspasswort bestimmt, wer die Seiten überhaupt lesen kann, und ist damit die stärkste Kontrolle hier. Berechtigungsflags werden nicht angeboten, weil viele Leseprogramme sie ignorieren und die Datei dann eingeschränkter aussähe, als sie ist.</p>
+          </details>
+          <details>
+            <summary>Welche Dateien lassen sich nicht schützen?</summary>
+            <p>Eine bereits gesperrte Datei braucht ihr aktuelles Passwort, bevor sie erneut gesperrt werden kann. Deshalb bittet diese Seite Sie, sie zuerst mit dem Werkzeug „Entsperren“ zu entsperren. Beschädigte Dateien können ebenfalls scheitern, und die Seite sagt es Ihnen.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Die Datei wird in diesem Browser-Tab von qpdf gelesen, verschlüsselt und neu geschrieben, einem Programm, das auf Ihrem eigenen Rechner läuft. Nichts wird hochgeladen, keine Kopie gespeichert, und Schließen des Tabs verwirft die Arbeit. Dateien über 100 MB werden abgelehnt, bevor sie gelesen werden; Dateien über 25 MB zeigen einen Hinweis, weil der Sperrschritt länger dauert. Das Passwort wird nicht gespeichert und nirgendwohin gesendet.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/qpdf/qpdf.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/protect-pdf.js"></script>
+</body>
+</html>

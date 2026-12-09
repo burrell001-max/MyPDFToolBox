@@ -9,6 +9,12 @@
   <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/watermark.html">
   <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/watermark.html">
   <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/watermark.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/watermark.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/watermark.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/watermark.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/watermark.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/watermark.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/watermark.html">
   <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/watermark.html">
   <meta property="og:type" content="sitio web">
   <meta property="og:site_name" content="MyPDFToolBox">
@@ -85,7 +91,7 @@
             </svg>
           </span>
           <span class="dropzone-title">Arrastra y suelta un PDF aquí</span>
-          <span class="dropzone-sub">o <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-sub">o <span class="dropzone-link">elige un archivo</span></span>
           <span class="dropzone-meta" id="dropzone-hint">Un PDF cada vez. No se sube nada: las páginas se previsualizan localmente.</span>
           <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
         </label>
@@ -116,7 +122,7 @@
           <div id="tool-controls" hidden>
             <div class="form-group">
               <label class="field-label" for="watermark-text">Texto de la marca de agua</label>
-              <input class="field" id="watermark-text" type="text" value="CONFIDENCIAL" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="watermark-hint">
+              <input class="field" id="watermark-text" type="text" value="CONFIDENTIAL" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="watermark-hint">
               <p class="field-hint" id="watermark-hint">Que sea corto para que quepa en la página. El texto se dibuja en Helvetica sobre el contenido existente.</p>
             </div>
 
@@ -125,9 +131,9 @@
                 <label class="field-label" for="watermark-position">Posición</label>
                 <select class="select" id="watermark-position">
                   <option value="diagonal" selected>Diagonal por la página</option>
-                  <option value="centro">Centrada, recta</option>
-                  <option value="arriba">Parte superior de la página</option>
-                  <option value="abajo">Parte inferior de la página</option>
+                  <option value="center">Centrada, recta</option>
+                  <option value="top">Parte superior de la página</option>
+                  <option value="bottom">Parte inferior de la página</option>
                 </select>
               </div>
 

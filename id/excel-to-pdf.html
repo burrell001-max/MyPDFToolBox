@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel ke PDF gratis — MyPDFToolBox</title>
+  <meta name="description" content="Ubah .xlsx atau .csv menjadi PDF gratis, di peramban Anda. Setiap lembar dicetak sebagai tabel, dan tidak ada yang diunggah.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/id/excel-to-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/excel-to-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/excel-to-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/excel-to-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/excel-to-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/excel-to-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/excel-to-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/excel-to-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/excel-to-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/excel-to-pdf.html">
+  <meta property="og:type" content="situs web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Excel ke PDF gratis — MyPDFToolBox">
+  <meta property="og:description" content="Cetak setiap lembar .xlsx atau .csv sebagai tabel dalam satu PDF, sepenuhnya di peramban Anda.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/id/excel-to-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Excel ke PDF gratis — MyPDFToolBox">
+  <meta name="twitter:description" content="Cetak setiap lembar .xlsx atau .csv sebagai tabel dalam satu PDF, sepenuhnya di peramban Anda.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="convert">
+  <a class="skip-link" href="#main">Lompat ke isi utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Utama">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+          <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+          <li><a href="compress-pdf.html">Kompres PDF</a></li>
+          <li><a href="index.html#tools">Semua Alat PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Beralih ke mode gelap" title="Beralih ke mode gelap">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Konversi · Gratis</span>
+        <h1>Excel ke PDF</h1>
+        <p style="margin:0.35rem 0 0.7rem"><span class="badge badge--basic">Dasar</span></p>
+        <p class="page-sub">Paling cocok untuk lembar kerja sederhana. Satu tabel dicetak per lembar; sel gabungan, grafik, warna, dan kolom sangat lebar bisa berubah.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M3 9.4h18M3 14.6h18M9.2 9.4V20M15 9.4V20"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Seret &amp; jatuhkan lembar kerja di sini</span>
+          <span class="dropzone-sub">atau <span class="dropzone-link">pilih berkas</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Satu .xlsx, .xls, atau .csv setiap kali. Tidak ada yang diunggah — berkas dibaca di tab ini.</span>
+          <input class="sr-only" id="file-input" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Spreadsheet Anda</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Belum ada berkas</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">XLS</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Hapus lembar kerja ini">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Belum ada lembar kerja yang dimuat. Tambahkan berkas .xlsx, .xls, atau .csv untuk melihat lembarnya.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="section-head">
+              <h3>Lembar</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Menunggu berkas…</p>
+            </div>
+            <div class="thumb-grid" id="sheet-list"></div>
+            <p class="field-hint">Setiap lembar dicetak di halamannya sendiri, sesuai urutan yang ditampilkan.</p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Konversi ke PDF</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Bersihkan</button>
+            <p class="hint">Lembar dibaca oleh SheetJS dan dicetak dengan jsPDF di perangkat Anda.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Menyiapkan…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">PDF Anda siap</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="spreadsheet.pdf" hidden>Unduh PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Mulai ulang</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Tentang alat Excel ke PDF</h2>
+        <p class="tool-intro">Excel ke PDF mengubah lembar kerja menjadi tabel PDF yang bisa dicetak atau dibagikan. Alat ini membaca berkas .xlsx, .xls, dan .csv lalu menaruh setiap lembar di halamannya sendiri, ditata melintang pada A4.</p>
+        <p>Halaman digambar sebagai tabel sungguhan, bukan gambar tabel. Ini membuat angka tetap tajam pada zoom berapa pun dan berkasnya cukup kecil untuk dikirim lewat email.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cara memakainya</h3>
+            <ol class="info-steps">
+              <li>Jatuhkan buku kerja ke halaman, atau pilih berkas .xlsx, .xls, atau .csv.</li>
+              <li>Periksa daftar lembar. Semua lembar dalam berkas disertakan, sesuai urutan kemunculannya.</li>
+              <li>Klik Konversi ke PDF. Setiap lembar menjadi satu halaman A4 lanskap.</li>
+              <li>Unduh PDF lalu lihat dulu lembar yang paling lebar.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Mengapa memakai alat ini</h3>
+            <p>Lembar kerja adalah alat kerja, bukan laporan. Kirim berkasnya begitu saja dan pembaca melihat garis kisi, kolom tersembunyi, serta sel yang lebih lebar dari kelihatannya. PDF menampilkan angkanya sebagai tabel bersih yang tampak sama di setiap perangkat.</p>
+            <p>Ini juga menjaga isi buku kerja tetap pada Anda, karena berkas dibaca di peramban dan hanya PDF jadinya yang keluar dari perangkat Anda. Untuk arah sebaliknya, gunakan <a href="pdf-to-word.html">PDF ke Word</a> pada PDF yang memiliki lapisan teks.</p>
+          </div>
+        </div>
+
+        <h3>Pertanyaan yang sering diajukan</h3>
+        <div class="faq">
+          <details>
+            <summary>Apakah rumus tampil sebagai rumus?</summary>
+            <p>Tidak. Sel dengan rumus menampilkan hasil terakhir yang disimpan lembar kerja, yaitu angka yang sudah Anda lihat di sel itu. Teks rumusnya sendiri tidak dicetak.</p>
+          </details>
+          <details>
+            <summary>Bagaimana sel yang digabung ditangani?</summary>
+            <p>Judul gabungan dicetak sekali, selebar sambungannya, bukan diulang di setiap kolom kosong. Sel lain tetap di tempatnya di tabel.</p>
+          </details>
+          <details>
+            <summary>Lembar saya terpotong di sebelah kanan. Mengapa?</summary>
+            <p>A4 lanskap punya lebar tetap, dan lembar dengan banyak kolom tidak muat pada ukuran yang terbaca. Hapus kolom kosong, bagi lembarnya menjadi dua, atau konversi lembar itu sendiri.</p>
+          </details>
+          <details>
+            <summary>Bisakah saya mengonversi satu lembar saja?</summary>
+            <p>Semua lembar dalam berkas disertakan, satu halaman untuk masing-masing. Untuk mendapatkan satu lembar saja, salin ke buku kerja baru lalu konversi berkas itu.</p>
+          </details>
+          <details>
+            <summary>Bagaimana dengan berkas .csv?</summary>
+            <p>Berkas .csv dikonversi seperti buku kerja satu lembar, dengan baris pertama dianggap sebagai judul kolom. Simpan dulu sebagai .xlsx jika Anda butuh lebih dari satu lembar.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Buku kerja dibuka dan ditata di dalam tab ini, dan tidak ada yang dikirim ke mana pun. Tidak ada yang disimpan setelah halaman ditutup. Buku kerja di atas 25 MB memberi peringatan sebelum mulai, dan di atas 100 MB ditolak, karena seluruh berkas harus muat di memori peramban.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Alat PDF kecil dan terfokus yang berjalan sepenuhnya di peramban Anda. Tanpa unggahan, tanpa akun, tanpa tanda air.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Kaki halaman">
+          <div class="footer-col">
+            <h2>Produk</h2>
+            <ul>
+              <li><a href="index.html#tools">Semua alat PDF</a></li>
+              <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+              <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+              <li><a href="compress-pdf.html">Kompres PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Sumber daya</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cara kerjanya</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Penanganan berkas</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Hukum</h2>
+            <ul>
+              <li><a href="privacy.html">Kebijakan privasi</a></li>
+              <li><a href="terms.html">Ketentuan penggunaan</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Perusahaan</h2>
+            <ul>
+              <li><a href="about.html">Tentang</a></li>
+              <li><a href="about.html#promise">Janji kami</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Alat gratis untuk dokumen sehari-hari.</p>
+        <p>Dibuat untuk berjalan luring di peramban Anda.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/xlsx.full.min.js"></script>
+  <script src="../vendor/jspdf.umd.min.js"></script>
+  <script src="../vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/excel-to-pdf.js"></script>
+</body>
+</html>

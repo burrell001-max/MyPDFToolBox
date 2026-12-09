@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF kostenlos zuschneiden — MyPDFToolBox</title>
+  <meta name="description" content="Schneiden Sie PDF-Seiten kostenlos im Browser zu. Entfernen Sie Ränder an jeder Kante, sehen Sie das Ergebnis in den Vorschauen und laden Sie das zugeschnittene Dokument herunter. Keine Uploads.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/crop-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/crop-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/crop-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/crop-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/crop-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/crop-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/crop-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/crop-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/crop-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/crop-pdf.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="PDF kostenlos zuschneiden — MyPDFToolBox">
+  <meta property="og:description" content="Entfernen Sie Ränder und Scannerkanten von jeder Seite, mit einer Live-Vorschau dessen, was bleibt.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/crop-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF kostenlos zuschneiden — MyPDFToolBox">
+  <meta name="twitter:description" content="Entfernen Sie Ränder und Scannerkanten von jeder Seite, mit einer Live-Vorschau dessen, was bleibt.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Bearbeiten · Kostenlos</span>
+        <h1>PDF-Seiten zuschneiden</h1>
+        <p class="page-sub">Entfernen Sie Scannerkanten und breite Ränder von jeder Seite. Stellen Sie ein, wie viel an jeder Seite geschnitten wird, und prüfen Sie den gestrichelten Rahmen in den Vorschauen, bevor Sie speichern.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6.2 2.8v13.4a2 2 0 0 0 2 2h13"></path>
+              <path d="M2.8 6.2h13.4a2 2 0 0 1 2 2v13"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF auf einmal. Nichts wird hochgeladen — die Seiten werden lokal als Vorschau gezeigt.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ihr Dokument</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Noch keine Datei</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Dieses Dokument entfernen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Noch kein Dokument geladen. Fügen Sie oben ein PDF hinzu, um seine Seiten zu sehen.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="crop-top">Oben beschneiden (mm)</label>
+                <input class="field" id="crop-top" type="number" min="0" max="500" step="1" value="10" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="crop-right">Rechts beschneiden (mm)</label>
+                <input class="field" id="crop-right" type="number" min="0" max="500" step="1" value="10" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="crop-bottom">Unten beschneiden (mm)</label>
+                <input class="field" id="crop-bottom" type="number" min="0" max="500" step="1" value="10" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="crop-left">Links beschneiden (mm)</label>
+                <input class="field" id="crop-left" type="number" min="0" max="500" step="1" value="10" inputmode="numeric">
+              </div>
+            </div>
+
+            <p class="field-hint" id="crop-summary">Der gestrichelte Rahmen auf jeder Vorschau zeigt, was bleibt. Setzen Sie eine Seite auf 0, um sie nicht anzutasten.</p>
+            <p class="field-error" id="options-error" role="alert" hidden></p>
+
+            <div class="section-head">
+              <h3>Seitenvorschauen</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Warte auf eine Datei…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Seiten zuschneiden</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Leeren</button>
+            <p class="hint">Die Seitenvorschauen werden von pdf.js auf Ihrem Gerät gezeichnet.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Wird vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Ihr zugeschnittenes PDF ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="cropped.pdf" hidden>PDF herunterladen</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „PDF zuschneiden“</h2>
+        <p class="tool-intro">„PDF zuschneiden“ entfernt den Rand um die Seiten eines Dokuments. Sie geben für jede Seite einen Rand in Millimetern an, und das Werkzeug verkleinert die Seite um diesen Betrag. Worte und Bilder bleiben, wo sie sind, es erscheint also dieselbe Seite, nur näher am Rand.</p>
+        <p>Scanner lassen oft einen dunklen Streifen an einer Seite, und ein Foto von Papier bringt den Tisch dahinter mit. Diese Kante zu entfernen ergibt eine saubere Seite zum Lesen und ein kleineres Blatt zum Drucken. Die Rahmen in den Seitenvorschauen zeigen das Ergebnis, bevor Sie etwas herunterladen. Schneidet ein Rahmen in den Text, verringern Sie den Wert und prüfen Sie erneut.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Legen Sie ein PDF auf der Seite ab oder wählen Sie eines von Ihrem Gerät. Jede Seite erscheint als Vorschau mit eingezeichnetem Rahmen.</li>
+              <li>Tippen Sie die Millimeter, die oben, rechts, unten und links entfernt werden sollen.</li>
+              <li>Sehen Sie sich die Rahmen an. Was innerhalb eines Rahmens liegt, behält die Seite.</li>
+              <li>Klicken Sie auf „PDF zuschneiden“ und laden Sie dann die neue Datei herunter.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>Zuschneiden ist hier eine Änderung an der Seite, keine Bildbearbeitung. Das Werkzeug schreibt den Seitenrahmen neu, damit die neue Größe in jedem Programm gilt und der Rand beim Drucken durch andere nicht zurückkommt.</p>
+            <p>It suits a scan with a wide rim, a screenshot that holds one column and a lot of empty space, or a two-up scan that leaves a blank half. When a page needs a different order as well, <a href="organize-pdf.html">PDF organisieren</a> erledigt diesen Teil.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Löscht das Zuschneiden, was außerhalb des Rahmens liegt?</summary>
+            <p>Nein. Es ändert den Seitenrahmen, der Inhalt außerhalb wird also verborgen und nicht entfernt. Nutzen Sie kein Zuschneiden, um vertraulichen Text zu verbergen. Löschen Sie die Seite oder nutzen Sie ein richtiges Schwärzungswerkzeug, wenn Sie eines haben.</p>
+          </details>
+          <details>
+            <summary>Bekommt jede Seite denselben Rand?</summary>
+            <p>Ja. Die vier Zahlen gelten für jede Seite des Dokuments, ein Stapel Scans sieht dadurch gleichmäßig aus.</p>
+          </details>
+          <details>
+            <summary>Kann ich einen weißen Rand hinzufügen statt einen zu entfernen?</summary>
+            <p>Nein. Dieses Werkzeug nimmt nur Fläche weg. Für einen Rand drucken Sie auf größeres Papier.</p>
+          </details>
+          <details>
+            <summary>Sind meine Messungen genau?</summary>
+            <p>Sie sind nah dran. Das Werkzeug rechnet Millimeter in Punkte um, die Einheit, die ein PDF verwendet. Ein Drucker kann um ein bis zwei Millimeter abweichen.</p>
+          </details>
+          <details>
+            <summary>Ändert sich der Text beim Zuschneiden?</summary>
+            <p>Nein. Text und Bilder bleiben unberührt. Nur die sichtbare Fläche jeder Seite wird kleiner.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Ihr PDF wird in diesem Tab geöffnet und die neue Datei im Speicher gebaut. Nichts wird an einen Server gesendet und nichts gespeichert, der Download existiert also nur, solange die Seite offen bleibt. Eine Datei über 25 MB zeigt einen Hinweis, dass die Arbeit dauern kann; eine über 100 MB wird abgelehnt.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/crop-pdf.js"></script>
+</body>
+</html>

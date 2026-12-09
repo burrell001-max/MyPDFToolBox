@@ -33,9 +33,14 @@ function pageText(file) {
     .trim();
 }
 
-/* Long English sentences should never survive on a translated page. Brand
-   names and file formats are short, so a 30-character floor skips them. */
-const englishSentences = Object.keys(en).filter((key) => key.length >= 30);
+/* English text should never survive on a translated page. Names, formats,
+   units and code values are the same in every language, so they are skipped. */
+const SAME_IN_EVERY_LANGUAGE =
+  /^(MyPDFToolBox|PDF|JPG|PNG|DOCX|XLSX|PPTX|CSV|HTML|JPEG|OCR PDF|XLS|Times New Roman|Web — 96 DPI|Standard — 150 DPI|\d+ pt|script, iframe.*|Cookies|Legal|English|Email|FAQ|Domain|Hosting|Position|Text|Type|Item|Contact|Contact — MyPDFToolBox)$/;
+
+const englishSentences = Object.keys(en).filter(
+  (key) => key.length >= 12 && /\s/.test(key) && !SAME_IN_EVERY_LANGUAGE.test(key)
+);
 
 test("every language file has exactly the English keys", () => {
   expect(languageFiles.length).toBeGreaterThan(0);
@@ -124,7 +129,7 @@ test("the panel opens, shows the active language and closes on Escape", async ({
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");
   await expect(panel).toHaveCSS("visibility", "visible");
-  await expect(panel.locator(".lang-opt")).toHaveCount(2);
+  await expect(panel.locator(".lang-opt")).toHaveCount(8);
   await expect(panel.locator(".lang-opt.is-active")).toContainText("English");
   await expect(panel.locator(".lang-opt.is-active .lang-tick")).toHaveCount(1);
 
@@ -204,14 +209,31 @@ test("the browser language is only suggested, never forced", async ({ browser })
   await context.close();
 });
 
-test("the Spanish pages load with no script errors", async ({ page }) => {
+test("every translated tool page loads with no script errors", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.goto("/es/merge-pdf.html");
-  await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator(".lang-btn")).toContainText("Español");
+
+  const nativeName = {
+    es: "Español",
+    fr: "Français",
+    de: "Deutsch",
+    pt: "Português",
+    it: "Italiano",
+    ru: "Русский",
+    id: "Bahasa Indonesia"
+  };
+
+  for (const file of languageFiles) {
+    const code = file.replace(".json", "");
+    const name = nativeName[code] || code;
+    await page.goto("/" + code + "/merge-pdf.html");
+    await expect(page.locator("h1"), code).toBeVisible();
+    await expect(page.locator("html"), code).toHaveAttribute("lang", code);
+    await expect(page.locator(".lang-btn"), code).toContainText(name);
+  }
+
   expect(errors).toEqual([]);
 });

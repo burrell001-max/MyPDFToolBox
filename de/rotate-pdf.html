@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF-Seiten kostenlos drehen — MyPDFToolBox</title>
+  <meta name="description" content="Drehen Sie PDF-Seiten kostenlos im Browser. Drehen Sie einzelne Seiten oder das ganze Dokument, sehen Sie das Ergebnis als Vorschau und laden Sie herunter. Ihre Datei wird nie hochgeladen.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/rotate-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/rotate-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/rotate-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/rotate-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/rotate-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/rotate-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/rotate-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/rotate-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/rotate-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/rotate-pdf.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="PDF-Seiten kostenlos drehen — MyPDFToolBox">
+  <meta property="og:description" content="Richten Sie quer liegende Scans auf und korrigieren Sie die Seitenausrichtung direkt im Browser.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/rotate-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF-Seiten kostenlos drehen — MyPDFToolBox">
+  <meta name="twitter:description" content="Richten Sie quer liegende Scans auf und korrigieren Sie die Seitenausrichtung direkt im Browser.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Bearbeiten · Kostenlos</span>
+        <h1>PDF-Seiten drehen</h1>
+        <p class="page-sub">Richten Sie quer liegende Scans Seite für Seite auf oder drehen Sie das ganze Dokument auf einmal. Die Drehung wird im PDF selbst gespeichert.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8"></path>
+              <path d="M20.4 4.2v4.6h-4.6"></path>
+              <rect x="9" y="9" width="6" height="6" rx="1.4"></rect>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF auf einmal. Zeigen Sie Seiten als Vorschau und drehen Sie sie, ohne diesen Tab zu verlassen.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ihr Dokument</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Noch keine Datei</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Dieses Dokument entfernen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Noch kein Dokument geladen. Fügen Sie oben ein PDF hinzu, um seine Seiten zu sehen.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="toolbar">
+              <button class="btn btn-ghost btn-sm" id="rotate-all-left" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20.2 12a8.2 8.2 0 1 0-2.4 5.8"></path>
+                  <path d="M20.4 19.8v-4.6h-4.6"></path>
+                </svg>
+                Alle nach links drehen
+              </button>
+              <button class="btn btn-ghost btn-sm" id="rotate-all-right" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3.8 12a8.2 8.2 0 1 1 2.4 5.8"></path>
+                  <path d="M3.6 19.8v-4.6h4.6"></path>
+                </svg>
+                Alle nach rechts drehen
+              </button>
+              <button class="btn btn-ghost btn-sm" id="reset-rotations" type="button" disabled>Drehung zurücksetzen</button>
+            </div>
+
+            <div class="section-head">
+              <h3>Seitenvorschauen</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Warte auf eine Datei…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Drehung anwenden</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Leeren</button>
+            <p class="hint">Jede Seite dreht sich in 90°-Schritten und behält ihre neue Ausrichtung beim Speichern.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Wird vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Ihr gedrehtes PDF ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="rotated.pdf" hidden>PDF herunterladen</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „PDF drehen“</h2>
+        <p class="tool-intro">Seiten kommen aus einfachen Gründen quer an: Ein Scanner dreht das Blatt, ein Handyfoto wird im Querformat aufgenommen, oder ein Layoutprogramm exportiert mit falscher Ausrichtung. „PDF drehen“ dreht die Seiten richtig herum und speichert sie so.</p>
+        <p>Sie können das ganze Dokument auf einmal drehen oder eine einzelne Seite korrigieren, die aus dem Tritt geraten ist.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Fügen Sie das PDF hinzu. Eine Vorschau jeder Seite erscheint in ihrer aktuellen Richtung.</li>
+              <li>Nutzen Sie die zwei runden Knöpfe, um alle Seiten zusammen zu drehen, oder stellen Sie den Winkel Seite für Seite ein.</li>
+              <li>Sehen Sie sich die Vorschaubilder an, denn die Vorschau zeigt die Seite so, wie sie gespeichert wird.</li>
+              <li>Drücken Sie „Drehung anwenden“ und laden Sie die Datei herunter.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>The angle is written into the page, not into the viewer. A page turned here opens the same way in a desktop reader, on a phone, and in the print shop's system, so the fix travels with the file.</p>
+            <p>Gemischte Dokumente brauchen die Steuerung pro Seite mehr als eine Drehung im Ganzen. Eine Querformat-Zeichnung in einem Hochformat-Bericht sollte quer bleiben, während der Scan daneben eine Vierteldrehung braucht. Jede Seite einzeln einzustellen hält beides richtig.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Verändert Drehen den Inhalt einer Seite?</summary>
+            <p>Nein. Text, Bilder und Links bleiben, wo sie sind. Nur der mit der Seite gespeicherte Blickwinkel ändert sich.</p>
+          </details>
+          <details>
+            <summary>Kann ich Seiten in beide Richtungen drehen?</summary>
+            <p>Ja. Eine Vierteldrehung nach links oder rechts deckt jeden Fall ab, weil vier Vierteldrehungen eine Seite dorthin zurückbringen, wo sie begann.</p>
+          </details>
+          <details>
+            <summary>Nutzt mein Drucker die neue Richtung?</summary>
+            <p>Die meisten Leseprogramme beachten die gespeicherte Drehung, die Druckvorschau sollte die korrigierte Seite also zeigen. Prüfen Sie die Vorschau einmal vor einem großen Druckauftrag.</p>
+          </details>
+          <details>
+            <summary>Was geschieht mit Seiten unterschiedlicher Größe?</summary>
+            <p>Jede Seite dreht sich um ihren eigenen Mittelpunkt und behält ihren Platz im Dokument. Eine breite Seite bleibt breit, eine hohe Seite bleibt hoch.</p>
+          </details>
+          <details>
+            <summary>Kann ich eine Drehung rückgängig machen?</summary>
+            <p>Öffnen Sie die gespeicherte Datei erneut und drehen Sie die Seite in die andere Richtung, oder fügen Sie drei weitere Vierteldrehungen hinzu. Dieses Werkzeug addiert auf den Winkel, der schon auf der Seite steht.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Das PDF verlässt diesen Tab nie. Der Browser öffnet die Datei, die neuen Winkel kommen in eine frische Kopie, und Ihr Download kommt direkt aus dem Speicher. Nichts wird protokolliert und nach dem Schließen des Tabs bleibt nichts. Dateien über 100 MB werden gestoppt, bevor sie gelesen werden, Dateien über 25 MB tragen einen Hinweis und funktionieren trotzdem.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/rotate-pdf.js"></script>
+</body>
+</html>

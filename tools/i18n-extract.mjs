@@ -31,8 +31,9 @@ function usable(text) {
   /* Sentence fragments from code, not page text. */
   if (/^[,;:.\u2014\u2013)\]}]/.test(clean)) return null;
   if (/[,;]$/.test(clean)) return null;
-  /* Camel case means code, except in the brand name. */
-  if (/[a-z][A-Z]/.test(clean.replace(/MyPDFToolBox/g, ""))) return null;
+  /* Camel case in a single word means code. Sentences may hold product names
+     such as PowerPoint, so they are left alone. */
+  if (!/\s/.test(clean) && /[a-z][A-Z]/.test(clean.replace(/MyPDFToolBox/g, ""))) return null;
   if (/\bSvg\b|\bJSON\b|px\b|function\b/.test(clean)) return null;
   if (/^[a-z]+\.[a-z]+$/.test(clean)) return null;
   return clean;

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF-Seiten kostenlos löschen — MyPDFToolBox</title>
+  <meta name="description" content="Löschen Sie Seiten aus einem PDF kostenlos im Browser. Klicken Sie die Seiten an, prüfen Sie die Vorschauen und laden Sie dann die gekürzte Datei herunter. Nichts wird hochgeladen.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/delete-pages.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/delete-pages.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/delete-pages.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/delete-pages.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/delete-pages.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/delete-pages.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/delete-pages.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/delete-pages.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/delete-pages.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/delete-pages.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="PDF-Seiten kostenlos löschen — MyPDFToolBox">
+  <meta property="og:description" content="Entfernen Sie unerwünschte Seiten aus einem PDF und laden Sie die gekürzte Datei herunter.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/delete-pages.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF-Seiten kostenlos löschen — MyPDFToolBox">
+  <meta name="twitter:description" content="Entfernen Sie unerwünschte Seiten aus einem PDF und laden Sie die gekürzte Datei herunter.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Organisieren · Kostenlos</span>
+        <h1>PDF-Seiten löschen</h1>
+        <p class="page-sub">Klicken Sie auf die Seiten, die weg sollen, prüfen Sie die Vorschauen und laden Sie dann eine Kopie ohne sie herunter. Ihre Originaldatei bleibt unverändert.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 6.6h16"></path>
+              <path d="M9.2 6.6V4.4h5.6v2.2"></path>
+              <path d="M6.4 6.6 7.3 19a2.4 2.4 0 0 0 2.4 2.2h4.6a2.4 2.4 0 0 0 2.4-2.2l.9-12.4"></path>
+              <path d="M10.4 10.6v6.2M13.6 10.6v6.2"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF auf einmal. Die Seitenvorschauen werden lokal gezeichnet, nichts verlässt also Ihr Gerät.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ihr Dokument</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Noch keine Datei</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Dieses Dokument entfernen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Noch kein Dokument geladen. Fügen Sie oben ein PDF hinzu, um seine Seiten zu sehen.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="toolbar">
+              <button class="btn btn-ghost btn-sm" id="select-all" type="button">Alle Seiten auswählen</button>
+              <button class="btn btn-ghost btn-sm" id="clear-selection" type="button">Auswahl aufheben</button>
+            </div>
+
+            <div class="section-head">
+              <h3>Seitenvorschauen</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Warte auf eine Datei…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+            <p class="field-hint" id="selection-hint">Klicken Sie auf eine Seite, um sie zum Löschen zu markieren. Markierte Seiten sind rot hervorgehoben.</p>
+            <p class="field-error" id="selection-error" role="alert" hidden></p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="delete-btn" type="button" disabled>Ausgewählte Seiten löschen</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Leeren</button>
+            <p class="hint">Mindestens eine Seite muss im Dokument bleiben.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Wird vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Ihr zugeschnittenes PDF ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="trimmed.pdf" hidden>PDF herunterladen</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „Seiten löschen“</h2>
+        <p class="tool-intro">Viele Dokumente enthalten Seiten, die niemand braucht: ein leeres Blatt zwischen Kapiteln, eine Preisliste für einen anderen Kunden, eine interne Notiz. Mit „Seiten löschen“ zeigen Sie auf die Blätter, die Sie nicht wollen, und nehmen sie aus der Datei.</p>
+        <p>Das Dokument öffnet sich als Raster aus Seitenbildern. Sie müssen keine Seitenzahlen lesen, um das gemeinte Blatt zu finden. Das Werkzeug baut dann aus dem Rest ein neues PDF, und die behaltenen Seiten folgen einander in derselben Reihenfolge wie vorher.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Legen Sie ein PDF auf der Seite ab oder wählen Sie über den Link eines von Ihrem Gerät.</li>
+              <li>Sehen Sie die Seitenbilder durch und klicken Sie jede Seite an, die entfallen soll. Ein weiterer Klick behält sie.</li>
+              <li>Um mit einem leeren Dokument zu beginnen, nutzen Sie den Knopf, der jede Seite markiert, und heben Sie dann die wenigen auf, die Sie brauchen.</li>
+              <li>Entfernen Sie alle Markierungen mit einem Klick, wenn Sie den Überblick verlieren, und beginnen Sie neu.</li>
+              <li>Drücken Sie den Knopf und laden Sie dann die neue Datei herunter. Die behaltenen Seiten werden so kopiert, wie sie sind.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>Eine Seitenzahl allein hilft bei einem langen Scan wenig. Seitenvorschauen zeigen das Blatt selbst, sodass ein Foto bleiben und eine leere Rückseite entfallen kann, ohne ein zweites Programm zu öffnen.</p>
+            <p>Auf den Seiten, die bleiben, wird nichts neu geschrieben. Text, Bilder und Seitengröße werden übernommen, eine behaltene Seite sieht also genau wie vorher aus.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Ändert das die Datei auf meinem Rechner?</summary>
+            <p>Nein. Das Werkzeug liest die gewählte Datei und schreibt eine zweite. Das Original bleibt unangetastet, Sie können also immer dorthin zurück.</p>
+          </details>
+          <details>
+            <summary>Kann ich Seiten aus einem Scan ohne Text entfernen?</summary>
+            <p>Ja. Das Raster zeigt ein Bild jeder Seite, und das funktioniert bei einem fotografierten Brief genauso wie bei einem am Rechner erzeugten Dokument.</p>
+          </details>
+          <details>
+            <summary>Kann ich mehrere Seiten auf einmal wählen?</summary>
+            <p>Ja. Jede Seite behält ihre eigene Markierung, Sie können also eine Reihe von Seiten entfernen oder drei Seiten aus verschiedenen Teilen der Datei.</p>
+          </details>
+          <details>
+            <summary>Was, wenn ich die falsche Seite markiere?</summary>
+            <p>Klicken Sie erneut auf dieselbe Seite, um die Markierung zu entfernen. Wenn Sie viele Seiten markiert haben und den Überblick verloren haben, löschen Sie die Markierungen und beginnen Sie neu.</p>
+          </details>
+          <details>
+            <summary>Werden die verbleibenden Seiten neu nummeriert?</summary>
+            <p>Die Reihenfolge ändert sich nicht, die Datei ist aber kürzer. Gedruckte Nummern auf den Seiten bleiben, wie sie waren, ein Dokument, das auf Seite 12 endete, kann also jetzt auf Seite 9 enden. Nutzen Sie <a href="page-numbers.html">Seitenzahlen</a> für einen neuen Durchlauf.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Die Datei wird in diesem Browser-Tab gelesen und die neue dort geschrieben. Nichts geht an einen Server, nach dem Schließen der Seite bleibt nichts gespeichert, und es gibt kein Konto zum Anmelden. Dateien über 100 MB werden abgelehnt, bevor sie geöffnet werden, und ab 25 MB warnt ein Hinweis, dass sie langsam zu zeichnen sein können.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/delete-pages.js"></script>
+</body>
+</html>

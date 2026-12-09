@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактировать PDF бесплатно — текст, картинки и пометки — MyPDFToolBox</title>
+  <meta name="description" content="Редактируйте PDF в браузере: добавляйте текст, картинки, рамки, выделения и рисунки от руки, переставляйте их и сохраняйте новый PDF. Ничего не загружается на сервер.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/ru/edit-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/edit-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/edit-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/edit-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/edit-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/edit-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/edit-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/edit-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/edit-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/edit-pdf.html">
+  <meta property="og:type" content="сайт">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Редактировать PDF бесплатно — текст, картинки и пометки — MyPDFToolBox">
+  <meta property="og:description" content="Добавьте в PDF текст, картинки, рамки, выделения и пометки ручкой, затем сохраните новый файл. Бесплатно, без регистрации, и файл не покидает ваше устройство.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/ru/edit-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Редактировать PDF бесплатно — текст, картинки и пометки — MyPDFToolBox">
+  <meta name="twitter:description" content="Добавьте в PDF текст, картинки, рамки, выделения и пометки ручкой, затем сохраните новый файл. Бесплатно, без регистрации, и файл не покидает ваше устройство.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Editor-only styles; the shared look comes from css/styles.css. */
+    .ed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.85rem;
+    }
+
+    .ed-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-2, #f2f2f8);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .ed-tool:hover {
+      border-color: var(--accent);
+    }
+
+    .ed-tool[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .ed-tool:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .ed-field {
+      min-width: 220px;
+      flex: 1 1 220px;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    .ed-field:disabled {
+      opacity: 0.55;
+    }
+
+    .ed-pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1rem 0.5rem 1.4rem;
+      max-height: 70vh;
+      overflow: auto;
+      background: var(--surface-2, #f2f2f8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .ed-page {
+      position: relative;
+      line-height: 0;
+      background: #fff;
+      box-shadow: 0 8px 24px -16px rgba(20, 22, 40, 0.45);
+      touch-action: none;
+    }
+
+    .ed-page canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .ed-layer {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .ed-layer.is-select {
+      cursor: default;
+    }
+
+    .ed-item {
+      position: absolute;
+      box-sizing: border-box;
+      cursor: move;
+      user-select: none;
+    }
+
+    .ed-item--text {
+      color: #14162a;
+      font-family: Helvetica, Arial, sans-serif;
+      line-height: 1.2;
+      white-space: pre;
+    }
+
+    .ed-item--rect {
+      border: 2px solid #1f2a44;
+    }
+
+    .ed-item--highlight {
+      background: rgba(255, 214, 10, 0.4);
+      mix-blend-mode: multiply;
+    }
+
+    .ed-item--image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .ed-item.is-selected {
+      outline: 1.5px dashed #2563eb;
+      outline-offset: 1px;
+    }
+
+    .ed-item--pen {
+      overflow: visible;
+    }
+
+    .ed-item--pen svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ed-handle {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #2563eb;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      cursor: nwse-resize;
+      display: none;
+    }
+
+    .ed-item.is-selected .ed-handle {
+      display: block;
+    }
+
+    .ed-empty {
+      margin: 0;
+      padding: 1.5rem 1rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .ed-summary {
+      margin: 0.4rem 0 0.9rem;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Главная MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Основное">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Объединить PDF</a></li>
+          <li><a href="split-pdf.html">Разделить PDF</a></li>
+          <li><a href="compress-pdf.html">Сжать PDF</a></li>
+          <li><a href="index.html#tools">Все инструменты PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Включить тёмную тему">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Редактировать · Бесплатно</span>
+        <h1>Редактировать PDF</h1>
+        <p class="page-sub">Добавьте текст, картинку, рамку, выделение или рисунок от руки поверх любой страницы. Переместите и измените размер каждого элемента, затем сохраните новый PDF. Всё происходит в этой вкладке.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16.2V4.4"></path>
+              <path d="m7.4 8.6 4.6-4.2 4.6 4.2"></path>
+              <path d="M4.2 14.6v3.4a2.4 2.4 0 0 0 2.4 2.4h10.8a2.4 2.4 0 0 0 2.4-2.4v-3.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Перетащите сюда один PDF</span>
+          <span class="dropzone-sub">или <span class="dropzone-link">выбрать файл</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Один PDF до 100 МБ. Файл читается в этой вкладке и никогда не загружается.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+        <section class="file-panel" id="editor-panel" aria-labelledby="doc-title" hidden>
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ваш документ</h2>
+            <p class="file-summary" id="file-summary"></p>
+          </div>
+
+          <p class="ed-summary" id="edit-summary">Пометок пока нет. Выберите инструмент ниже, затем нажмите или проведите по странице.</p>
+
+          <div class="ed-toolbar" role="toolbar" aria-label="Инструменты редактирования">
+            <button class="ed-tool" type="button" data-tool="select" aria-pressed="true">Выбрать</button>
+            <button class="ed-tool" type="button" data-tool="text" aria-pressed="false">Текст</button>
+            <button class="ed-tool" type="button" data-tool="image" aria-pressed="false">Изображение</button>
+            <button class="ed-tool" type="button" data-tool="rect" aria-pressed="false">Рамка</button>
+            <button class="ed-tool" type="button" data-tool="highlight" aria-pressed="false">Выделение</button>
+            <button class="ed-tool" type="button" data-tool="pen" aria-pressed="false">Рисование</button>
+            <button class="btn btn-ghost" id="undo-btn" type="button" disabled>Отменить</button>
+            <button class="btn btn-ghost" id="delete-btn" type="button" disabled>Удалить объект</button>
+          </div>
+
+          <div class="ed-toolbar">
+            <label class="sr-only" for="text-input">Текст для добавления</label>
+            <input class="ed-field" id="text-input" type="text" maxlength="200" placeholder="Введите слова для добавления, затем нажмите на страницу" autocomplete="off">
+            <input class="sr-only" id="image-input" type="file" accept="image/png,image/jpeg">
+          </div>
+
+          <p class="hint" id="editor-hint">Выберите «Текст», введите его и щёлкните по странице. Выберите «Рамка», «Выделение» или «Рисование» и проведите по странице. Выберите элемент, чтобы переместить его, и потяните синий угол, чтобы изменить размер.</p>
+
+          <div class="ed-pages" id="pages"></div>
+          <p class="ed-empty" id="pages-empty" hidden>Нет страниц для показа.</p>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Сохранить PDF
+            </button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Убрать пометки</button>
+            <p class="hint">Текст рисуется стандартным шрифтом Helvetica. Элементы лежат поверх страницы; слова, уже напечатанные в PDF, здесь нельзя изменить или удалить.</p>
+          </div>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Готовим ваш файл…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>Отредактированный PDF готов</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="edited.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Скачать PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Начать заново</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">О «Редактировать PDF»</h2>
+        <p class="tool-intro">Иногда документу не хватает одного штриха: пропущенной строки для подписи, рамки вокруг рисунка, пометки на полях. Этот инструмент ставит такие пометки на страницу и сохраняет их в новый файл.</p>
+        <p>Вы выбираете инструмент, работаете на странице и видите результат там, где он окажется. Ничего не применяется, пока вы не нажмёте «Сохранить PDF».</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Как это использовать</h3>
+            <ol class="info-steps">
+              <li>Перетащите PDF на страницу или щёлкните по полю и выберите файл.</li>
+              <li>Выберите инструмент: «Текст», «Изображение», «Рамка», «Выделение» или «Рисование». Кнопка остаётся нажатой, поэтому можно поставить несколько пометок.</li>
+              <li>Введите нужные слова в поле, затем нажмите на страницу, где они должны быть. Для рамок, выделений и рисования нажмите и тяните.</li>
+              <li>Переключитесь на «Выбор» и перетащите элемент, чтобы его переместить. Потяните синий уголок, чтобы изменить размер.</li>
+              <li>Нажмите «Удалить объект» для выбранной пометки или «Отменить» для последнего изменения.</li>
+              <li>Нажмите «Сохранить PDF», затем скачайте новый файл.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Зачем нужен этот инструмент</h3>
+            <p>Бланк, куда нужно вписать номер, или схема, которой нужна подпись: обычные редакторы это умеют, но сначала требуют учётную запись.</p>
+            <p>Работа остаётся на вашей машине и занимает один визит. Файл, который вы скачиваете, — обычный PDF с вашим текстом как настоящим текстом, а не картинкой из него.</p>
+          </div>
+        </div>
+
+        <h3>Частые вопросы</h3>
+        <div class="faq">
+          <details>
+            <summary>Можно изменить слова, которые уже есть в PDF?</summary>
+            <p>Нет. Этот инструмент добавляет объекты поверх страницы. Существующий текст — часть страницы, и чтобы его изменить, страницу нужно пересобрать, а это работа полноценного редактора. Прямоугольник может закрыть слово, но слова останутся под ним.</p>
+          </details>
+          <details>
+            <summary>Будет ли добавленный текст доступен для поиска?</summary>
+            <p>Да. Каждая строка записывается в PDF как текст, поэтому поиск её находит, а читатель может скопировать. Шрифт хорошо покрывает обычные буквы и цифры, но не все символы и не все нелатинские алфавиты.</p>
+          </details>
+          <details>
+            <summary>Что делает синий уголок у текста?</summary>
+            <p>Он делает слова крупнее или мельче. Текст остаётся в одну строку, поэтому пишите короткие строки и ставьте их одну под другой.</p>
+          </details>
+          <details>
+            <summary>Можно редактировать один файл дважды?</summary>
+            <p>Да. Сохраните один раз, откройте сохранённый файл на этой странице и добавьте ещё пометки. Каждое сохранение пишет свежий файл и никогда не меняет тот, который вы открыли.</p>
+          </details>
+          <details>
+            <summary>Загружается ли мой файл, пока я его редактирую?</summary>
+            <p>Нет. Страница рисуется и меняется в этой вкладке скриптами самого сайта. Отправлять её некуда, а закрытие вкладки стирает работу.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Ваш PDF открывается, отрисовывается и пересобирается в этой вкладке браузера. Ничего никуда не отправляется, и копия не хранится. Файлы больше 100 МБ отклоняются до чтения, а больше 25 МБ показывают предупреждение.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Главная MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Небольшие точечные PDF-инструменты, которые работают целиком в браузере. Без загрузок, аккаунтов и водяных знаков.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Подвал">
+          <div class="footer-col">
+            <h2>Продукт</h2>
+            <ul>
+              <li><a href="index.html#tools">Все инструменты PDF</a></li>
+              <li><a href="merge-pdf.html">Объединить PDF</a></li>
+              <li><a href="split-pdf.html">Разделить PDF</a></li>
+              <li><a href="compress-pdf.html">Сжать PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ресурсы</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Как это работает</a></li>
+              <li><a href="about.html#faq">Вопросы и ответы</a></li>
+              <li><a href="privacy.html#file-handling">Работа с файлами</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Правовая информация</h2>
+            <ul>
+              <li><a href="privacy.html">Политика конфиденциальности</a></li>
+              <li><a href="terms.html">Условия использования</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Компания</h2>
+            <ul>
+              <li><a href="about.html">О проекте</a></li>
+              <li><a href="about.html#promise">Наше обещание</a></li>
+              <li><a href="contact.html">Контакты</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Бесплатные инструменты для повседневных документов.</p>
+        <p>Сделано для работы офлайн в вашем браузере.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/edit-pdf.js"></script>
+</body>
+</html>

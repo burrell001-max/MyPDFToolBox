@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OCR PDF gratis — Rendi ricercabile un PDF scansionato — MyPDFToolBox</title>
+  <meta name="description" content="Aggiungi un livello di testo cercabile a un PDF scansionato con OCR, direttamente nel browser. Scegli la lingua, guarda l'avanzamento e scarica. Niente viene caricato.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/it/ocr-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/ocr-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/ocr-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/ocr-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/ocr-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/ocr-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/ocr-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/ocr-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/ocr-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/ocr-pdf.html">
+  <meta property="og:type" content="sito">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="OCR PDF gratis — Rendi ricercabile un PDF scansionato — MyPDFToolBox">
+  <meta property="og:description" content="Trasforma le parole di una scansione in testo selezionabile nel tuo browser. Gratis, senza registrazione, e il tuo file non lascia mai il tuo dispositivo.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/it/ocr-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OCR PDF gratis — Rendi ricercabile un PDF scansionato — MyPDFToolBox">
+  <meta name="twitter:description" content="Trasforma le parole di una scansione in testo selezionabile nel tuo browser. Gratis, senza registrazione, e il tuo file non lascia mai il tuo dispositivo.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .ocr-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ocr-title-row h1 {
+      margin: 0;
+    }
+
+    .ocr-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ocr-note {
+      margin: 0 0 0.9rem;
+    }
+
+    #ocr-language {
+      max-width: 22rem;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="optimize">
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principale">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unisci PDF</a></li>
+          <li><a href="split-pdf.html">Dividi PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+          <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passa alla modalità scura" title="Passa alla modalità scura">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Ottimizza · Gratis</span>
+        <div class="ocr-title-row">
+          <h1>OCR PDF</h1>
+          <span class="badge-basic ocr-badge">Base</span>
+        </div>
+        <p class="page-sub">Aggiungi un livello di testo a una scansione per poterla cercare e selezionare le parole. Le pagine sono lette da Tesseract in questa scheda e il file non viene mai caricato.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 8.4V6a2 2 0 0 1 2-2h2.4M15.6 4H18a2 2 0 0 1 2 2v2.4"></path>
+              <path d="M20 15.6V18a2 2 0 0 1-2 2h-2.4M8.4 20H6a2 2 0 0 1-2-2v-2.4"></path>
+              <path d="M8 9.6h8M8 14.4h5"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Trascina qui un PDF scansionato</span>
+          <span class="dropzone-sub">oppure <span class="dropzone-link">scegli un file</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF per volta. Le pagine vengono lette in locale e il file sparisce quando chiudi la scheda.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Il tuo documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Nessun file</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Rimuovi questo documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Nessun documento caricato. Aggiungi un PDF qui sopra per leggerne le pagine.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="ocr-language">Lingua nella scansione</label>
+                <select class="select" id="ocr-language">
+                  <option value="eng" selected>English</option>
+                  <option value="deu">Deutsch</option>
+                  <option value="fra">Français</option>
+                  <option value="spa">Spagnolo</option>
+                  <option value="ita">Italiano</option>
+                  <option value="por">Portoghese</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="field-hint">Scegli la lingua stampata sulla pagina. Una lingua sbagliata produce parole senza senso, quindi controlla una pagina che conosci prima di avviare un documento lungo.</p>
+
+            <p class="notice notice-warn ocr-note" id="ocr-download-note">
+              Il primo avvio scarica i dati di lingua (circa 2 MB per l'inglese) da questo sito. Il browser li conserva, così le volte successive partono subito. La lettura è lenta: calcola circa un secondo per pagina, di più su un telefono.
+            </p>
+
+            <p class="field-hint"><strong>Qualità base.</strong> Lo strato di testo viene indovinato parola per parola dall'immagine. Il testo stampato pulito si legge bene; la scrittura a mano, le scansioni sbiadite e i caratteri insoliti danno risultati sbagliati. La pagina stessa resta la stessa immagine.</p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Aggiungi un livello di testo</button>
+            <button class="btn btn-ghost" id="cancel-btn" type="button" hidden>Interrompi</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Cancella</button>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparazione…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Il tuo PDF ricercabile è pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="searchable.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Scarica PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Ricomincia</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Informazioni sullo strumento OCR PDF</h2>
+        <p class="tool-intro">Una scansione è l'immagine di una pagina. Le lettere sono forme, non testo, quindi una ricerca non trova nulla e non si può copiare niente. Il riconoscimento ottico dei caratteri legge le forme e riscrive le parole.</p>
+        <p>Questo strumento fa quel lavoro nel tuo browser. Disegna ogni pagina, chiede a Tesseract di trovare le parole e le riscrive sopra la pagina come testo invisibile. Nessun pixel cambia, quindi la pagina appare uguale. Quello che guadagni è uno strato di testo sopra le parole stampate: selezioni una riga e si copia, cerchi nel file e risponde.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Come si usa</h3>
+            <ol class="info-steps">
+              <li>Aggiungi il PDF scansionato, poi attendi che compaia il numero di pagine.</li>
+              <li>Scegli la lingua stampata sulla pagina. Per un documento misto, inizia dalla parte più estesa.</li>
+              <li>Premi Aggiungi un livello di testo e guarda l'avanzamento. La prima volta carica anche i dati della lingua.</li>
+              <li>Premi Interrompi se il file è più grande del previsto. Quando interrompi non viene scritto nulla.</li>
+              <li>Scarica il nuovo PDF e cerca una parola che vedi sulla pagina.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Perché usare questo strumento</h3>
+            <p>Una scansione ricercabile è un documento diverso da una silenziosa: una fattura che puoi cercare per numero, un contratto per una clausola, una pila di scontrini per il nome di un negozio.</p>
+            <p>Lo strato di testo rende anche una scansione utile a un lettore di schermo e al copia-e-incolla, cosa che una semplice immagine non è mai. L'immagine viene conservata, quindi nulla che prima fosse leggibile diventa meno leggibile ora.</p>
+          </div>
+        </div>
+
+        <h3>Le domande più frequenti</h3>
+        <div class="faq">
+          <details>
+            <summary>L'OCR cambia l'aspetto della pagina?</summary>
+            <p>No. La pagina è la stessa immagine della stessa dimensione, e il nuovo testo è invisibile. Vedi la scansione originale; solo una ricerca o una selezione mostra che sono state aggiunte parole.</p>
+          </details>
+          <details>
+            <summary>Quali lingue riesce a leggere?</summary>
+            <p>Inglese, tedesco, francese, spagnolo, italiano e portoghese. Scegli la lingua stampata sulla pagina; una lingua alla volta dà il risultato più pulito.</p>
+          </details>
+          <details>
+            <summary>Perché il primo avvio richiede più tempo?</summary>
+            <p>Il motore ha bisogno dei dati di lingua prima di poter leggere. Questa pagina scarica quei dati solo al primo avvio; il browser li conserva, così il prossimo file parte subito.</p>
+          </details>
+          <details>
+            <summary>La mia scansione è chiara a malapena o storta. Funziona lo stesso?</summary>
+            <p>A volte. Una stampa pulita, dritta e scura si legge bene. Una copia sbiadita, una foto inclinata, la scrittura a mano o un carattere decorativo spesso danno risultati sbagliati. Controlla una pagina che conosci prima di fidarti di un documento lungo.</p>
+          </details>
+          <details>
+            <summary>C'è un limite di dimensione?</summary>
+            <p>Un file oltre 100 MB viene rifiutato prima di essere letto. Un file oltre 25 MB è accettato con un avviso; i documenti lunghi richiedono circa un secondo per pagina, di più su un telefono.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Il tuo PDF viene aperto, letto e scritto di nuovo dentro questa scheda del browser. Il motore e i suoi dati di lingua sono file di questo sito, quindi nessuna pagina viene inviata da qualche parte. Chiudere o ricaricare la scheda cancella il lavoro. Anche il controllo di dimensione gira sul tuo dispositivo: i file oltre i 100 MB vengono rifiutati e i file oltre i 25 MB mostrano un avviso.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Strumenti PDF piccoli e mirati che funzionano interamente nel browser. Nessun caricamento, nessun account, nessuna filigrana.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Piè di pagina">
+          <div class="footer-col">
+            <h2>Prodotto</h2>
+            <ul>
+              <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+              <li><a href="merge-pdf.html">Unisci PDF</a></li>
+              <li><a href="split-pdf.html">Dividi PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Risorse</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Come funziona</a></li>
+              <li><a href="about.html#faq">Domande frequenti</a></li>
+              <li><a href="privacy.html#file-handling">Gestione dei file</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Note legali</h2>
+            <ul>
+              <li><a href="privacy.html">Informativa sulla privacy</a></li>
+              <li><a href="terms.html">Termini d'uso</a></li>
+              <li><a href="privacy.html#cookies">Cookie</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Azienda</h2>
+            <ul>
+              <li><a href="about.html">Informazioni</a></li>
+              <li><a href="about.html#promise">La nostra promessa</a></li>
+              <li><a href="contact.html">Contatti</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Strumenti gratuiti per i documenti di ogni giorno.</p>
+        <p>Pensato per funzionare offline nel browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/tesseract/tesseract.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/ocr-pdf.js"></script>
+</body>
+</html>

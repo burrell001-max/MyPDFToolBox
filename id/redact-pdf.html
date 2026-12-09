@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor PDF Gratis — Tutup Teks Secara Permanen — MyPDFToolBox</title>
+  <meta name="description" content="Hitamkan bagian pribadi dalam PDF di peramban Anda. Gambar kotak di atas katanya, lalu unduh salinan yang teks tertutupnya sudah hilang. Tidak ada yang diunggah.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/id/redact-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/redact-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/redact-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/redact-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/redact-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/redact-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/redact-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/redact-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/redact-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/redact-pdf.html">
+  <meta property="og:type" content="situs web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Sensor PDF Gratis — Tutup Teks Secara Permanen — MyPDFToolBox">
+  <meta property="og:description" content="Gambar kotak di atas kata yang perlu disembunyikan lalu unduh PDF yang teksnya benar-benar hilang. Gratis, di peramban Anda, tanpa unggah.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/id/redact-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sensor PDF Gratis — Tutup Teks Secara Permanen — MyPDFToolBox">
+  <meta name="twitter:description" content="Gambar kotak di atas kata yang perlu disembunyikan lalu unduh PDF yang teksnya benar-benar hilang. Gratis, di peramban Anda, tanpa unggah.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .redact-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      margin-top: 1.2rem;
+    }
+
+    .redact-page {
+      margin: 0;
+    }
+
+    .redact-page-label {
+      margin: 0 0 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .redact-stage {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .redact-stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .redact-overlay {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .redact-overlay:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .redact-box {
+      position: absolute;
+      background: #101014;
+      border-radius: 1px;
+      cursor: pointer;
+    }
+
+    .redact-box::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border: 1px dashed rgba(255, 255, 255, 0.55);
+      border-radius: 3px;
+      opacity: 0;
+    }
+
+    .redact-box:hover::after {
+      opacity: 1;
+    }
+
+    .redact-drawing {
+      position: absolute;
+      background: rgba(16, 16, 20, 0.55);
+      border: 1px dashed rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+    }
+
+    .redact-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .redact-tools .hint {
+      margin: 0;
+    }
+
+    .redact-tools .tool-actions {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    #image-warning {
+      margin-top: 1.2rem;
+    }
+
+    /* The badge sits beside the title, but the heading keeps its own name. */
+    .redact-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="security">
+  <a class="skip-link" href="#main">Lompat ke isi utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Utama">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+          <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+          <li><a href="compress-pdf.html">Kompres PDF</a></li>
+          <li><a href="index.html#tools">Semua Alat PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Beralih ke mode gelap" title="Beralih ke mode gelap">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="tool-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Keamanan · Gratis</span>
+        <div class="redact-title">
+          <h1>Sensor PDF</h1>
+          <span class="badge badge--basic badge-basic">Dasar</span>
+        </div>
+        <p class="page-sub">Gambar kotak hitam di atas apa pun yang pribadi, lalu unduh salinan yang teksnya sudah hilang. Setiap halaman disimpan sebagai gambar, jadi kata di bawah kotak tidak bisa dipilih, disalin, atau dicari lagi.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16.2V4.4"></path>
+              <path d="m7.4 8.6 4.6-4.2 4.6 4.2"></path>
+              <path d="M4.2 14.6v3.4a2.4 2.4 0 0 0 2.4 2.4h10.8a2.4 2.4 0 0 0 2.4-2.4v-3.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Seret &amp; jatuhkan PDF di sini</span>
+          <span class="dropzone-sub">atau <span class="dropzone-link">pilih berkas</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Satu PDF setiap kali. Berkas dibaca di tab ini dan tidak pernah diunggah.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <p class="notice notice-warn" id="image-warning">
+          <strong>Halaman menjadi gambar.</strong> Teks di bawah setiap kotak dihapus permanen, karena halaman disimpan sebagai gambar. Teks baru tidak dapat dicari, tidak dapat dipilih, dan sering butuh ruang lebih besar daripada aslinya.
+        </p>
+
+        <section class="file-panel" aria-labelledby="pages-title">
+          <div class="file-panel-head">
+            <h2 id="pages-title">Halaman Anda</h2>
+            <p class="file-summary" id="file-summary">Belum ada berkas</p>
+          </div>
+
+          <div class="redact-tools" id="redact-tools" hidden>
+            <p class="hint">Seret melintasi halaman untuk menggambar kotak. Klik kotak untuk menghapusnya.</p>
+            <div class="tool-actions">
+              <button class="btn btn-ghost" id="undo-btn" type="button" disabled>Urungkan kotak terakhir</button>
+              <button class="btn btn-ghost" id="clear-boxes-btn" type="button" disabled>Bersihkan semua kotak</button>
+            </div>
+          </div>
+
+          <p class="list-empty" id="empty-state">Belum ada apa pun di sini — tambahkan PDF di atas untuk melihat halamannya.</p>
+
+          <div class="redact-pages" id="page-list"></div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 2.8h7.2L18.6 8v13.2H6z"></path>
+                <path d="M13 2.9V8.2h5.2"></path>
+                <rect x="8.4" y="12" width="7.2" height="2.8" rx="1"></rect>
+              </svg>
+              Sensor lalu unduh
+            </button>
+            <p class="hint" id="limits-note">Setiap halaman digambar dua kali ukuran normalnya. Berkas sangat panjang atau besar bisa kehabisan memori, jadi biarkan tab ini terbuka. Berkas di atas 100 MB ditolak.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Menyiapkan halaman Anda…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>PDF tersensor Anda siap</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="redacted.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Unduh PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Mulai ulang</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Tentang alat Sensor PDF</h2>
+        <p class="tool-intro">Sensor berarti menghapus apa yang tertulis di halaman, bukan hanya menutupinya. Alat ini menggambar kotak hitam di tempat yang Anda seret, lalu menulis setiap halaman sebagai gambar dengan kotak itu sudah tercat. Kata-kata di balik kotak tidak tersembunyi di dalam berkas — kata-kata itu sudah tidak ada lagi.</p>
+        <p>Hasilnya lebih kuat daripada kotak hitam yang ditempel di atas teks asli, yang bisa dihapus siapa pun dengan editor. Konsekuensinya, halaman jadi berupa gambar, sehingga teksnya tidak dapat dicari atau dipilih.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cara memakainya</h3>
+            <ol class="info-steps">
+              <li>Jatuhkan PDF Anda ke halaman, atau klik kotaknya untuk memilih dari perangkat.</li>
+              <li>Temukan baris yang perlu disembunyikan, lalu seret melintasinya dengan mouse atau jari.</li>
+              <li>Pastikan kotaknya menutup seluruh baris, termasuk huruf terakhir dan tanda tangan bila ada.</li>
+              <li>Klik kotak yang salah untuk menghapusnya, atau pakai Urungkan kotak terakhir untuk yang terakhir saja.</li>
+              <li>Tekan Sensor lalu unduh, kemudian buka berkas barunya untuk memastikan tidak ada yang tembus terlihat.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Mengapa memakai alat ini</h3>
+            <p>Rekening bank yang dikirim ke pemilik kontrakan, catatan medis yang dibagikan ke atasan, kontrak untuk klien: masing-masing membawa satu dua baris yang hanya boleh dilihat sebagian pembaca. Menggambar di atas barisnya cepat, dan karena halaman dicat ulang, rinciannya tidak bisa dikupas lagi nanti.</p>
+            <p>Work stays in the tab, so a private document never travels to a stranger's server just to be cleaned. Nothing is stored after the page closes.</p>
+          </div>
+        </div>
+
+        <h3>Pertanyaan yang sering diajukan</h3>
+        <div class="faq">
+          <details>
+            <summary>Bisakah orang lain menghapus kotak hitamnya nanti?</summary>
+            <p>Tidak. Kotaknya dicat ke dalam gambar sebelum PDF baru ditulis, jadi tidak ada lapisan yang bisa dimatikan. Teksnya sama sekali tidak disimpan di berkas.</p>
+          </details>
+          <details>
+            <summary>Why can't I search the text any more?</summary>
+            <p>Setiap halaman disimpan sebagai gambar. Pencarian, penyalinan, dan pemilihan teks berhenti bekerja, karena gambar tidak berisi teks. Jika Anda perlu teks yang bisa dicari, proses berkas hasil sensor dengan OCR PDF untuk menambah lapisan teks baru di atas kata yang terlihat.</p>
+          </details>
+          <details>
+            <summary>Apakah berkasnya menjadi lebih besar?</summary>
+            <p>Biasanya ya. Halaman berisi teks ketikan berukuran kecil, sedangkan halaman yang sama sebagai gambar butuh ruang jauh lebih besar. Dokumen pendek tetap ringan; pindaian panjang bisa membesar banyak.</p>
+          </details>
+          <details>
+            <summary>Apa yang terjadi pada tautan dan kolom formulir?</summary>
+            <p>Semua itu hilang di salinannya. Tautan, tombol, formulir, dan bookmark termasuk lapisan teks, dan lapisan itu diganti oleh gambar.</p>
+          </details>
+          <details>
+            <summary>Apakah saya perlu memeriksa berkasnya sebelum dikirim?</summary>
+            <p>Ya. Buka hasil unduhan di pembaca PDF biasa Anda, coba pilih kata yang disembunyikan, dan lihat halaman pada zoom besar. Kotak yang berhenti sedikit sebelum teks membuat sisa teks tetap terbaca.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Your PDF is opened, painted and written again inside this browser tab. There is no server behind this page, so no copy of your file is sent anywhere or kept after you close or reload the tab. Boxes are measured in the page's own units, so zooming or resizing the window does not move them. The 100 MB limit is checked on your device before a file is read.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Alat PDF kecil dan terfokus yang berjalan sepenuhnya di peramban Anda. Tanpa unggahan, tanpa akun, tanpa tanda air.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Kaki halaman">
+          <div class="footer-col">
+            <h2>Produk</h2>
+            <ul>
+              <li><a href="index.html#tools">Semua alat PDF</a></li>
+              <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+              <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+              <li><a href="compress-pdf.html">Kompres PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Sumber daya</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cara kerjanya</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Penanganan berkas</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Hukum</h2>
+            <ul>
+              <li><a href="privacy.html">Kebijakan privasi</a></li>
+              <li><a href="terms.html">Ketentuan penggunaan</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Perusahaan</h2>
+            <ul>
+              <li><a href="about.html">Tentang</a></li>
+              <li><a href="about.html#promise">Janji kami</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Alat gratis untuk dokumen sehari-hari.</p>
+        <p>Dibuat untuk berjalan luring di peramban Anda.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/redact-pdf.js"></script>
+</body>
+</html>

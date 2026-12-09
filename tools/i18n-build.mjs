@@ -15,12 +15,12 @@ const SITE = "https://burrell001-max.github.io/MyPDFToolBox/";
 const LANGUAGES = [
   { code: "en", name: "English", dir: "ltr", enabled: true },
   { code: "es", name: "Español", dir: "ltr", enabled: true },
-  { code: "fr", name: "Français", dir: "ltr", enabled: false },
-  { code: "de", name: "Deutsch", dir: "ltr", enabled: false },
-  { code: "pt", name: "Português", dir: "ltr", enabled: false },
-  { code: "it", name: "Italiano", dir: "ltr", enabled: false },
-  { code: "ru", name: "Русский", dir: "ltr", enabled: false },
-  { code: "id", name: "Bahasa Indonesia", dir: "ltr", enabled: false }
+  { code: "fr", name: "Français", dir: "ltr", enabled: true },
+  { code: "de", name: "Deutsch", dir: "ltr", enabled: true },
+  { code: "pt", name: "Português", dir: "ltr", enabled: true },
+  { code: "it", name: "Italiano", dir: "ltr", enabled: true },
+  { code: "ru", name: "Русский", dir: "ltr", enabled: true },
+  { code: "id", name: "Bahasa Indonesia", dir: "ltr", enabled: true }
 ];
 
 const LIVE = LANGUAGES.filter((language) => language.enabled);
@@ -77,7 +77,9 @@ function translateHtml(html, dictionary) {
   });
 
   let out = stripped.replace(/>([^<>]+)</g, (match, text) => ">" + translateText(text, dictionary) + "<");
-  out = out.replace(/(content|title|aria-label|placeholder|alt|value|download)="([^"]*)"/g, (match, name, value) => {
+  /* "value" and "download" carry data the scripts compare or save, so the
+     page text there stays as it is. Only readable attributes are swapped. */
+  out = out.replace(/(content|title|aria-label|placeholder|alt)="([^"]*)"/g, (match, name, value) => {
     if (!value || /^https?:/.test(value) || value.startsWith("#")) return match;
     return name + '="' + translateText(value, dictionary) + '"';
   });

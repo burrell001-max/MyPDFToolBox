@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lindungi PDF dengan Kata Sandi — MyPDFToolBox</title>
+  <meta name="description" content="Tambahkan kata sandi buka ke PDF di peramban Anda. Enkripsi AES-256, tanpa unggah, tanpa akun — berkasnya dikunci di perangkat Anda.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/id/protect-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/protect-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/protect-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/protect-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/protect-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/protect-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/protect-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/protect-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/protect-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/protect-pdf.html">
+  <meta property="og:type" content="situs web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Lindungi PDF dengan Kata Sandi — MyPDFToolBox">
+  <meta property="og:description" content="Kunci PDF dengan kata sandi pilihan Anda. Enkripsi AES-256, dijalankan di peramban Anda.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/id/protect-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lindungi PDF dengan Kata Sandi — MyPDFToolBox">
+  <meta name="twitter:description" content="Kunci PDF dengan kata sandi pilihan Anda. Enkripsi AES-256, dijalankan di peramban Anda.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="security">
+  <a class="skip-link" href="#main">Lompat ke isi utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Utama">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+          <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+          <li><a href="compress-pdf.html">Kompres PDF</a></li>
+          <li><a href="index.html#tools">Semua Alat PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Beralih ke mode gelap" title="Beralih ke mode gelap">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Keamanan · Gratis</span>
+        <h1>Lindungi PDF</h1>
+        <p class="page-sub">Pasang kata sandi pada PDF supaya berkas memintanya sebelum terbuka. Kuncinya dibuat di tab ini, dan berkas Anda tidak pernah diunggah.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 2.8 19.4 6v6.2c0 4.4-3.1 7.6-7.4 9-4.3-1.4-7.4-4.6-7.4-9V6z"></path>
+              <path d="m8.8 11.8 2.2 2.2 4.2-4.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Seret &amp; jatuhkan PDF di sini</span>
+          <span class="dropzone-sub">atau <span class="dropzone-link">pilih berkas</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Satu PDF setiap kali. Berkas dibaca dan dikunci di perangkat Anda.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Dokumen Anda</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Belum ada berkas</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Hapus dokumen ini">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Belum ada dokumen yang dimuat. Tambahkan PDF di atas untuk menguncinya.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="user-password">Kata sandi untuk membuka berkas</label>
+                <input class="field" id="user-password" type="password" autocomplete="new-password" maxlength="128" spellcheck="false" aria-describedby="password-hint">
+                <p class="field-hint" id="password-hint">Pembaca diminta memasukkan kata sandi ini sebelum halaman tampil. Simpan di tempat aman: kata sandi yang hilang tidak dapat dipulihkan di sini.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="owner-password">Kata sandi pemilik (opsional)</label>
+                <input class="field" id="owner-password" type="password" autocomplete="new-password" maxlength="128" spellcheck="false" aria-describedby="owner-hint">
+                <p class="field-hint" id="owner-hint">Dipakai untuk mengubah izin nanti. Biarkan kosong untuk memakai kata sandi yang sama seperti di atas.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="show-passwords">
+                <input type="checkbox" id="show-passwords" style="margin-right:0.45rem;vertical-align:-1px"> Tampilkan kata sandi saat saya mengetik
+              </label>
+            </div>
+
+            <p class="field-error" id="options-error" role="alert" hidden></p>
+            <p class="hint" id="limits-note">Ini perlindungan kata sandi, bukan tanda tangan digital bersertifikat. Yang dipakai AES-256, dan berkasnya ditulis ulang, jadi fitur tidak biasa seperti sebagian tanda tangan digital mungkin tidak bertahan.</p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Lindungi PDF</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Bersihkan</button>
+            <p class="hint">qpdf berjalan di dalam tab ini, jadi kata sandinya tidak pernah keluar dari perangkat Anda.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Menyiapkan…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">PDF terlindungi Anda siap</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="protected.pdf" hidden>Unduh PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Mulai ulang</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Tentang alat Lindungi PDF</h2>
+        <p class="tool-intro">Sebagian dokumen tidak boleh terbuka bagi siapa pun yang menemukan berkasnya. Faktur, surat medis, atau kontrak dapat dikunci dengan kata sandi pilihan Anda, sehingga halamannya baru tampil setelah kata sandi yang benar diketik.</p>
+        <p>Halaman ini menulis salinan baru berkas dengan kata sandi buka dan kata sandi kedua untuk pemilik. Enkripsinya AES-256, standar yang sama dengan perangkat lunak bisnis. Tidak ada informasi kunci yang dikirim ke mana pun: berkasnya dibangun ulang di dalam tab ini.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Cara memakainya</h3>
+            <ol class="info-steps">
+              <li>Tambahkan PDF yang ingin dikunci.</li>
+              <li>Ketik kata sandi yang harus dimasukkan pembaca untuk membukanya.</li>
+              <li>Ketik kata sandi pemilik bila nanti ada yang perlu mengubah izinnya. Bila dibiarkan kosong, kata sandi buka yang dipakai.</li>
+              <li>Tekan Lindungi PDF, lalu unduh berkas barunya.</li>
+              <li>Buka hasil unduhannya sekali, atau kirim ke diri Anda sendiri, untuk memastikan permintaan kata sandi muncul.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Mengapa memakai alat ini</h3>
+            <p>Email adalah amplop yang lemah. Rekening atau surat bertanda tangan yang berpindah sebagai PDF biasa bisa dibaca siapa saja yang mendapat salinannya, di laptop bersama atau dalam pesan yang diteruskan. Kata sandi membuat berkasnya tidak bisa dibuka orang asing.</p>
+            <p>Karena pekerjaannya terjadi di perangkat Anda, kata sandi tidak pernah diketik ke formulir di server. Itu paling penting untuk berkas yang tidak akan Anda unggah sama sekali.</p>
+          </div>
+        </div>
+
+        <h3>Pertanyaan yang sering diajukan</h3>
+        <div class="faq">
+          <details>
+            <summary>Apakah ini tanda tangan digital?</summary>
+            <p>Tidak. Halaman ini memberi perlindungan kata sandi, bukan tanda tangan digital bersertifikat. Tanda tangan bersertifikat memerlukan sertifikat dari otoritas dan membuktikan siapa yang menandatangani berkas. Jika Anda membutuhkannya, gunakan layanan penandatanganan yang menerbitkan sertifikat.</p>
+          </details>
+          <details>
+            <summary>Apa yang terjadi bila saya lupa kata sandinya?</summary>
+            <p>Berkasnya tidak dapat dibuka di sini, dan situs ini tidak menyediakan pemulihan: tidak ada salinan berkas Anda dan tidak ada kunci. Simpan kata sandinya di tempat yang Anda percaya sebelum menghapus berkas asli yang tidak terlindungi.</p>
+          </details>
+          <details>
+            <summary>Apakah semua pembaca PDF meminta kata sandi?</summary>
+            <p>Ya, untuk berkas yang mendukung standar itu. Adobe Reader, peramban, ponsel, dan aplikasi kantor meminta kata sandi buka sebelum menggambar halaman. Pembaca yang sangat lama atau sangat sederhana mungkin menampilkan galat.</p>
+          </details>
+          <details>
+            <summary>Apakah kata sandinya juga mencegah penyalinan dan pencetakan?</summary>
+            <p>Kata sandi buka menentukan siapa yang boleh membaca halamannya, dan itu bentuk kendali terkuat di sini. Izin tambahan tidak disediakan, karena banyak pembaca mengabaikannya dan berkas akan tampak lebih terbatas daripada sebenarnya.</p>
+          </details>
+          <details>
+            <summary>Berkas mana yang tidak dapat dilindungi?</summary>
+            <p>Berkas yang sudah terkunci perlu kata sandinya sendiri sebelum bisa dikunci lagi, jadi halaman ini meminta Anda membukanya dulu dengan alat Buka PDF. Berkas yang rusak juga bisa gagal, dan halaman akan memberitahukannya.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Berkas dibaca, dienkripsi, dan ditulis ulang di dalam tab peramban ini oleh qpdf, program yang berjalan di komputer Anda sendiri. Tidak ada yang diunggah, tidak ada salinan yang disimpan, dan menutup tab menghapus pekerjaannya. Berkas di atas 100 MB ditolak sebelum dibaca; berkas di atas 25 MB menampilkan peringatan karena tahap penguncian lebih lama. Kata sandi tidak disimpan dan tidak dikirim ke mana pun.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Beranda MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Alat PDF kecil dan terfokus yang berjalan sepenuhnya di peramban Anda. Tanpa unggahan, tanpa akun, tanpa tanda air.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Kaki halaman">
+          <div class="footer-col">
+            <h2>Produk</h2>
+            <ul>
+              <li><a href="index.html#tools">Semua alat PDF</a></li>
+              <li><a href="merge-pdf.html">Gabungkan PDF</a></li>
+              <li><a href="split-pdf.html">Pisahkan PDF</a></li>
+              <li><a href="compress-pdf.html">Kompres PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Sumber daya</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Cara kerjanya</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Penanganan berkas</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Hukum</h2>
+            <ul>
+              <li><a href="privacy.html">Kebijakan privasi</a></li>
+              <li><a href="terms.html">Ketentuan penggunaan</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Perusahaan</h2>
+            <ul>
+              <li><a href="about.html">Tentang</a></li>
+              <li><a href="about.html#promise">Janji kami</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Alat gratis untuk dokumen sehari-hari.</p>
+        <p>Dibuat untuk berjalan luring di peramban Anda.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/qpdf/qpdf.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/protect-pdf.js"></script>
+</body>
+</html>

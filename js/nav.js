@@ -294,7 +294,13 @@
      and in the LANGUAGES list inside the build script. */
   var LANGUAGES = [
     { code: "en", name: "English" },
-    { code: "es", name: "Español" }
+    { code: "es", name: "Español" },
+    { code: "fr", name: "Français" },
+    { code: "de", name: "Deutsch" },
+    { code: "pt", name: "Português" },
+    { code: "it", name: "Italiano" },
+    { code: "ru", name: "Русский" },
+    { code: "id", name: "Bahasa Indonesia" }
   ];
 
   var currentLang = document.documentElement.getAttribute("lang") || "en";

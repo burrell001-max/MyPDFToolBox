@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajouter un filigrane à un PDF gratuitement — MyPDFToolBox</title>
+  <meta name="description" content="Ajoutez gratuitement un filigrane de texte à un PDF dans votre navigateur. Choisissez le texte, la position et l'opacité, puis téléchargez. Aucun envoi, aucun compte.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/fr/watermark.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/watermark.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/watermark.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/watermark.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/watermark.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/watermark.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/watermark.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/watermark.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/watermark.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/watermark.html">
+  <meta property="og:type" content="site web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Ajouter un filigrane à un PDF gratuitement — MyPDFToolBox">
+  <meta property="og:description" content="Apposez votre propre texte sur chaque page, avec un contrôle de la position et de l’opacité.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/fr/watermark.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ajouter un filigrane à un PDF gratuitement — MyPDFToolBox">
+  <meta name="twitter:description" content="Apposez votre propre texte sur chaque page, avec un contrôle de la position et de l’opacité.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Accueil MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Fusionner PDF</a></li>
+          <li><a href="split-pdf.html">Diviser le PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimer PDF</a></li>
+          <li><a href="index.html#tools">Tous les outils PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer au mode sombre" title="Passer au mode sombre">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Sécurité · Gratuit</span>
+        <h1>Ajouter un filigrane à un PDF</h1>
+        <p class="page-sub">Apposez votre propre texte sur chaque page : un nom, un statut ou un rappel. Choisissez la position et l’intensité ; le fichier est modifié dans cet onglet.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3.4c3.1 3.9 5.4 6.6 5.4 9.5a5.4 5.4 0 1 1-10.8 0c0-2.9 2.3-5.6 5.4-9.5Z"></path>
+              <path d="M9.4 13.8a2.8 2.8 0 0 0 2.8 2.8"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Déposez un PDF ici</span>
+          <span class="dropzone-sub">ou <span class="dropzone-link">choisir un fichier</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF à la fois. Rien n'est envoyé : les pages sont prévisualisées localement.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Votre document</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Aucun fichier</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Retirer ce document">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Aucun document chargé. Ajoutez un PDF ci-dessus pour voir ses pages.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-group">
+              <label class="field-label" for="watermark-text">Texte du filigrane</label>
+              <input class="field" id="watermark-text" type="text" value="CONFIDENTIAL" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="watermark-hint">
+              <p class="field-hint" id="watermark-hint">Restez bref pour que le texte tienne sur la largeur. Le texte est tracé en Helvetica par-dessus le contenu existant.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="watermark-position">Position</label>
+                <select class="select" id="watermark-position">
+                  <option value="diagonal" selected>En diagonale de la page</option>
+                  <option value="center">Centré, droit</option>
+                  <option value="top">En haut de la page</option>
+                  <option value="bottom">Bas de la page</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="watermark-opacity">Opacité</label>
+                <div class="range-row">
+                  <input class="range" id="watermark-opacity" type="range" min="0.05" max="1" step="0.05" value="0.25">
+                  <output class="range-value" id="opacity-value" for="watermark-opacity">25%</output>
+                </div>
+                <p class="field-hint">Un filigrane léger laisse le texte d'origine facile à lire.</p>
+              </div>
+            </div>
+
+            <p class="field-error" id="options-error" role="alert" hidden></p>
+
+            <div class="section-head">
+              <h3>Aperçus des pages</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">En attente d’un fichier…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Ajouter le filigrane</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Effacer</button>
+            <p class="hint">Les aperçus sont dessinés par pdf.js sur votre appareil.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Préparation…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Votre PDF filigrané est prêt</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="watermarked.pdf" hidden>Télécharger le PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Recommencer</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">À propos de l'outil Filigrane</h2>
+        <p class="tool-intro">Un brouillon envoyé à un client doit indiquer qu'il s'agit d'un brouillon. Filigrane inscrit vos propres mots sur chaque page, par exemple BROUILLON, CONFIDENTIEL ou un nom d'entreprise, pour qu'une copie ne soit pas prise pour la version définitive.</p>
+        <p>Vous saisissez les mots, puis décidez de leur place, de leur taille et de leur intensité. La marque est ajoutée par-dessus la page, et le texte et les images en dessous gardent leur place.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Comment l'utiliser</h3>
+            <ol class="info-steps">
+              <li>Ajoutez le PDF que vous voulez marquer.</li>
+              <li>Saisissez les mots de la marque, en texte simple.</li>
+              <li>Choisissez une position, une taille et une intensité qui laissent la page lisible.</li>
+              <li>Lancez l'outil, puis ouvrez le résultat pour vérifier que la marque se place bien sur une page chargée.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Pourquoi utiliser cet outil</h3>
+            <p>Quand un fichier quitte votre bureau sans marque, le destinataire ne peut pas distinguer une copie de travail de celle qui a été approuvée. Un seul mot en haut de chaque page lève ce doute.</p>
+            <p>Les mots sont dessinés comme du texte et non collés comme une image : ils restent donc nets quand un lecteur zoome ou imprime la page en grand.</p>
+          </div>
+        </div>
+
+        <h3>Questions fréquentes</h3>
+        <div class="faq">
+          <details>
+            <summary>La marque apparaît-elle sur chaque page ?</summary>
+            <p>Oui. Les mêmes mots sont placés sur chaque page du fichier, à la même position et avec la même intensité.</p>
+          </details>
+          <details>
+            <summary>Puis-je le rendre assez pâle pour lire au travers ?</summary>
+            <p>Oui. Le réglage d’intensité contrôle le rendu de la marque. Un réglage léger garde la page facile à lire tout en attirant l’œil sur les mots.</p>
+          </details>
+          <details>
+            <summary>Un filigrane empêche-t-il quelqu'un de copier le fichier ?</summary>
+            <p>Non. C'est une mention visible, pas un verrou. Une personne qui modifie le PDF peut retirer les mots. Considérez-la comme une note pour le lecteur, pas comme une protection.</p>
+          </details>
+          <details>
+            <summary>La marque s’imprimera-t-elle avec la page ?</summary>
+            <p>Oui. Elle fait partie de la page dans le fichier enregistré : elle apparaît donc à l’écran, à l’impression et sur une image de la page.</p>
+          </details>
+          <details>
+            <summary>Que dois-je écrire dans la marque ?</summary>
+            <p>Court, c'est mieux : BROUILLON, COPIE, SPÉCIMEN ou le nom de l'équipe. Quelques mots tiennent sur la page sans cacher le texte, alors qu'une phrase entière devient difficile à lire.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Votre document est marqué dans cet onglet du navigateur, et le nouveau fichier vient de la mémoire. Rien n’est envoyé, rien n’est stocké, et aucun compte n’est nécessaire. Les fichiers de plus de 100 Mo sont refusés avant lecture ; à partir de 25 Mo, un avertissement explique que les pages peuvent se dessiner lentement.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Accueil MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>De petits outils PDF précis qui fonctionnent entièrement dans votre navigateur. Aucun envoi, aucun compte, aucun filigrane.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pied de page">
+          <div class="footer-col">
+            <h2>Produit</h2>
+            <ul>
+              <li><a href="index.html#tools">Tous les outils PDF</a></li>
+              <li><a href="merge-pdf.html">Fusionner PDF</a></li>
+              <li><a href="split-pdf.html">Diviser le PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimer PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Comment ça marche</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Traitement des fichiers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Mentions légales</h2>
+            <ul>
+              <li><a href="privacy.html">Politique de confidentialité</a></li>
+              <li><a href="terms.html">Conditions d’utilisation</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Société</h2>
+            <ul>
+              <li><a href="about.html">À propos</a></li>
+              <li><a href="about.html#promise">Notre promesse</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Des outils gratuits pour vos documents du quotidien.</p>
+        <p>Conçu pour fonctionner hors ligne dans votre navigateur.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/watermark.js"></script>
+</body>
+</html>

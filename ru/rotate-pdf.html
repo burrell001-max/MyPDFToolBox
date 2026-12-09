@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Повернуть страницы PDF бесплатно — MyPDFToolBox</title>
+  <meta name="description" content="Поверните страницы PDF бесплатно в браузере. Поворачивайте отдельные страницы или весь документ, смотрите результат и скачивайте. Файл никогда не загружается.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/ru/rotate-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/rotate-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/rotate-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/rotate-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/rotate-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/rotate-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/rotate-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/rotate-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/rotate-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/rotate-pdf.html">
+  <meta property="og:type" content="сайт">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Повернуть страницы PDF бесплатно — MyPDFToolBox">
+  <meta property="og:description" content="Выпрямите боковые сканы и исправьте ориентацию страниц прямо в браузере.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/ru/rotate-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Повернуть страницы PDF бесплатно — MyPDFToolBox">
+  <meta name="twitter:description" content="Выпрямите боковые сканы и исправьте ориентацию страниц прямо в браузере.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="organize">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Главная MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Основное">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Объединить PDF</a></li>
+          <li><a href="split-pdf.html">Разделить PDF</a></li>
+          <li><a href="compress-pdf.html">Сжать PDF</a></li>
+          <li><a href="index.html#tools">Все инструменты PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему" title="Включить тёмную тему">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Редактировать · Бесплатно</span>
+        <h1>Повернуть страницы PDF</h1>
+        <p class="page-sub">Выпрямляйте боковые сканы по одной странице или поверните весь документ сразу. Поворот сохраняется в самом PDF.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8"></path>
+              <path d="M20.4 4.2v4.6h-4.6"></path>
+              <rect x="9" y="9" width="6" height="6" rx="1.4"></rect>
+            </svg>
+          </span>
+          <span class="dropzone-title">Перетащите сюда PDF</span>
+          <span class="dropzone-sub">или <span class="dropzone-link">выбрать файл</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Один PDF за раз. Смотрите страницы и поворачивайте их, не покидая вкладку.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ваш документ</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Файла пока нет</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Удалить этот документ">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Документ ещё не загружен. Добавьте PDF выше, чтобы увидеть его страницы.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="toolbar">
+              <button class="btn btn-ghost btn-sm" id="rotate-all-left" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20.2 12a8.2 8.2 0 1 0-2.4 5.8"></path>
+                  <path d="M20.4 19.8v-4.6h-4.6"></path>
+                </svg>
+                Повернуть все влево
+              </button>
+              <button class="btn btn-ghost btn-sm" id="rotate-all-right" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3.8 12a8.2 8.2 0 1 1 2.4 5.8"></path>
+                  <path d="M3.6 19.8v-4.6h4.6"></path>
+                </svg>
+                Повернуть все вправо
+              </button>
+              <button class="btn btn-ghost btn-sm" id="reset-rotations" type="button" disabled>Сбросить поворот</button>
+            </div>
+
+            <div class="section-head">
+              <h3>Предпросмотры страниц</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Ожидание файла…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Применить поворот</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Очистить</button>
+            <p class="hint">Каждая страница поворачивается шагами по 90° и сохраняется в новой ориентации.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Подготовка…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Повёрнутый PDF готов</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="rotated.pdf" hidden>Скачать PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Начать заново</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">О «Повернуть PDF»</h2>
+        <p class="tool-intro">Страницы приходят боком по простым причинам: сканер повернул лист, фото с телефона снято длинной стороной или программа вёрстки выгрузила файл с неверной ориентацией. Повернуть PDF ставит страницы правильно и сохраняет их так.</p>
+        <p>Вы можете повернуть весь документ сразу или исправить одну страницу, которая выбивается из остальных.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Как это использовать</h3>
+            <ol class="info-steps">
+              <li>Добавьте PDF. Появится миниатюра каждой страницы в текущем направлении.</li>
+              <li>Поворачивайте все страницы сразу двумя круглыми кнопками или задавайте угол для одной страницы.</li>
+              <li>Смотрите на миниатюры: предпросмотр показывает страницу такой, какой она будет сохранена.</li>
+              <li>Нажмите «Применить поворот» и скачайте файл.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Зачем нужен этот инструмент</h3>
+            <p>The angle is written into the page, not into the viewer. A page turned here opens the same way in a desktop reader, on a phone, and in the print shop's system, so the fix travels with the file.</p>
+            <p>Смешанным документам нужен контроль постранично, а не общий поворот. Альбомный чертёж внутри портретного отчёта должен остаться альбомным, а скан рядом нужно повернуть на четверть. Настройка каждой страницы отдельно сохраняет правильными обе.</p>
+          </div>
+        </div>
+
+        <h3>Частые вопросы</h3>
+        <div class="faq">
+          <details>
+            <summary>Поворот меняет содержимое страницы?</summary>
+            <p>Нет. Текст, изображения и ссылки остаются на месте. Меняется только угол просмотра, сохранённый у страницы.</p>
+          </details>
+          <details>
+            <summary>Можно поворачивать страницы в обе стороны?</summary>
+            <p>Да. Поворота на четверть влево или вправо хватает во всех случаях: четыре четверти возвращают страницу туда, откуда она начала.</p>
+          </details>
+          <details>
+            <summary>Будет ли принтер использовать новое направление?</summary>
+            <p>Большинство программ учитывают сохранённый поворот, поэтому предпросмотр печати покажет исправленную страницу. Проверьте предпросмотр один раз перед большой печатью.</p>
+          </details>
+          <details>
+            <summary>Что происходит со страницами разного размера?</summary>
+            <p>Каждая страница поворачивается вокруг своего центра и остаётся на своём месте в документе. Широкая страница остаётся широкой, высокая — высокой.</p>
+          </details>
+          <details>
+            <summary>Можно отменить поворот?</summary>
+            <p>Снова откройте сохранённый файл и поверните страницу в другую сторону либо добавьте ещё три четверти оборота. Этот инструмент прибавляет к углу, который уже есть у страницы.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>PDF не покидает эту вкладку. Браузер открывает файл, новые углы попадают в свежую копию, а скачивание идёт прямо из памяти. Ничего не записывается в журналы, и после закрытия вкладки ничего не остаётся. Файлы больше 100 МБ останавливаются до чтения, а файлы больше 25 МБ получают предупреждение и всё равно работают.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Главная MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Небольшие точечные PDF-инструменты, которые работают целиком в браузере. Без загрузок, аккаунтов и водяных знаков.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Подвал">
+          <div class="footer-col">
+            <h2>Продукт</h2>
+            <ul>
+              <li><a href="index.html#tools">Все инструменты PDF</a></li>
+              <li><a href="merge-pdf.html">Объединить PDF</a></li>
+              <li><a href="split-pdf.html">Разделить PDF</a></li>
+              <li><a href="compress-pdf.html">Сжать PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ресурсы</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Как это работает</a></li>
+              <li><a href="about.html#faq">Вопросы и ответы</a></li>
+              <li><a href="privacy.html#file-handling">Работа с файлами</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Правовая информация</h2>
+            <ul>
+              <li><a href="privacy.html">Политика конфиденциальности</a></li>
+              <li><a href="terms.html">Условия использования</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Компания</h2>
+            <ul>
+              <li><a href="about.html">О проекте</a></li>
+              <li><a href="about.html#promise">Наше обещание</a></li>
+              <li><a href="contact.html">Контакты</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Бесплатные инструменты для повседневных документов.</p>
+        <p>Сделано для работы офлайн в вашем браузере.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/rotate-pdf.js"></script>
+</body>
+</html>

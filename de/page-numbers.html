@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seitenzahlen zu einem PDF hinzufügen — kostenlos — MyPDFToolBox</title>
+  <meta name="description" content="Nummerieren Sie die Seiten eines PDFs kostenlos im Browser. Wählen Sie Position, Startnummer und Schriftgröße und laden Sie dann herunter. Keine Uploads, keine Anmeldung.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/page-numbers.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/page-numbers.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/page-numbers.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/page-numbers.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/page-numbers.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/page-numbers.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/page-numbers.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/page-numbers.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/page-numbers.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/page-numbers.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Seitenzahlen zu einem PDF hinzufügen — kostenlos — MyPDFToolBox">
+  <meta property="og:description" content="Prägen Sie gleichbleibende Seitenzahlen auf jede Seite, mit Position, Startzahl und Schriftgröße Ihrer Wahl.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/page-numbers.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seitenzahlen zu einem PDF hinzufügen — kostenlos — MyPDFToolBox">
+  <meta name="twitter:description" content="Prägen Sie gleichbleibende Seitenzahlen auf jede Seite, mit Position, Startzahl und Schriftgröße Ihrer Wahl.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Bearbeiten · Kostenlos</span>
+        <h1>Seitenzahlen zu einem PDF hinzufügen</h1>
+        <p class="page-sub">Wählen Sie, wo die Nummern sitzen, bei welcher Zahl begonnen wird und wie groß sie sind. Das PDF wird in diesem Tab nummeriert und nie hochgeladen.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="4" y="2.9" width="16" height="18.2" rx="2.6"></rect>
+              <path d="M8 7.6h5.5M8 11.4h8"></path>
+              <path d="M8 16.4h2.6"></path>
+              <path d="M14.4 14.7h2.4v4.2"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF auf einmal. Nichts wird hochgeladen — die Seiten werden lokal als Vorschau gezeigt.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ihr Dokument</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Noch keine Datei</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Dieses Dokument entfernen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Noch kein Dokument geladen. Fügen Sie oben ein PDF hinzu, um seine Seiten zu sehen.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="number-position">Position</label>
+                <select class="select" id="number-position">
+                  <option value="bottom-center" selected>Unten Mitte</option>
+                  <option value="bottom-left">Unten links</option>
+                  <option value="bottom-right">Unten rechts</option>
+                  <option value="top-center">Oben Mitte</option>
+                  <option value="top-left">Oben links</option>
+                  <option value="top-right">Oben rechts</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="start-number">Beginnen bei</label>
+                <input class="field" id="start-number" type="number" min="0" max="9999" step="1" value="1" inputmode="numeric">
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="font-size">Schriftgröße</label>
+                <select class="select" id="font-size">
+                  <option value="8">8 pt</option>
+                  <option value="10">10 pt</option>
+                  <option value="12" selected>12 pt</option>
+                  <option value="14">14 pt</option>
+                  <option value="18">18 pt</option>
+                  <option value="24">24 pt</option>
+                  <option value="36">36 pt</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="field-hint">Die Nummern erscheinen in Helvetica in einem neutralen dunklen Grau, mit angenehmem Abstand zum Seitenrand, über dem vorhandenen Inhalt.</p>
+            <p class="field-error" id="options-error" role="alert" hidden></p>
+
+            <div class="section-head">
+              <h3>Seitenvorschauen</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Warte auf eine Datei…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Seitenzahlen hinzufügen</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Leeren</button>
+            <p class="hint">Die Seitenvorschauen werden von pdf.js auf Ihrem Gerät gezeichnet.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Wird vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Ihr nummeriertes PDF ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="numbered.pdf" hidden>PDF herunterladen</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „Seitenzahlen“</h2>
+        <p class="tool-intro">Ein Stapel gedruckter Blätter ohne Nummern hält schlecht zusammen. „Seitenzahlen“ schreibt eine Nummer auf jede Seite an die gewählte Stelle, sodass ein Leser Blatt zwölf eines Handouts findet, ohne von vorne zu zählen.</p>
+        <p>Sie wählen, wo die Nummer sitzt, mit welcher Zahl begonnen wird und wie groß der Text sein soll. Die Nummern werden über die bestehende Seite gezeichnet, alles andere auf der Seite bleibt, wie es war.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Fügen Sie das PDF hinzu, das Sie nummerieren möchten.</li>
+              <li>Wählen Sie eine der sechs Stellen: unten oder oben, und links, Mitte oder rechts.</li>
+              <li>Setzen Sie die Startnummer zwischen 0 und 9999 und eine Textgröße zwischen 8 und 36 pt.</li>
+              <li>Prüfen Sie in den Vorschauen, dass die Nummer frei vom Text steht.</li>
+              <li>Führen Sie das Werkzeug aus und laden Sie die Datei herunter. Die Ergebniszeile zeigt den verwendeten Bereich, etwa 7–9.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>Nummern nach Abschluss eines Dokuments hinzuzufügen ist einfacher, als das Programm zu bearbeiten, das es erzeugt hat, und es funktioniert auch, wenn die Datei von jemand anderem kommt.</p>
+            <p>Eine andere Startnummer als eins zählt, wenn die Datei nur ein Teil eines größeren Ganzen ist. Ein Kapitel, das bei Seite 7 weiterläuft, sollte nicht wieder bei 1 beginnen, und die Zählung hier kann dort beginnen, wo der letzte Teil aufgehört hat.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Welche Schrift nutzen die Nummern?</summary>
+            <p>Helvetica in einem neutralen dunklen Grau, damit die Nummern wie ein Teil des Dokuments wirken und nicht wie ein Aufkleber darauf.</p>
+          </details>
+          <details>
+            <summary>Kann ich nur einen Teil einer langen Datei nummerieren?</summary>
+            <p>Das Werkzeug nummeriert jede Seite, die es bekommt. Um nur einen Abschnitt zu stempeln, schneiden Sie diesen Teil zuerst aus mit <a href="split-pdf.html">PDF teilen</a>, number it, then merge the parts again.</p>
+          </details>
+          <details>
+            <summary>Verdecken die Nummern meinen Text?</summary>
+            <p>Sie werden nahe am Seitenrand über der Seite gezeichnet. Füllt eine Seite diesen Platz schon, wählen Sie eine der anderen sechs Positionen oder eine kleinere Größe.</p>
+          </details>
+          <details>
+            <summary>Sind die Zahlen scharf, wenn ich hineinzoome?</summary>
+            <p>Ja. Sie werden als Text in die Seite geschrieben und nicht als Bild eingefügt, sie bleiben also in jedem Zoom sauber und lassen sich in einem PDF-Leser markieren.</p>
+          </details>
+          <details>
+            <summary>Können zwei verschiedene Dateien bei derselben Nummer beginnen?</summary>
+            <p>Ja. Die Startzahl ist eine Einstellung je Lauf, jede Datei darf also bei 1, bei 40 oder überall sonst beginnen.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Die Seiten werden in diesem Tab gelesen, gestempelt und neu gespeichert. Ihre Datei wird nie hochgeladen, nie auf einen Server kopiert und nach dem Schließen des Tabs nie behalten. Eine Datei über 100 MB wird abgewiesen, bevor sie geöffnet wird, und über 25 MB erscheint ein Hinweis, dass das Zeichnen jeder Seite dauern kann.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/page-numbers.js"></script>
+</body>
+</html>

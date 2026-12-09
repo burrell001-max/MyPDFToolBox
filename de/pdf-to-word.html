@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF kostenlos in Word — MyPDFToolBox</title>
+  <meta name="description" content="Machen Sie aus dem Text eines PDFs im Browser eine bearbeitbare .docx. Absätze und Überschriften bleiben erhalten, wo es geht; nichts wird hochgeladen.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/pdf-to-word.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/pdf-to-word.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/pdf-to-word.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/pdf-to-word.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/pdf-to-word.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/pdf-to-word.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/pdf-to-word.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/pdf-to-word.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/pdf-to-word.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/pdf-to-word.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="PDF kostenlos in Word — MyPDFToolBox">
+  <meta property="og:description" content="Extrahieren Sie die Textebene eines PDFs in eine .docx mit Absätzen und Überschriften, lokal in Ihrem Browser.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/pdf-to-word.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF kostenlos in Word — MyPDFToolBox">
+  <meta name="twitter:description" content="Extrahieren Sie die Textebene eines PDFs in eine .docx mit Absätzen und Überschriften, lokal in Ihrem Browser.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="convert">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Konvertieren · Kostenlos</span>
+        <h1>PDF in Word</h1>
+        <p style="margin:0.35rem 0 0.7rem"><span class="badge badge--basic">Basis</span></p>
+        <p class="page-sub">Am besten für einfache Dokumente. Nur die Textebene wird übernommen: Gescannte PDFs haben keine, und Layout, Spalten, Tabellen, Bilder und genaue Schriften ändern sich.</p>
+      </div>
+
+      <p class="notice notice-info">
+        <strong>Wie das hier ehrlich funktioniert.</strong> pdf.js liest den Text, den das PDF bereits enthält, gruppiert ihn in Zeilen und Absätze und schreibt eine neue .docx mit dem <em>docx</em> Bibliothek. Überschriften werden aus der Schriftgröße geschätzt und können deshalb falsch ausfallen; Seitenpositionen, mehrspaltige Layouts, Tabellen und Bilder werden nicht neu gebaut. Ein Scan ohne Textebene ergibt ein leeres Dokument — das wird gemeldet statt zu scheitern.
+      </p>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 2.8h7.2L18.6 8v13.2H6z"></path>
+              <path d="M13 2.9V8.2h5.2"></path>
+              <path d="M11.6 17v-5.4"></path>
+              <path d="m9.2 13.8 2.4-2.4 2.4 2.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF auf einmal. Nichts wird hochgeladen — der Text wird lokal gelesen.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ihr Dokument</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Noch keine Datei</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Dieses Dokument entfernen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Noch kein Dokument geladen. Fügen Sie oben ein PDF hinzu, um seine Seiten zu sehen.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="section-head">
+              <h3>Seitenvorschauen</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Warte auf eine Datei…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>In Word umwandeln</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Leeren</button>
+            <p class="hint">Die Seitenvorschauen werden von pdf.js auf Ihrem Gerät gezeichnet.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Wird vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Ihr Word-Dokument ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="document.docx" hidden>.docx herunterladen</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „PDF in Word“</h2>
+        <p class="tool-intro">PDF zu Word liest die Wörter aus einer PDF und schreibt sie in eine neue .docx-Datei. Öffnen Sie diese Datei in Word, Google Docs oder LibreOffice, und Sie können den Text bearbeiten, in einem Bericht zitieren oder als Grundlage für ein neues Dokument nutzen. Das Werkzeug übernimmt nur Text.</p>
+        <p>Es arbeitet mit der Textebene, die das PDF bereits enthält. Jede Zeile wird ein Absatz, und jede neue Seite beginnt nach einem Seitenumbruch, die Reihenfolge des Dokuments bleibt also gleich. Zeilen, die sich vom Fließtext abheben, werden als Überschriften markiert.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Legen Sie Ihr PDF auf der Seite ab oder klicken Sie auf das Feld, um eine Datei zu wählen.</li>
+              <li>Warten Sie auf die Seitenzahl. Die Datei wird auf Ihrem Gerät gelesen, lange Dokumente brauchen also ein paar Sekunden.</li>
+              <li>Klicken Sie auf „In Word umwandeln“ und beobachten Sie den Fortschrittsbalken, während die Seiten gelesen werden.</li>
+              <li>Laden Sie die .docx herunter und öffnen Sie sie in Ihrer Textverarbeitung.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>Eine Seite von Hand abzutippen ist langsam und leicht falsch. Wenn Sie ein Zitat, eine Namensliste oder ein paar Absätze aus einem Bericht brauchen, gibt Ihnen dieses Werkzeug die genauen Worte in einer Datei, die Sie bearbeiten können.</p>
+            <p>Es sagt Ihnen auch die Wahrheit über das, was es gefunden hat. Ist ein PDF ein Scan, gibt es keine Textebene zum Kopieren; das Werkzeug sagt es dann und erzeugt nichts, statt Ihnen ein leeres Dokument zu geben.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Sieht die umgewandelte Datei aus wie das Original?</summary>
+            <p>Nein. Die Worte und ihre Reihenfolge bleiben, das Design nicht. Ränder, Spalten, Farben und Bilder entfallen, weil das Werkzeug einfache Absätze schreibt. Bringen Sie Ihre eigenen Formatvorlagen danach in Word an.</p>
+          </details>
+          <details>
+            <summary>Warum habe ich keine Datei bekommen?</summary>
+            <p>Das PDF hat wahrscheinlich keine Textebene. Das passiert bei Scans und bei Seiten, die als Bilder gespeichert wurden. Die Ergebniszeile sagt, wie viele Seiten keinen Text hatten, und es wird kein Download angeboten.</p>
+          </details>
+          <details>
+            <summary>Kommen Tabellen und Bilder mit?</summary>
+            <p>Nein. Eine Tabelle wird als einzelne Textzeilen gelesen, ein Bild wird übersprungen, weil das ganze Ergebnis Text ist. Behalten Sie das PDF als Referenz, wenn Sie auch die Formen brauchen.</p>
+          </details>
+          <details>
+            <summary>Wie wählt das Werkzeug Überschriften?</summary>
+            <p>Es vergleicht jede Zeile mit der üblichen Größe des Fließtexts. Zeilen, die herausragen, werden Überschrift der Ebene eins oder zwei. Prüfen Sie sie in Word, wo eine verirrte Überschrift in einer Sekunde neu formatiert ist.</p>
+          </details>
+          <details>
+            <summary>Gibt es eine Grenze für die Dateigröße?</summary>
+            <p>Nur so viel, wie der Browser halten kann. Eine Datei über 25 MB zeigt einen Hinweis, eine über 100 MB wird abgelehnt, bevor sie gelesen wird.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Die Datei wird in diesem Tab geöffnet und gelesen. Nichts wird an einen Server gesendet und nach dem Schließen der Seite bleibt nichts. Dateien über 25 MB warnen vorher, Dateien über 100 MB werden abgelehnt, weil das ganze Dokument in den Speicher des Tabs passen muss.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../vendor/docx.umd.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/pdf-to-word.js"></script>
+</body>
+</html>

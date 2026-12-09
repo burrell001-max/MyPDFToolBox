@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proteger PDF com senha — MyPDFToolBox</title>
+  <meta name="description" content="Adicione uma senha de abertura a um PDF no navegador. Criptografia AES-256, sem envio, sem conta — o arquivo é bloqueado no seu aparelho.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/pt/protect-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/protect-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/protect-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/protect-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/protect-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/protect-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/protect-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/protect-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/protect-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/protect-pdf.html">
+  <meta property="og:type" content="site">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Proteger PDF com senha — MyPDFToolBox">
+  <meta property="og:description" content="Proteja um PDF com uma senha escolhida por você. Criptografia AES-256, feita no seu navegador.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/pt/protect-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Proteger PDF com senha — MyPDFToolBox">
+  <meta name="twitter:description" content="Proteja um PDF com uma senha escolhida por você. Criptografia AES-256, feita no seu navegador.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="security">
+  <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Início do MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Juntar PDF</a></li>
+          <li><a href="split-pdf.html">Dividir PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+          <li><a href="index.html#tools">TODAS AS FERRAMENTAS PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Segurança · Grátis</span>
+        <h1>Proteger PDF</h1>
+        <p class="page-sub">Coloque uma senha em um PDF para ele pedir a senha antes de abrir. A tranca é criada nesta aba, e seu arquivo nunca é enviado.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 2.8 19.4 6v6.2c0 4.4-3.1 7.6-7.4 9-4.3-1.4-7.4-4.6-7.4-9V6z"></path>
+              <path d="m8.8 11.8 2.2 2.2 4.2-4.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Arraste e solte um PDF aqui</span>
+          <span class="dropzone-sub">ou <span class="dropzone-link">escolher um arquivo</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Um PDF por vez. Ele é lido e protegido no seu dispositivo.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Seu documento</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Nenhum arquivo ainda</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Remover este documento">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Nenhum documento carregado ainda. Adicione um PDF acima para protegê-lo.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="user-password">Senha para abrir o arquivo</label>
+                <input class="field" id="user-password" type="password" autocomplete="new-password" maxlength="128" spellcheck="false" aria-describedby="password-hint">
+                <p class="field-hint" id="password-hint">O leitor pede essa senha antes de as páginas aparecerem. Guarde-a em um lugar seguro: uma senha perdida não pode ser recuperada aqui.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="owner-password">Senha do proprietário (opcional)</label>
+                <input class="field" id="owner-password" type="password" autocomplete="new-password" maxlength="128" spellcheck="false" aria-describedby="owner-hint">
+                <p class="field-hint" id="owner-hint">Usada para mudar permissões depois. Deixe vazio para usar a mesma senha acima.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="show-passwords">
+                <input type="checkbox" id="show-passwords" style="margin-right:0.45rem;vertical-align:-1px"> Mostrar as senhas enquanto digito
+              </label>
+            </div>
+
+            <p class="field-error" id="options-error" role="alert" hidden></p>
+            <p class="hint" id="limits-note">Isto é proteção por senha, não uma assinatura digital certificada. Usa AES-256 e o arquivo é reescrito, então recursos incomuns, como algumas assinaturas digitais, podem não sobreviver.</p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Proteger PDF</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Limpar</button>
+            <p class="hint">O qpdf roda nesta aba, então a senha nunca sai do seu dispositivo.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparando…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Seu PDF protegido está pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="protected.pdf" hidden>Baixar PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Recomeçar</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Sobre a ferramenta Proteger PDF</h2>
+        <p class="tool-intro">Alguns documentos não devem abrir para qualquer pessoa que encontre o arquivo. Uma nota fiscal, uma carta médica ou um contrato podem ser trancados com uma senha que você escolhe, e as páginas só aparecem quando a palavra certa é digitada.</p>
+        <p>Esta página grava uma nova cópia do arquivo com uma senha de abertura e uma segunda senha para o proprietário. A criptografia é AES-256, o mesmo padrão que o software empresarial usa. Nada sobre o bloqueio é enviado a lugar nenhum: o arquivo é reconstruído dentro desta aba.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Como usar</h3>
+            <ol class="info-steps">
+              <li>Adicione o PDF que você quer bloquear.</li>
+              <li>Digite a senha que um leitor deve informar para abrir.</li>
+              <li>Digite uma senha de proprietário se alguém pode precisar mudar as permissões depois. Se deixar vazio, a senha de abertura é usada.</li>
+              <li>Aperte Proteger PDF e baixe o arquivo novo.</li>
+              <li>Abra o download uma vez, ou envie para você mesmo, para ter certeza de que o pedido de senha aparece.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Por que usar esta ferramenta</h3>
+            <p>E-mail é um envelope fraco. Um extrato ou uma carta assinada que viaja como PDF sem proteção pode ser lido por qualquer um que receba uma cópia, em um notebook compartilhado ou em uma mensagem encaminhada. Uma senha transforma o arquivo em algo que um estranho não abre.</p>
+            <p>Como o trabalho acontece no seu aparelho, a senha nunca é digitada em um formulário de servidor. Isso importa ainda mais em arquivos que você não enviaria de jeito nenhum.</p>
+          </div>
+        </div>
+
+        <h3>Perguntas que as pessoas fazem</h3>
+        <div class="faq">
+          <details>
+            <summary>Isso é uma assinatura digital?</summary>
+            <p>Não. Esta página oferece proteção por senha, não uma assinatura digital certificada. Uma assinatura certificada exige um certificado de uma autoridade e prova quem assinou o arquivo. Se você precisa disso, use um serviço de assinatura que emita certificados.</p>
+          </details>
+          <details>
+            <summary>O que acontece se eu esquecer a senha?</summary>
+            <p>O arquivo não pode ser aberto aqui, e este site não oferece recuperação: não há cópia do seu arquivo nem chave. Guarde a senha em um lugar confiável antes de apagar o original sem proteção.</p>
+          </details>
+          <details>
+            <summary>Todo leitor de PDF vai pedir a senha?</summary>
+            <p>Sim, para um arquivo que segue o padrão. Adobe Reader, navegadores, celulares e suítes de escritório pedem a senha de abertura antes de desenhar uma página. Um leitor muito antigo ou muito simples pode mostrar um erro.</p>
+          </details>
+          <details>
+            <summary>A senha também impede copiar e imprimir?</summary>
+            <p>A senha de abertura controla quem pode ler as páginas, o que é a forma mais forte de controle aqui. Permissões extras não são oferecidas, porque muitos leitores as ignoram e o arquivo pareceria mais restrito do que é.</p>
+          </details>
+          <details>
+            <summary>Quais arquivos não podem ser protegidos?</summary>
+            <p>Um arquivo já bloqueado precisa da senha atual antes de ser bloqueado de novo, então esta página pede que você o desbloqueie primeiro com a ferramenta Desbloquear PDF. Arquivos danificados também podem falhar, e a página vai avisar.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>O arquivo é lido, criptografado e gravado de novo dentro desta aba do navegador pelo qpdf, um programa que roda na sua própria máquina. Nada é enviado, nenhuma cópia fica guardada e fechar a aba apaga o trabalho. Arquivos acima de 100 MB são recusados antes da leitura; acima de 25 MB mostram um aviso, porque o bloqueio demora mais. A senha não é guardada e não é enviada a lugar nenhum.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Início do MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Ferramentas de PDF pequenas e focadas que rodam inteiras no navegador. Sem envio, sem contas, sem marca d'água.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Rodapé">
+          <div class="footer-col">
+            <h2>Produto</h2>
+            <ul>
+              <li><a href="index.html#tools">Todas as ferramentas PDF</a></li>
+              <li><a href="merge-pdf.html">Juntar PDF</a></li>
+              <li><a href="split-pdf.html">Dividir PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimir PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Recursos</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Como funciona</a></li>
+              <li><a href="about.html#faq">Perguntas frequentes</a></li>
+              <li><a href="privacy.html#file-handling">Manuseio de arquivos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Jurídico</h2>
+            <ul>
+              <li><a href="privacy.html">Política de privacidade</a></li>
+              <li><a href="terms.html">Termos de uso</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="about.html">Sobre</a></li>
+              <li><a href="about.html#promise">Nossa promessa</a></li>
+              <li><a href="contact.html">Contato</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Ferramentas gratuitas para documentos do dia a dia.</p>
+        <p>Feito para funcionar offline no seu navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/qpdf/qpdf.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/protect-pdf.js"></script>
+</body>
+</html>

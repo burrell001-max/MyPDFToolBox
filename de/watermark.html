@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wasserzeichen auf ein PDF — kostenlos — MyPDFToolBox</title>
+  <meta name="description" content="Fügen Sie einem PDF kostenlos ein Textwasserzeichen im Browser hinzu. Wählen Sie Text, Position und Deckkraft, dann laden Sie herunter. Keine Uploads, keine Anmeldung.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/de/watermark.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/watermark.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/watermark.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/watermark.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/watermark.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/watermark.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/watermark.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/watermark.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/watermark.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/watermark.html">
+  <meta property="og:type" content="Website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Wasserzeichen auf ein PDF — kostenlos — MyPDFToolBox">
+  <meta property="og:description" content="Prägen Sie Ihren eigenen Text über jede Seite, mit Kontrolle über Position und Deckkraft.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/de/watermark.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wasserzeichen auf ein PDF — kostenlos — MyPDFToolBox">
+  <meta name="twitter:description" content="Prägen Sie Ihren eigenen Text über jede Seite, mit Kontrolle über Position und Deckkraft.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="edit">
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptbereich">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+          <li><a href="split-pdf.html">PDF teilen</a></li>
+          <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+          <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="In den Dunkelmodus wechseln" title="In den Dunkelmodus wechseln">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Sicherheit · Kostenlos</span>
+        <h1>Wasserzeichen auf ein PDF</h1>
+        <p class="page-sub">Prägen Sie Ihren eigenen Text über jede Seite — einen Namen, einen Status oder eine Erinnerung. Wählen Sie Position und Stärke; die Datei wird in diesem Tab bearbeitet.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3.4c3.1 3.9 5.4 6.6 5.4 9.5a5.4 5.4 0 1 1-10.8 0c0-2.9 2.3-5.6 5.4-9.5Z"></path>
+              <path d="M9.4 13.8a2.8 2.8 0 0 0 2.8 2.8"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Ziehen Sie ein PDF hierher</span>
+          <span class="dropzone-sub">oder <span class="dropzone-link">Datei auswählen</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Ein PDF auf einmal. Nichts wird hochgeladen — die Seiten werden lokal als Vorschau gezeigt.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Ihr Dokument</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Noch keine Datei</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Dieses Dokument entfernen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Noch kein Dokument geladen. Fügen Sie oben ein PDF hinzu, um seine Seiten zu sehen.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="form-group">
+              <label class="field-label" for="watermark-text">Wasserzeichentext</label>
+              <input class="field" id="watermark-text" type="text" value="CONFIDENTIAL" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="watermark-hint">
+              <p class="field-hint" id="watermark-hint">Halten Sie es kurz, damit es über die Seite passt. Der Text wird in Helvetica über den vorhandenen Inhalt gezeichnet.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="field-label" for="watermark-position">Position</label>
+                <select class="select" id="watermark-position">
+                  <option value="diagonal" selected>Diagonal über die Seite</option>
+                  <option value="center">Mittig, gerade</option>
+                  <option value="top">Oberer Seitenrand</option>
+                  <option value="bottom">Unterer Seitenrand</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="watermark-opacity">Deckkraft</label>
+                <div class="range-row">
+                  <input class="range" id="watermark-opacity" type="range" min="0.05" max="1" step="0.05" value="0.25">
+                  <output class="range-value" id="opacity-value" for="watermark-opacity">25%</output>
+                </div>
+                <p class="field-hint">Ein helles Wasserzeichen lässt den ursprünglichen Text gut lesbar.</p>
+              </div>
+            </div>
+
+            <p class="field-error" id="options-error" role="alert" hidden></p>
+
+            <div class="section-head">
+              <h3>Seitenvorschauen</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">Warte auf eine Datei…</p>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Wasserzeichen hinzufügen</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Leeren</button>
+            <p class="hint">Die Seitenvorschauen werden von pdf.js auf Ihrem Gerät gezeichnet.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Wird vorbereitet…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Ihr PDF mit Wasserzeichen ist fertig</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="watermarked.pdf" hidden>PDF herunterladen</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Neu beginnen</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Über das Werkzeug „Wasserzeichen“</h2>
+        <p class="tool-intro">Ein Entwurf, der an eine Kundin oder einen Kunden geht, sollte als Entwurf erkennbar sein. Wasserzeichen setzt Ihre eigenen Worte auf jede Seite, etwa ENTWURF, VERTRAULICH oder einen Firmennamen, damit eine Kopie nicht für die endgültige Fassung gehalten wird.</p>
+        <p>Sie tippen die Worte und entscheiden dann, wo sie sitzen, wie groß sie sind und wie stark sie erscheinen. Die Markierung kommt über die Seite, und der Text und die Bilder darunter behalten ihren Platz.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>So nutzen Sie es</h3>
+            <ol class="info-steps">
+              <li>Fügen Sie das PDF hinzu, das Sie markieren möchten.</li>
+              <li>Tippen Sie die Worte für die Markierung als reinen Text ein.</li>
+              <li>Wählen Sie eine Position, eine Größe und eine Stärke, die die Seite lesbar lässt.</li>
+              <li>Führen Sie das Werkzeug aus und öffnen Sie dann das Ergebnis, um sicher zu sein, dass die Markierung auf einer vollen Seite gut sitzt.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Warum dieses Werkzeug</h3>
+            <p>Wenn eine Datei Ihren Schreibtisch ohne Markierung verlässt, kann der Empfänger eine Arbeitskopie nicht von der freigegebenen unterscheiden. Ein kurzes Wort oben auf jeder Seite nimmt diesen Zweifel.</p>
+            <p>Die Worte werden als Text gezeichnet und nicht als Bild eingefügt, sie bleiben also scharf, wenn ein Leser hineinzoomt oder die Seite groß druckt.</p>
+          </div>
+        </div>
+
+        <h3>Häufige Fragen</h3>
+        <div class="faq">
+          <details>
+            <summary>Erscheint die Markierung auf jeder Seite?</summary>
+            <p>Ja. Dieselben Worte werden auf jeder Seite der Datei platziert, mit derselben Position und derselben Stärke.</p>
+          </details>
+          <details>
+            <summary>Kann ich es so schwach machen, dass man durchlesen kann?</summary>
+            <p>Ja. Die Stärke bestimmt, wie kräftig die Markierung wirkt. Eine helle Stufe hält die Seite gut lesbar, während die Worte noch ins Auge fallen.</p>
+          </details>
+          <details>
+            <summary>Hindert ein Wasserzeichen jemanden am Kopieren der Datei?</summary>
+            <p>Nein. Es ist eine sichtbare Kennzeichnung und keine Sperre. Wer das PDF bearbeitet, kann die Worte entfernen. Behandeln Sie es als Hinweis an den Leser, nicht als Schutz.</p>
+          </details>
+          <details>
+            <summary>Wird die Markierung mit der Seite gedruckt?</summary>
+            <p>Ja. Sie ist in der gespeicherten Datei Teil der Seite, sie erscheint also auf dem Bildschirm, im Druck und auf einem Bild der Seite.</p>
+          </details>
+          <details>
+            <summary>Was soll ich in die Markierung schreiben?</summary>
+            <p>Kurz ist besser: ENTWURF, KOPIE, MUSTER oder der Name des Teams. Ein paar Worte passen über eine Seite, ohne den Text zu verdecken, ein ganzer Satz wird schwer lesbar.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Ihr Dokument wird in diesem Browser-Tab gestempelt, und die neue Datei kommt aus dem Speicher. Nichts wird irgendwohin gesendet, nichts gespeichert und kein Konto gebraucht. Dateien über 100 MB werden abgelehnt, bevor sie gelesen werden; ab 25 MB erklärt ein Hinweis, dass die Seiten langsam zeichnen können.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox Startseite">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Kleine, gezielte PDF-Werkzeuge, die vollständig im Browser laufen. Keine Uploads, keine Konten, keine Wasserzeichen.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Fußzeile">
+          <div class="footer-col">
+            <h2>Produkt</h2>
+            <ul>
+              <li><a href="index.html#tools">Alle PDF-Werkzeuge</a></li>
+              <li><a href="merge-pdf.html">PDF zusammenfügen</a></li>
+              <li><a href="split-pdf.html">PDF teilen</a></li>
+              <li><a href="compress-pdf.html">PDF komprimieren</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressourcen</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">So funktioniert es</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Umgang mit Dateien</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="privacy.html">Datenschutz</a></li>
+              <li><a href="terms.html">Nutzungsbedingungen</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Firma</h2>
+            <ul>
+              <li><a href="about.html">Über uns</a></li>
+              <li><a href="about.html#promise">Unser Versprechen</a></li>
+              <li><a href="contact.html">Kontakt</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Kostenlose Werkzeuge für alltägliche Dokumente.</p>
+        <p>Gebaut, um offline im Browser zu laufen.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/watermark.js"></script>
+</body>
+</html>

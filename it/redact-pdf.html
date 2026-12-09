@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oscura un PDF gratis — Copri il testo per sempre — MyPDFToolBox</title>
+  <meta name="description" content="Oscura le parti private di un PDF nel browser. Disegna riquadri sulle parole, poi scarica una copia in cui il testo coperto non c'è più. Niente viene caricato.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/it/redact-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/redact-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/redact-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/redact-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/redact-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/redact-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/redact-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/redact-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/redact-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/redact-pdf.html">
+  <meta property="og:type" content="sito">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Oscura un PDF gratis — Copri il testo per sempre — MyPDFToolBox">
+  <meta property="og:description" content="Disegna riquadri sulle parole da nascondere e scarica un PDF in cui quel testo è davvero sparito. Gratis, nel browser, senza caricamento.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/it/redact-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oscura un PDF gratis — Copri il testo per sempre — MyPDFToolBox">
+  <meta name="twitter:description" content="Disegna riquadri sulle parole da nascondere e scarica un PDF in cui quel testo è davvero sparito. Gratis, nel browser, senza caricamento.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .redact-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      margin-top: 1.2rem;
+    }
+
+    .redact-page {
+      margin: 0;
+    }
+
+    .redact-page-label {
+      margin: 0 0 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .redact-stage {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .redact-stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .redact-overlay {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .redact-overlay:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .redact-box {
+      position: absolute;
+      background: #101014;
+      border-radius: 1px;
+      cursor: pointer;
+    }
+
+    .redact-box::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border: 1px dashed rgba(255, 255, 255, 0.55);
+      border-radius: 3px;
+      opacity: 0;
+    }
+
+    .redact-box:hover::after {
+      opacity: 1;
+    }
+
+    .redact-drawing {
+      position: absolute;
+      background: rgba(16, 16, 20, 0.55);
+      border: 1px dashed rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+    }
+
+    .redact-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .redact-tools .hint {
+      margin: 0;
+    }
+
+    .redact-tools .tool-actions {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    #image-warning {
+      margin-top: 1.2rem;
+    }
+
+    /* The badge sits beside the title, but the heading keeps its own name. */
+    .redact-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="security">
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principale">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Unisci PDF</a></li>
+          <li><a href="split-pdf.html">Dividi PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+          <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passa alla modalità scura" title="Passa alla modalità scura">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="tool-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Sicurezza · Gratis</span>
+        <div class="redact-title">
+          <h1>Oscura PDF</h1>
+          <span class="badge badge--basic badge-basic">Base</span>
+        </div>
+        <p class="page-sub">Disegna un riquadro nero sopra ciò che è privato, poi scarica una copia in cui quel testo non c'è più. Ogni pagina viene salvata come immagine, quindi le parole sotto un riquadro non si possono selezionare, copiare o cercare in seguito.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16.2V4.4"></path>
+              <path d="m7.4 8.6 4.6-4.2 4.6 4.2"></path>
+              <path d="M4.2 14.6v3.4a2.4 2.4 0 0 0 2.4 2.4h10.8a2.4 2.4 0 0 0 2.4-2.4v-3.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Trascina qui un PDF</span>
+          <span class="dropzone-sub">oppure <span class="dropzone-link">scegli un file</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un PDF per volta. Il file viene letto in questa scheda e non viene mai caricato.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <p class="notice notice-warn" id="image-warning">
+          <strong>Le pagine diventano immagini.</strong> Il testo sotto ogni riquadro viene eliminato definitivamente, perché la pagina viene salvata come immagine. Il nuovo testo non è ricercabile, non è selezionabile e spesso richiede più spazio dell'originale.
+        </p>
+
+        <section class="file-panel" aria-labelledby="pages-title">
+          <div class="file-panel-head">
+            <h2 id="pages-title">Le tue pagine</h2>
+            <p class="file-summary" id="file-summary">Nessun file</p>
+          </div>
+
+          <div class="redact-tools" id="redact-tools" hidden>
+            <p class="hint">Trascina su una pagina per disegnare un riquadro. Fai clic su un riquadro per toglierlo.</p>
+            <div class="tool-actions">
+              <button class="btn btn-ghost" id="undo-btn" type="button" disabled>Annulla l'ultimo riquadro</button>
+              <button class="btn btn-ghost" id="clear-boxes-btn" type="button" disabled>Cancella tutti i riquadri</button>
+            </div>
+          </div>
+
+          <p class="list-empty" id="empty-state">Ancora niente: aggiungi un PDF qui sopra per vederne le pagine.</p>
+
+          <div class="redact-pages" id="page-list"></div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 2.8h7.2L18.6 8v13.2H6z"></path>
+                <path d="M13 2.9V8.2h5.2"></path>
+                <rect x="8.4" y="12" width="7.2" height="2.8" rx="1"></rect>
+              </svg>
+              Oscura e scarica
+            </button>
+            <p class="hint" id="limits-note">Ogni pagina viene disegnata al doppio della sua dimensione normale. I file molto lunghi o molto grandi possono esaurire la memoria, quindi lascia aperta questa scheda. I file oltre 100 MB vengono rifiutati.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Preparazione delle tue pagine…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2>Il tuo PDF oscurato è pronto</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="redacted.pdf" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11.6"></path>
+                <path d="m7.4 11.4 4.6 4.4 4.6-4.4"></path>
+                <path d="M4.4 19.4h15.2"></path>
+              </svg>
+              Scarica PDF
+            </a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Ricomincia</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">Informazioni sullo strumento Oscura PDF</h2>
+        <p class="tool-intro">Oscurare significa togliere ciò che una pagina dice, non solo coprirlo. Questo strumento disegna un riquadro nero dove trascini, poi salva ogni pagina come immagine con il riquadro dipinto sopra. Le parole sotto il riquadro non sono nascoste nel file: non ci sono più.</p>
+        <p>È un risultato più solido di un rettangolo nero messo sopra testo vivo, che chiunque può togliere con un editor. Il prezzo è che le pagine finite sono immagini, quindi il loro testo non si può cercare né selezionare.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Come si usa</h3>
+            <ol class="info-steps">
+              <li>Trascina il PDF sulla pagina, o fai clic sulla casella per sceglierlo dal dispositivo.</li>
+              <li>Trova la riga da nascondere, poi trascina sopra con il mouse o un dito.</li>
+              <li>Controlla che il riquadro copra tutta la riga, compreso l'ultimo carattere e l'eventuale firma.</li>
+              <li>Fai clic su un riquadro sbagliato per toglierlo, oppure usa Annulla ultimo riquadro solo per l'ultimo.</li>
+              <li>Premi Oscura e scarica, poi apri il nuovo file per essere sicuro che non si veda nulla.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Perché usare questo strumento</h3>
+            <p>Estratti conto inviati a un proprietario, una nota medica condivisa con un datore di lavoro, un contratto per un cliente: ognuno contiene una o due righe che solo alcuni lettori dovrebbero vedere. Coprire la riga è veloce e, poiché la pagina viene ridisegnata, il dettaglio non può essere recuperato in seguito.</p>
+            <p>Work stays in the tab, so a private document never travels to a stranger's server just to be cleaned. Nothing is stored after the page closes.</p>
+          </div>
+        </div>
+
+        <h3>Le domande più frequenti</h3>
+        <div class="faq">
+          <details>
+            <summary>Qualcuno può togliere dopo il riquadro nero?</summary>
+            <p>No. Il riquadro viene dipinto sull'immagine prima di scrivere il nuovo PDF, quindi non c'è nessun livello da disattivare. Il testo non è proprio salvato nel file.</p>
+          </details>
+          <details>
+            <summary>Why can't I search the text any more?</summary>
+            <p>Ogni pagina viene salvata come immagine. Ricerca, copia e selezione del testo smettono di funzionare, perché un'immagine non contiene testo. Se ti serve testo ricercabile, passa il file oscurato da OCR PDF per aggiungere un nuovo livello di testo sopra le parole visibili.</p>
+          </details>
+          <details>
+            <summary>Il file diventa più grande?</summary>
+            <p>Di solito sì. Una pagina di testo digitato è piccola, mentre la stessa pagina come immagine richiede molto più spazio. Un documento breve resta contenuto; una scansione lunga può crescere molto.</p>
+          </details>
+          <details>
+            <summary>Cosa succede a link e campi modulo?</summary>
+            <p>Spariscono nella copia. Link, pulsanti, moduli e segnalibri appartengono allo strato di testo, e quello strato viene sostituito dall'immagine.</p>
+          </details>
+          <details>
+            <summary>Devo controllare il file prima di inviarlo?</summary>
+            <p>Sì. Apri il download nel tuo solito lettore PDF, prova a selezionare una parola nascosta e guarda la pagina molto ingrandita. Un riquadro che si ferma poco prima del testo lascia leggibile il resto.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Your PDF is opened, painted and written again inside this browser tab. There is no server behind this page, so no copy of your file is sent anywhere or kept after you close or reload the tab. Boxes are measured in the page's own units, so zooming or resizing the window does not move them. The 100 MB limit is checked on your device before a file is read.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Pagina iniziale di MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Strumenti PDF piccoli e mirati che funzionano interamente nel browser. Nessun caricamento, nessun account, nessuna filigrana.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Piè di pagina">
+          <div class="footer-col">
+            <h2>Prodotto</h2>
+            <ul>
+              <li><a href="index.html#tools">Tutti gli strumenti PDF</a></li>
+              <li><a href="merge-pdf.html">Unisci PDF</a></li>
+              <li><a href="split-pdf.html">Dividi PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimi PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Risorse</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Come funziona</a></li>
+              <li><a href="about.html#faq">Domande frequenti</a></li>
+              <li><a href="privacy.html#file-handling">Gestione dei file</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Note legali</h2>
+            <ul>
+              <li><a href="privacy.html">Informativa sulla privacy</a></li>
+              <li><a href="terms.html">Termini d'uso</a></li>
+              <li><a href="privacy.html#cookies">Cookie</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Azienda</h2>
+            <ul>
+              <li><a href="about.html">Informazioni</a></li>
+              <li><a href="about.html#promise">La nostra promessa</a></li>
+              <li><a href="contact.html">Contatti</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Strumenti gratuiti per i documenti di ogni giorno.</p>
+        <p>Pensato per funzionare offline nel browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/pdf-lib.min.js"></script>
+  <script src="../vendor/pdf.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/redact-pdf.js"></script>
+</body>
+</html>

@@ -9,6 +9,12 @@
   <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/es/split-pdf.html">
   <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/split-pdf.html">
   <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/split-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/split-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/split-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/split-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/split-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/split-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/split-pdf.html">
   <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/split-pdf.html">
   <meta property="og:type" content="sitio web">
   <meta property="og:site_name" content="MyPDFToolBox">
@@ -87,7 +93,7 @@
             </svg>
           </span>
           <span class="dropzone-title">Arrastra y suelta un PDF aquí</span>
-          <span class="dropzone-sub">o <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-sub">o <span class="dropzone-link">elige un archivo</span></span>
           <span class="dropzone-meta" id="dropzone-hint">Un PDF cada vez. No se sube nada: las páginas se previsualizan localmente.</span>
           <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
         </label>
@@ -120,11 +126,11 @@
               <legend class="sr-only">Modo de división</legend>
               <div class="segmented">
                 <label>
-                  <input type="radio" name="split-mode" value="extraer" checked>
+                  <input type="radio" name="split-mode" value="extract" checked>
                   <span>Extraer páginas</span>
                 </label>
                 <label>
-                  <input type="radio" name="split-mode" value="cada uno">
+                  <input type="radio" name="split-mode" value="each">
                   <span>Dividir todas las páginas</span>
                 </label>
               </div>
@@ -172,7 +178,7 @@
               <h2 id="result-title">Tus páginas están listas</h2>
               <p id="result-meta"></p>
             </div>
-            <a class="btn btn-primary" id="download-btn" href="#" download="paginas-extraidas.pdf" hidden>Descargar PDF</a>
+            <a class="btn btn-primary" id="download-btn" href="#" download="extracted-pages.pdf" hidden>Descargar PDF</a>
             <button class="btn btn-primary" id="download-all-btn" type="button" hidden>Descargar todo</button>
             <button class="btn btn-ghost" id="reset-btn" type="button">Empezar de nuevo</button>
           </div>

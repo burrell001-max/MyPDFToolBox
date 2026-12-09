@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-lang-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word en PDF gratuitement — MyPDFToolBox</title>
+  <meta name="description" content="Convertissez un fichier .docx en PDF dans votre navigateur. Le document est lu et mis en page sur place, rien n'est donc envoyé.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/fr/word-to-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/MyPDFToolBox/word-to-pdf.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/MyPDFToolBox/es/word-to-pdf.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/MyPDFToolBox/fr/word-to-pdf.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/MyPDFToolBox/de/word-to-pdf.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/MyPDFToolBox/pt/word-to-pdf.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/MyPDFToolBox/it/word-to-pdf.html">
+  <link rel="alternate" hreflang="ru" href="https://burrell001-max.github.io/MyPDFToolBox/ru/word-to-pdf.html">
+  <link rel="alternate" hreflang="id" href="https://burrell001-max.github.io/MyPDFToolBox/id/word-to-pdf.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/MyPDFToolBox/word-to-pdf.html">
+  <meta property="og:type" content="site web">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Word en PDF gratuitement — MyPDFToolBox">
+  <meta property="og:description" content="Transformez un .docx en PDF sans l’envoyer : la mise en forme Word est lue dans le navigateur et imprimée en PDF.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/fr/word-to-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word en PDF gratuitement — MyPDFToolBox">
+  <meta name="twitter:description" content="Transformez un .docx en PDF sans l’envoyer : la mise en forme Word est lue dans le navigateur et imprimée en PDF.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link href="../vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-cat="convert">
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Accueil MyPDFToolBox">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Fusionner PDF</a></li>
+          <li><a href="split-pdf.html">Diviser le PDF</a></li>
+          <li><a href="compress-pdf.html">Comprimer PDF</a></li>
+          <li><a href="index.html#tools">Tous les outils PDF</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer au mode sombre" title="Passer au mode sombre">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Convertir · Gratuit</span>
+        <h1>Word en PDF</h1>
+        <p style="margin:0.35rem 0 0.7rem"><span class="badge badge--basic">Basique</span></p>
+        <p class="page-sub">Idéal pour les documents simples. Les mises en page complexes, les polices personnalisées et les images flottantes peuvent se déplacer ; les fichiers .doc doivent d'abord être enregistrés en .docx.</p>
+      </div>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 2.8h7.2L18.6 8v13.2H6z"></path>
+              <path d="M13 2.9V8.2h5.2"></path>
+              <path d="M8.8 12.2h6.4M8.8 15.8h4.4"></path>
+            </svg>
+          </span>
+          <span class="dropzone-title">Déposez un .docx ici</span>
+          <span class="dropzone-sub">ou <span class="dropzone-link">choisir un fichier</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">Un document Word à la fois. Rien n'est envoyé : le fichier est converti sur votre appareil.</span>
+          <input class="sr-only" id="file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Votre document</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">Aucun fichier</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">DOCX</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Retirer ce document">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">Aucun document chargé. Ajoutez un .docx ci-dessus pour voir sa mise en page.</p>
+
+          <div id="tool-controls" hidden>
+            <div class="section-head">
+              <h3>Aperçu</h3>
+              <p class="pages-status" id="pages-status" aria-live="polite">En attente d’un fichier…</p>
+            </div>
+            <div class="doc-preview" id="doc-preview"></div>
+            <p class="field-hint">L’aperçu est ce qui est imprimé en PDF. Les titres et les paragraphes survivent en général ; les colonnes, les zones de texte et les polices exactes souvent pas.</p>
+          </div>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Convertir en PDF</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Effacer</button>
+            <p class="hint">La lecture et l'impression se font dans cet onglet ; le fichier ne quitte jamais votre appareil.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Préparation…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Votre PDF est prêt</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="document.pdf" hidden>Télécharger le PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Recommencer</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">À propos de l'outil Word vers PDF</h2>
+        <p class="tool-intro">Word en PDF transforme un document .docx en PDF que vous pouvez envoyer à quiconque. Le fichier est lu dans votre navigateur, mis en page dans un aperçu, puis imprimé en PDF page par page. Rien n’est installé et rien n’est envoyé.</p>
+        <p>Les titres, paragraphes, listes à puces et numérotées, tableaux et images sont conservés, car l'aperçu les montre comme le ferait une page web. Lisez l'aperçu avant de convertir : c'est ce qui sera imprimé.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>Comment l'utiliser</h3>
+            <ol class="info-steps">
+              <li>Choisissez un fichier .docx. Un ancien fichier .doc est refusé : ouvrez-le dans Word, utilisez Enregistrer sous et choisissez .docx.</li>
+              <li>Parcourez l'aperçu. Ce qui manque ici manquera dans le PDF.</li>
+              <li>Cliquez sur Convertir en PDF et attendez le lien de téléchargement.</li>
+              <li>Enregistrez le PDF et vérifiez la dernière page, où les changements de mise en page se voient le plus.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Pourquoi utiliser cet outil</h3>
+            <p>Un PDF garde sa forme quand il voyage. Le même .docx peut s'afficher autrement sur un autre ordinateur, dans une autre version de Word ou avec une police que le lecteur ne possède pas. Un PDF ne dépend pas de ce que le lecteur a installé.</p>
+            <p>Cela convient aux factures, aux lettres, aux formulaires et aux courts rapports qui doivent arriver sous forme de document figé. Tout se fait à partir du fichier : aucun compte à créer et aucune attente d’un e-mail.</p>
+          </div>
+        </div>
+
+        <h3>Questions fréquentes</h3>
+        <div class="faq">
+          <details>
+            <summary>Puis-je sélectionner le texte du PDF final ?</summary>
+            <p>Non. Chaque page est imprimée comme une image, de la même façon qu'un navigateur imprime une page. Le résultat est fidèle et non modifiable, ce qui est en général ce que l'on veut d'un document final.</p>
+          </details>
+          <details>
+            <summary>Pourquoi mon fichier .doc a-t-il été refusé ?</summary>
+            <p>L’outil ne lit que le format .docx récent. Ouvrez le fichier dans Word, choisissez Enregistrer sous, sélectionnez Document Word (.docx) et réessayez. Le message de la page le signale quand cela arrive.</p>
+          </details>
+          <details>
+            <summary>Qu’est-ce qui peut aller de travers dans la mise en page ?</summary>
+            <p>Les zones de texte, les colonnes de newsletter, les en-têtes et les polices exactes ne survivent souvent pas, car l’aperçu est une page web et non Word. Les documents simples avec titres, listes et tableaux passent bien.</p>
+          </details>
+          <details>
+            <summary>Combien de pages peut-il accepter ?</summary>
+            <p>Autant que le navigateur peut en contenir. Un fichier de plus de 25 Mo affiche un avertissement et un fichier de plus de 100 Mo est refusé. Un document très long se traite plus facilement par chapitres.</p>
+          </details>
+          <details>
+            <summary>Le .docx est-il envoyé quelque part ?</summary>
+            <p>Non. Le fichier est lu dans votre onglet et le PDF y est aussi créé. Si vous coupez le réseau après le chargement de la page, l'outil fonctionne toujours.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>Le .docx reste dans cet onglet du navigateur du début à la fin. Aucune étape serveur, donc aucune copie de votre document n’est faite ni stockée. Les gros fichiers sont limités à ce que l’onglet peut gérer : un avertissement au-delà de 25 Mo, un refus au-delà de 100 Mo.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Accueil MyPDFToolBox">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>De petits outils PDF précis qui fonctionnent entièrement dans votre navigateur. Aucun envoi, aucun compte, aucun filigrane.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pied de page">
+          <div class="footer-col">
+            <h2>Produit</h2>
+            <ul>
+              <li><a href="index.html#tools">Tous les outils PDF</a></li>
+              <li><a href="merge-pdf.html">Fusionner PDF</a></li>
+              <li><a href="split-pdf.html">Diviser le PDF</a></li>
+              <li><a href="compress-pdf.html">Comprimer PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Ressources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">Comment ça marche</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">Traitement des fichiers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Mentions légales</h2>
+            <ul>
+              <li><a href="privacy.html">Politique de confidentialité</a></li>
+              <li><a href="terms.html">Conditions d’utilisation</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Société</h2>
+            <ul>
+              <li><a href="about.html">À propos</a></li>
+              <li><a href="about.html#promise">Notre promesse</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Des outils gratuits pour vos documents du quotidien.</p>
+        <p>Conçu pour fonctionner hors ligne dans votre navigateur.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/mammoth.browser.min.js"></script>
+  <script src="../vendor/html2pdf.bundle.min.js"></script>
+  <script src="../js/pdf-tools-common.js"></script>
+  <script src="../js/i18n-runtime.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/word-to-pdf.js"></script>
+</body>
+</html>
