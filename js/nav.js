@@ -179,11 +179,9 @@
       {
         title: "Optimize",
         items: [
-          { title: "Compress PDF", icon: "compress", href: "compress-pdf.html" }
-          /* Not built yet. To restore, uncomment these lines (keep the comma):
-          , { title: "Repair PDF", icon: "repair", soon: true }
-          , { title: "OCR PDF", icon: "scan", soon: true }
-          */
+          { title: "Compress PDF", icon: "compress", href: "compress-pdf.html" },
+          { title: "Repair PDF", icon: "repair", href: "repair-pdf.html" },
+          { title: "OCR PDF", icon: "scan", href: "ocr-pdf.html" }
         ]
       },
       {
@@ -201,10 +199,8 @@
         items: [
           { title: "Protect PDF", icon: "shield", href: "protect-pdf.html" },
           { title: "Unlock PDF", icon: "unlock", href: "unlock-pdf.html" },
-          { title: "Sign PDF", icon: "signature", href: "sign-pdf.html" }
-          /* Redact PDF is next. To show it, uncomment this line (keep the comma):
-          , { title: "Redact PDF", icon: "redact", soon: true }
-          */
+          { title: "Sign PDF", icon: "signature", href: "sign-pdf.html" },
+          { title: "Redact PDF", icon: "redact", href: "redact-pdf.html" }
         ]
       }
     ]

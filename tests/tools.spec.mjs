@@ -50,7 +50,10 @@ const TOOLS = [
   { page: "sign-pdf.html", heading: "Sign PDF", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "tools"] },
   { page: "edit-pdf.html", heading: "Edit PDF", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "tools"] },
   { page: "protect-pdf.html", heading: "Protect PDF", primary: "#apply-btn", engines: ["pdfjs", "qpdf"] },
-  { page: "unlock-pdf.html", heading: "Unlock PDF files", primary: "#apply-btn", engines: ["pdfjs", "qpdf"] }
+  { page: "unlock-pdf.html", heading: "Unlock PDF files", primary: "#apply-btn", engines: ["pdfjs", "qpdf"] },
+  { page: "redact-pdf.html", heading: "Redact PDF", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "tools"] },
+  { page: "ocr-pdf.html", heading: "OCR PDF", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "tesseract", "tools"] },
+  { page: "repair-pdf.html", heading: "Repair PDF files Basic", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "qpdf", "tools"] }
 ];
 
 for (const tool of TOOLS) {

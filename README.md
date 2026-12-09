@@ -28,9 +28,18 @@ Built for GitHub Pages: plain HTML, one stylesheet, and small vanilla-JS files.
 | Excel to PDF | `excel-to-pdf.html` | One printed table per sheet, from .xlsx or .csv |
 | PDF to Word | `pdf-to-word.html` | Text layer to an editable .docx, with guessed headings |
 | HTML to PDF | `html-to-pdf.html` | Paste markup, preview it, save the rendered page as PDF |
+| Sign PDF | `sign-pdf.html` | Draw, type or upload a signature, drag it onto any page |
+| Edit PDF | `edit-pdf.html` | Text, pictures, boxes, highlights and pen strokes, moved and resized before saving |
+| Protect PDF | `protect-pdf.html` | AES-256 open password, written by qpdf in WebAssembly |
+| Unlock PDF | `unlock-pdf.html` | Remove a password you know; a wrong one gets a clear message |
+| Redact PDF | `redact-pdf.html` | Boxes burned into a page image, so the covered text is gone |
+| OCR PDF | `ocr-pdf.html` | Invisible text layer from Tesseract, six languages, cancel button |
+| Repair PDF | `repair-pdf.html` | Rewrite the index, then redraw pages if the file still will not open |
 
-All sixteen tools on the home page work and are clickable; no card is marked
-*Coming soon*. Compress PDF is deliberately candid in its UI: it redraws each page as a
+All twenty-three tools on the home page work and are clickable; no card is marked
+*Coming soon*. Sign PDF says on the page that its signature is visual, not a
+certified digital signature. Protect, Unlock and Repair download a 1.3 MB qpdf
+WebAssembly build the first time they run. Compress PDF is deliberately candid in its UI: it redraws each page as a
 JPEG (so text stops being selectable) and skips the download when the result would be
 bigger than the original. PDF to JPG packs its JPEGs into a ZIP with **JSZip** from
 `vendor/`, storing the entries instead of deflating them (they are already JPEG).
@@ -175,7 +184,7 @@ but page previews are more reliable over HTTP — and it is closer to GitHub Pag
 `tests/` holds a Playwright suite that runs everything in Chromium, Firefox and
 WebKit, in three parts:
 
-- **`flows-a.spec.mjs`, `flows-b.spec.mjs`, `flows-c.spec.mjs`** run all sixteen
+- **`flows-a.spec.mjs`, `flows-b.spec.mjs`, `flows-c.spec.mjs`** run all twenty-three
   tools with a committed sample file: upload it, set the options, click the tool's
   own button, then read the produced bytes back out of the browser and check them.
   PDFs are parsed with pdf-lib (page count, page boxes, rotation), JPEGs are
@@ -184,7 +193,7 @@ WebKit, in three parts:
   the site's pdf.js build, so the text of each page shows the real result: the
   order after organize and delete, and the watermark and page numbers on every
   page.
-- **`tools.spec.mjs`** opens all sixteen tool pages and checks each one
+- **`tools.spec.mjs`** opens all twenty-three tool pages and checks each one
   initialises: the page answers 200, its heading renders, the shared nav ran,
   every PDF/conversion engine that page needs has parsed with its worker
   configured, and pressing Enter on the dropzone opens the file picker — which is

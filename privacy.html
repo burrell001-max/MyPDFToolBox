@@ -89,6 +89,7 @@
 
         <h2>Hosting</h2>
         <p>The site is served as static files by a hosting provider. Like any web server, that provider may keep standard access logs — IP address, requested page, time and user agent — for security and reliability. Those logs do not include document contents, because documents are never sent to the server.</p>
+        <p>The OCR PDF tool follows the same rule. The reading engine and the language files (between 0.6 MB and 2 MB for each language) are stored here, next to the other scripts, so the first run of the tool downloads them from this site and the browser keeps them for next time. No language file and no page of your document is sent anywhere.</p>
         <p>The web font is served by this site as well: the Inter files live in this repository, next to the converter scripts, so loading a page sends no request to any other domain. Everything the site loads — pages, styles, scripts, the converter libraries and the font files — comes from this site's own host.</p>
 
         <h2>Advertising</h2>

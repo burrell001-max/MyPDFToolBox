@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair PDF Files Free — MyPDFToolBox</title>
+  <meta name="description" content="Try to repair a damaged PDF in your browser. The file is rewritten, then rebuilt page by page if it still will not open. Nothing is uploaded.">
+  <meta name="theme-color" content="#f6f6fb">
+  <link rel="canonical" href="https://burrell001-max.github.io/MyPDFToolBox/repair-pdf.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Repair PDF Files Free — MyPDFToolBox">
+  <meta property="og:description" content="Rebuild the structure of a damaged PDF, or redraw its pages as a fallback. Free, no sign-up, and the file never leaves your device.">
+  <meta property="og:url" content="https://burrell001-max.github.io/MyPDFToolBox/repair-pdf.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Repair PDF Files Free — MyPDFToolBox">
+  <meta name="twitter:description" content="Rebuild the structure of a damaged PDF, or redraw its pages as a fallback. Free, no sign-up, and the file never leaves your device.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="index.html#tools">All PDF Tools</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="merge-main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Optimise · Free</span>
+        <h1>Repair PDF files <span class="badge-basic">Basic</span></h1>
+        <p class="page-sub">A file that will not open, or opens with blank pages, often has a damaged index rather than damaged content. This tool rewrites that structure, and if the file still refuses to open it draws each page again into a fresh document.</p>
+      </div>
+
+      <p class="notice notice-info">
+        <strong>What a repair can and cannot do.</strong> The first attempt rebuilds the file's internal index and keeps the original pages, text and images. If that fails, the second attempt redraws every page as a picture, so the pages look the same but their text can no longer be selected or searched. Severely damaged files — cut off halfway, or filled with broken objects — may not come back at all. In that case nothing is offered for download.
+      </p>
+
+      <div class="tool-shell">
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <span class="dropzone-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <g transform="rotate(-45 12 12)">
+                <rect x="8.4" y="2.6" width="7.2" height="18.8" rx="3.6"></rect>
+                <path d="M12 8v8"></path>
+              </g>
+            </svg>
+          </span>
+          <span class="dropzone-title">Drag &amp; drop a damaged PDF here</span>
+          <span class="dropzone-sub">or <span class="dropzone-link">browse your device</span></span>
+          <span class="dropzone-meta" id="dropzone-hint">One PDF at a time. The file is read on your device and disappears when you close the tab.</span>
+          <input class="sr-only" id="file-input" type="file" accept="application/pdf,.pdf" tabindex="-1" aria-describedby="dropzone-hint">
+        </label>
+
+        <section class="file-panel" aria-labelledby="doc-title">
+          <div class="file-panel-head">
+            <h2 id="doc-title">Your document</h2>
+            <p class="file-summary" id="file-summary" aria-live="polite">No file yet</p>
+          </div>
+
+          <div class="file-item" id="doc-row" hidden>
+            <span class="file-index" aria-hidden="true">PDF</span>
+            <span class="file-meta">
+              <span class="file-name" id="doc-name"></span>
+              <span class="file-size" id="doc-meta"></span>
+            </span>
+            <span class="file-actions">
+              <button class="icon-btn is-danger" id="remove-btn" type="button" aria-label="Remove this document">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+
+          <p class="list-empty" id="doc-empty">No document loaded yet. Add the PDF that will not open.</p>
+
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="apply-btn" type="button" disabled>Repair PDF</button>
+            <button class="btn btn-ghost" id="clear-btn" type="button" disabled>Clear</button>
+            <p class="hint">The repair runs twice at most: first a rebuild of the file structure, then a page-by-page redraw.</p>
+          </div>
+
+          <p class="notice notice-error" id="tool-error" role="alert" hidden></p>
+
+          <div class="progress" id="progress-wrap" hidden>
+            <div class="progress-head">
+              <span id="progress-label" aria-live="polite">Reading the file…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <span class="result-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4.8 12.6 4.6 4.6 9.8-10"></path>
+              </svg>
+            </span>
+            <div class="result-text">
+              <h2 id="result-title">Your repaired PDF is ready</h2>
+              <p id="result-meta"></p>
+            </div>
+            <a class="btn btn-primary" id="download-btn" href="#" download="repaired.pdf" hidden>Download PDF</a>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Start over</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="tool-info" aria-labelledby="info-title">
+        <h2 id="info-title">About the Repair PDF tool</h2>
+        <p class="tool-intro">A PDF keeps its pages in a list and its order in a small index at the end of the file. If that index is damaged — after a failed download or a bad disk — the reader shows an error even when every page is still there. This tool rebuilds the index, not the pages.</p>
+        <p>When that is not enough, it draws each page in this browser and writes the pictures into a new document.</p>
+
+        <div class="info-columns">
+          <div>
+            <h3>How to use it</h3>
+            <ol class="info-steps">
+              <li>Drop the file that will not open on the box, or press it and choose the file.</li>
+              <li>Check the name and size, then press Repair PDF.</li>
+              <li>Wait while the file is rewritten; long documents take a few seconds more.</li>
+              <li>Read the result line: it says whether the pages were kept as they were or redrawn as pictures.</li>
+              <li>Download the repaired copy and open it in your usual reader.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Why use this tool</h3>
+            <p>Old invoices, scans sent by email and files copied off a failing drive all arrive with the same message: the file is damaged. Losing them is rarely an option, and the original pages are often perfectly intact.</p>
+            <p>Because the work stays in the tab, a private document does not have to be handed to an online service to be recovered.</p>
+          </div>
+        </div>
+
+        <h3>Questions people ask</h3>
+        <div class="faq">
+          <details>
+            <summary>Will this always work?</summary>
+            <p>No. The tool rebuilds the file's index, and as a last resort redraws the pages it can still read. Damage inside a page — a broken image, a missing font — cannot be invented again. The tool says so instead of handing you a broken file.</p>
+          </details>
+          <details>
+            <summary>Does a repaired file keep its text?</summary>
+            <p>Usually yes, because the first attempt copies the original pages. When the pages had to be redrawn as pictures, the text is part of the image and can no longer be selected, copied or searched. The result line always says which of the two happened.</p>
+          </details>
+          <details>
+            <summary>The file asks for a password. Is that damage?</summary>
+            <p>No. A password-protected file is locked, not broken. Use the Unlock PDF tool with the password you already have, then try a repair only if the unlocked copy still misbehaves.</p>
+          </details>
+          <details>
+            <summary>Do I lose the original file?</summary>
+            <p>Never. The tool only reads the file you choose and writes a new one. The copy on your disk stays exactly as it was, so you can compare both before deciding which to keep.</p>
+          </details>
+          <details>
+            <summary>What is the size limit?</summary>
+            <p>A file over 100 MB is refused before it is opened. Files over 25 MB are accepted with a warning, and the redraw step can take a while on a slow device.</p>
+          </details>
+        </div>
+
+        <div class="privacy-note">
+          <p>The repair runs inside this browser tab. The file is read from your device, rebuilt in memory and offered back as a download; no part of it is sent anywhere. Nothing is stored, and closing the tab clears the work.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Small, focused PDF tools that run entirely in your browser. No uploads, no accounts, no watermarks.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Footer">
+          <div class="footer-col">
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#tools">All PDF tools</a></li>
+              <li><a href="merge-pdf.html">Merge PDF</a></li>
+              <li><a href="split-pdf.html">Split PDF</a></li>
+              <li><a href="compress-pdf.html">Compress PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">How it works</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">File handling</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of use</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="about.html#promise">Our promise</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Free tools for everyday documents.</p>
+        <p>Made to run offline in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/qpdf/qpdf.js"></script>
+  <script src="js/pdf-tools-common.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/repair-pdf.js"></script>
+</body>
+</html>

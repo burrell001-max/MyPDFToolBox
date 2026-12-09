@@ -22,6 +22,11 @@ the version in this table and in `README.md`.
 | `jspdf.umd.min.js` | [jspdf](https://www.npmjs.com/package/jspdf) | 2.5.1 | `dist/jspdf.umd.min.js` | MIT |
 | `jspdf.plugin.autotable.min.js` | [jspdf-autotable](https://www.npmjs.com/package/jspdf-autotable) | 3.8.2 | `dist/jspdf.plugin.autotable.min.js` | MIT |
 | `docx.umd.js` | [docx](https://www.npmjs.com/package/docx) | 8.5.0 | `build/index.umd.js` | MIT |
+| `qpdf/qpdf.js`, `qpdf/qpdf.wasm` | [@jspawn/qpdf-wasm](https://www.npmjs.com/package/@jspawn/qpdf-wasm) | 0.0.2 | package root | Apache-2.0 |
+| `tesseract/tesseract.min.js` | [tesseract.js](https://www.npmjs.com/package/tesseract.js) | 5.1.1 | `dist/tesseract.min.js` | Apache-2.0 |
+| `tesseract/worker.min.js` | [tesseract.js](https://www.npmjs.com/package/tesseract.js) | 5.1.1 | `dist/worker.min.js` | Apache-2.0 |
+| `tesseract/tesseract-core-*.wasm(.js)` | [tesseract.js-core](https://www.npmjs.com/package/tesseract.js-core) | 5.1.0 | package root | Apache-2.0 |
+| `tesseract/lang/*.traineddata.gz` | [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) | 4.0.0 | `tessdata.projectnaptha.com/4.0.0_fast` | Apache-2.0 |
 
 Licence texts for each package are in `vendor/licenses/`. `jsPDF-AutoTable` ships no
 separate licence file; its build carries the MIT notice in its banner.
