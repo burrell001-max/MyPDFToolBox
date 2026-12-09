@@ -393,6 +393,7 @@
   "Every page is saved as an image. Search, copy and text selection all stop working, because a picture has no text inside it. If you need searchable text, run the redacted file through OCR PDF to add a fresh text layer over the visible words.": "Jede Seite wird als Bild gespeichert. Suche, Kopieren und Markieren von Text funktionieren nicht mehr, weil ein Bild keinen Text enthält. Wenn Sie durchsuchbaren Text brauchen, schicken Sie die geschwärzte Datei durch „PDF-OCR“, um eine neue Textebene über den sichtbaren Worten zu erhalten.",
   "Every page is stored as a separate picture at 150 DPI, and pictures take more room than the compressed pages inside a PDF. A long, scan-heavy file makes a large deck.": "Jede Seite wird als eigenes Bild mit 150 DPI gespeichert, und Bilder brauchen mehr Platz als die komprimierten Seiten in einem PDF. Eine lange, scanlastige Datei ergibt eine große Präsentation.",
   "Every sheet in the file is included, one page each. To get a single sheet, copy it into a new workbook and convert that file instead.": "Jedes Blatt der Datei ist enthalten, eines pro Seite. Für ein einzelnes Blatt kopieren Sie es in eine neue Arbeitsmappe und wandeln diese Datei um.",
+  "Every tool below runs in your browser. Your file never leaves your device.": "Alle Werkzeuge unten laufen in Ihrem Browser. Ihre Datei verlässt Ihr Gerät nie.",
   "Every tool here is built around one rule: the file stays on your device. There is no upload step, no processing queue and no copy of your PDF on a server, because this site has no server that could hold one.": "Jedes Werkzeug hier folgt einer Regel: Die Datei bleibt auf Ihrem Gerät. Es gibt keinen Upload-Schritt, keine Warteschlange und keine Kopie Ihres PDFs auf einem Server, weil diese Website keinen Server hat, der eine halten könnte.",
   "Every tool is free to use and adds nothing to your document. The pages load a small number of fixed files from this site, so the tools keep working without extra services in the middle.": "Jedes Werkzeug ist kostenlos und fügt Ihrem Dokument nichts hinzu. Die Seiten laden eine kleine Zahl fester Dateien von dieser Website, damit die Werkzeuge ohne weitere Dienste dazwischen funktionieren.",
   "Every tool listed on the home page works today. If one does not do what you need, say so — feedback about the workflow behind it is what decides what gets built or improved next.": "Jedes auf der Startseite aufgeführte Werkzeug funktioniert heute. Wenn eines nicht das tut, was Sie brauchen, sagen Sie es — Rückmeldungen zum Ablauf dahinter entscheiden, was als Nächstes gebaut oder verbessert wird.",
@@ -422,6 +423,7 @@
   "For the full picture, read the": "Den vollständigen Überblick finden Sie in der",
   "Found a bug, or a PDF that will not merge? Write to": "Fehler gefunden oder ein PDF, das sich nicht zusammenfügen lässt? Schreiben Sie an",
   "Free means free.": "Kostenlos heißt kostenlos.",
+  "Free, with no signup": "Kostenlos, ohne Anmeldung",
   "Free, with no watermark": "Kostenlos, ohne Wasserzeichen",
   "French": "Französisch",
   "Gather photos and screenshots into one PDF, in the order you choose, without uploading anything.": "Sammeln Sie Fotos und Screenshots in einem PDF, in der Reihenfolge, die Sie wählen, ohne etwas hochzuladen.",
@@ -519,6 +521,7 @@
   "Look through the page pictures and click each page you want to remove. Click it again to keep it.": "Sehen Sie die Seitenbilder durch und klicken Sie jede Seite an, die entfallen soll. Ein weiterer Klick behält sie.",
   "Looking at the file…": "Die Datei wird angesehen…",
   "Lower settings make smaller files and softer images. Everything is encoded on your device.": "Niedrigere Einstellungen ergeben kleinere Dateien und weichere Bilder. Alles wird auf Ihrem Gerät kodiert.",
+  "Made to run in your browser.": "Gebaut, um in Ihrem Browser zu laufen.",
   "Main": "Hauptbereich",
   "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.": "Machen Sie ein schweres PDF leichter versendbar. Die Seiten werden in einer kleineren Größe und Qualität Ihrer Wahl neu gezeichnet, und einen Download gibt es nur, wenn das Ergebnis wirklich kleiner ist.",
   "Make a scan searchable: add an invisible text layer with a language of your choice.": "Machen Sie einen Scan durchsuchbar: Fügen Sie eine unsichtbare Textebene in einer Sprache Ihrer Wahl hinzu.",
@@ -708,6 +711,7 @@
   "Pictures must be a PNG or a JPEG file.": "Bilder müssen eine PNG- oder JPEG-Datei sein.",
   "Placed signature": "Gesetzte Unterschrift",
   "Please do not attach the document": "Bitte hängen Sie das Dokument nicht an",
+  "Popular tools": "Beliebte Werkzeuge",
   "Portuguese": "Portugiesisch",
   "Position": "Position",
   "PowerPoint to PDF": "PowerPoint zu PDF",
@@ -1300,7 +1304,5 @@
   "Your trimmed PDF is ready": "Ihr zugeschnittenes PDF ist fertig",
   "Your unlocked PDF is ready": "Ihr entsperrtes PDF ist fertig",
   "Your watermarked PDF is ready": "Ihr PDF mit Wasserzeichen ist fertig",
-  "Your Word document is ready": "Ihr Word-Dokument ist fertig",
-  "Made to run in your browser.": "Gebaut, um in Ihrem Browser zu laufen.",
-  "Free, with no signup": "Kostenlos, ohne Anmeldung"
+  "Your Word document is ready": "Ihr Word-Dokument ist fertig"
 }

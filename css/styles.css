@@ -473,33 +473,6 @@ a.dd-item:focus-visible {
   color: var(--accent-text);
 }
 
-.soon-badge {
-  flex-shrink: 0;
-  padding: 0.12rem 0.38rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--ink-muted);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.dd-item.is-soon {
-  color: var(--ink-muted);
-  cursor: default;
-}
-
-.dd-item.is-soon .dd-icon {
-  background: var(--surface-2);
-  color: var(--ink-muted);
-}
-
-.dd-item.is-soon .dd-label {
-  color: var(--ink-muted);
-}
-
 /* ---------- Hero ---------- */
 .hero {
   padding: 4.5rem 0 0.5rem;
@@ -710,20 +683,6 @@ html[data-theme="dark"] .card-icon {
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.02em;
-}
-
-.tool-card.is-soon {
-  background: color-mix(in srgb, var(--surface) 88%, var(--bg));
-  cursor: default;
-}
-
-.tool-card.is-soon .card-icon {
-  opacity: 0.9;
-}
-
-.tool-card.is-soon:target {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  box-shadow: var(--ring);
 }
 
 .grid-empty {

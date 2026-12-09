@@ -393,6 +393,7 @@
   "Every page is saved as an image. Search, copy and text selection all stop working, because a picture has no text inside it. If you need searchable text, run the redacted file through OCR PDF to add a fresh text layer over the visible words.": "Каждая страница сохраняется как изображение. Поиск, копирование и выделение текста перестают работать, потому что в картинке нет текста. Если нужен искомый текст, пропустите замазанный файл через «OCR PDF», чтобы добавить новый текстовый слой поверх видимых слов.",
   "Every page is stored as a separate picture at 150 DPI, and pictures take more room than the compressed pages inside a PDF. A long, scan-heavy file makes a large deck.": "Каждая страница хранится отдельной картинкой при 150 DPI, а картинки занимают больше места, чем сжатые страницы внутри PDF. Длинный файл из сканов даёт тяжёлую презентацию.",
   "Every sheet in the file is included, one page each. To get a single sheet, copy it into a new workbook and convert that file instead.": "В файл попадает каждый лист, по странице на лист. Чтобы получить один лист, скопируйте его в новую книгу и преобразуйте этот файл.",
+  "Every tool below runs in your browser. Your file never leaves your device.": "Все инструменты ниже работают в вашем браузере. Ваш файл никогда не покидает ваше устройство.",
   "Every tool here is built around one rule: the file stays on your device. There is no upload step, no processing queue and no copy of your PDF on a server, because this site has no server that could hold one.": "Все инструменты здесь построены вокруг одного правила: файл остаётся на вашем устройстве. Нет шага загрузки, нет очереди обработки и нет копии вашего PDF на сервере, потому что на этом сайте нет сервера, способного её хранить.",
   "Every tool is free to use and adds nothing to your document. The pages load a small number of fixed files from this site, so the tools keep working without extra services in the middle.": "Все инструменты бесплатны и ничего не добавляют в ваш документ. Страницы загружают несколько постоянных файлов с этого сайта, поэтому инструменты работают без лишних служб посередине.",
   "Every tool listed on the home page works today. If one does not do what you need, say so — feedback about the workflow behind it is what decides what gets built or improved next.": "Каждый инструмент с главной страницы работает уже сейчас. Если чего-то не хватает, напишите: отзывы о самой работе с файлом решают, что делать или улучшать дальше.",
@@ -422,6 +423,7 @@
   "For the full picture, read the": "Чтобы увидеть всю картину, прочитайте",
   "Found a bug, or a PDF that will not merge? Write to": "Нашли ошибку или PDF, который не объединяется? Напишите на",
   "Free means free.": "Бесплатно значит бесплатно.",
+  "Free, with no signup": "Бесплатно, без регистрации",
   "Free, with no watermark": "Бесплатно, без водяного знака",
   "French": "Français",
   "Gather photos and screenshots into one PDF, in the order you choose, without uploading anything.": "Соберите фото и снимки экрана в один PDF в выбранном порядке, ничего не загружая.",
@@ -519,6 +521,7 @@
   "Look through the page pictures and click each page you want to remove. Click it again to keep it.": "Просмотрите изображения страниц и нажмите на те, которые нужно удалить. Нажмите ещё раз, чтобы оставить страницу.",
   "Looking at the file…": "Смотрим файл…",
   "Lower settings make smaller files and softer images. Everything is encoded on your device.": "Ниже настройки — меньше файл и мягче изображения. Всё кодируется на вашем устройстве.",
+  "Made to run in your browser.": "Сделано для работы в вашем браузере.",
   "Main": "Основное",
   "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.": "Сделайте тяжёлый PDF удобнее для отправки. Страницы перерисовываются в выбранном вами размере и качестве, а скачивание появляется только если файл действительно стал меньше.",
   "Make a scan searchable: add an invisible text layer with a language of your choice.": "Сделайте скан доступным для поиска: добавьте невидимый текстовый слой на выбранном языке.",
@@ -708,6 +711,7 @@
   "Pictures must be a PNG or a JPEG file.": "Изображения должны быть в PNG или JPEG.",
   "Placed signature": "Поставленная подпись",
   "Please do not attach the document": "Пожалуйста, не прикрепляйте документ",
+  "Popular tools": "Популярные инструменты",
   "Portuguese": "Португальский",
   "Position": "Положение",
   "PowerPoint to PDF": "PowerPoint в PDF",
@@ -1300,7 +1304,5 @@
   "Your trimmed PDF is ready": "Обрезанный PDF готов",
   "Your unlocked PDF is ready": "PDF без пароля готов",
   "Your watermarked PDF is ready": "PDF с водяным знаком готов",
-  "Your Word document is ready": "Документ Word готов",
-  "Made to run in your browser.": "Сделано для работы в вашем браузере.",
-  "Free, with no signup": "Бесплатно, без регистрации"
+  "Your Word document is ready": "Документ Word готов"
 }

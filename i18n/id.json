@@ -393,6 +393,7 @@
   "Every page is saved as an image. Search, copy and text selection all stop working, because a picture has no text inside it. If you need searchable text, run the redacted file through OCR PDF to add a fresh text layer over the visible words.": "Setiap halaman disimpan sebagai gambar. Pencarian, penyalinan, dan pemilihan teks berhenti bekerja, karena gambar tidak berisi teks. Jika Anda perlu teks yang bisa dicari, proses berkas hasil sensor dengan OCR PDF untuk menambah lapisan teks baru di atas kata yang terlihat.",
   "Every page is stored as a separate picture at 150 DPI, and pictures take more room than the compressed pages inside a PDF. A long, scan-heavy file makes a large deck.": "Setiap halaman disimpan sebagai gambar terpisah pada 150 DPI, dan gambar memakan ruang lebih besar daripada halaman terkompresi di dalam PDF. Berkas panjang yang banyak hasil pindainya menghasilkan presentasi besar.",
   "Every sheet in the file is included, one page each. To get a single sheet, copy it into a new workbook and convert that file instead.": "Semua lembar dalam berkas disertakan, satu halaman untuk masing-masing. Untuk mendapatkan satu lembar saja, salin ke buku kerja baru lalu konversi berkas itu.",
+  "Every tool below runs in your browser. Your file never leaves your device.": "Semua alat di bawah ini berjalan di browser Anda. Berkas Anda tidak pernah meninggalkan perangkat Anda.",
   "Every tool here is built around one rule: the file stays on your device. There is no upload step, no processing queue and no copy of your PDF on a server, because this site has no server that could hold one.": "Semua alat di sini dibuat dengan satu aturan: berkas tetap di perangkat Anda. Tidak ada langkah unggah, tidak ada antrean pemrosesan, dan tidak ada salinan PDF Anda di server, karena situs ini tidak punya server yang bisa menampungnya.",
   "Every tool is free to use and adds nothing to your document. The pages load a small number of fixed files from this site, so the tools keep working without extra services in the middle.": "Semua alat gratis dipakai dan tidak menambahkan apa pun ke dokumen Anda. Halaman memuat sedikit berkas tetap dari situs ini, jadi alatnya tetap bekerja tanpa layanan tambahan di tengah.",
   "Every tool listed on the home page works today. If one does not do what you need, say so — feedback about the workflow behind it is what decides what gets built or improved next.": "Semua alat yang tercantum di beranda berfungsi hari ini. Jika ada yang tidak sesuai kebutuhan Anda, katakan — masukan tentang alur kerjanya yang menentukan apa yang dibuat atau diperbaiki berikutnya.",
@@ -422,6 +423,7 @@
   "For the full picture, read the": "Untuk gambaran lengkap, baca",
   "Found a bug, or a PDF that will not merge? Write to": "Menemukan bug, atau PDF yang tidak mau digabung? Tulis ke",
   "Free means free.": "Gratis berarti gratis.",
+  "Free, with no signup": "Gratis, tanpa pendaftaran",
   "Free, with no watermark": "Gratis, tanpa tanda air",
   "French": "Français",
   "Gather photos and screenshots into one PDF, in the order you choose, without uploading anything.": "Kumpulkan foto dan tangkapan layar menjadi satu PDF, sesuai urutan yang Anda pilih, tanpa mengunggah apa pun.",
@@ -519,6 +521,7 @@
   "Look through the page pictures and click each page you want to remove. Click it again to keep it.": "Telusuri gambar halamannya dan klik setiap halaman yang ingin dihapus. Klik lagi untuk mempertahankannya.",
   "Looking at the file…": "Memeriksa berkas…",
   "Lower settings make smaller files and softer images. Everything is encoded on your device.": "Pengaturan lebih rendah menghasilkan berkas lebih kecil dan gambar lebih lembut. Semuanya diproses di perangkat Anda.",
+  "Made to run in your browser.": "Dibuat untuk berjalan di peramban Anda.",
   "Main": "Utama",
   "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.": "Buat PDF yang berat lebih mudah dikirim. Halaman digambar ulang pada ukuran dan kualitas pilihan Anda, dan Anda hanya mendapat unduhan jika hasilnya memang lebih kecil.",
   "Make a scan searchable: add an invisible text layer with a language of your choice.": "Buat hasil pindai bisa dicari: tambahkan lapisan teks tak terlihat dengan bahasa pilihan Anda.",
@@ -708,6 +711,7 @@
   "Pictures must be a PNG or a JPEG file.": "Gambar harus berupa berkas PNG atau JPEG.",
   "Placed signature": "Tanda tangan terpasang",
   "Please do not attach the document": "Mohon jangan lampirkan dokumennya",
+  "Popular tools": "Alat populer",
   "Portuguese": "Português",
   "Position": "Posisi",
   "PowerPoint to PDF": "PowerPoint ke PDF",
@@ -1300,7 +1304,5 @@
   "Your trimmed PDF is ready": "PDF terpangkas Anda siap",
   "Your unlocked PDF is ready": "PDF terbuka kuncinya Anda siap",
   "Your watermarked PDF is ready": "PDF bertanda air Anda siap",
-  "Your Word document is ready": "Dokumen Word Anda siap",
-  "Made to run in your browser.": "Dibuat untuk berjalan di peramban Anda.",
-  "Free, with no signup": "Gratis, tanpa pendaftaran"
+  "Your Word document is ready": "Dokumen Word Anda siap"
 }

@@ -393,6 +393,7 @@
   "Every page is saved as an image. Search, copy and text selection all stop working, because a picture has no text inside it. If you need searchable text, run the redacted file through OCR PDF to add a fresh text layer over the visible words.": "Ogni pagina viene salvata come immagine. Ricerca, copia e selezione del testo smettono di funzionare, perché un'immagine non contiene testo. Se ti serve testo ricercabile, passa il file oscurato da OCR PDF per aggiungere un nuovo livello di testo sopra le parole visibili.",
   "Every page is stored as a separate picture at 150 DPI, and pictures take more room than the compressed pages inside a PDF. A long, scan-heavy file makes a large deck.": "Ogni pagina è salvata come immagine separata a 150 DPI, e le immagini occupano più spazio delle pagine compresse dentro un PDF. Un file lungo e ricco di scansioni produce una presentazione grande.",
   "Every sheet in the file is included, one page each. To get a single sheet, copy it into a new workbook and convert that file instead.": "Ogni foglio del file è incluso, una pagina ciascuno. Per ottenere un solo foglio, copialo in una nuova cartella di lavoro e converti quel file.",
+  "Every tool below runs in your browser. Your file never leaves your device.": "Tutti gli strumenti qui sotto funzionano nel tuo browser. Il tuo file non lascia mai il tuo dispositivo.",
   "Every tool here is built around one rule: the file stays on your device. There is no upload step, no processing queue and no copy of your PDF on a server, because this site has no server that could hold one.": "Ogni strumento qui è costruito intorno a una regola: il file resta sul tuo dispositivo. Non c'è una fase di caricamento, né una coda di elaborazione, né una copia del tuo PDF su un server, perché questo sito non ha un server che possa contenerne una.",
   "Every tool is free to use and adds nothing to your document. The pages load a small number of fixed files from this site, so the tools keep working without extra services in the middle.": "Ogni strumento è gratuito e non aggiunge nulla al tuo documento. Le pagine caricano un piccolo numero di file fissi da questo sito, così gli strumenti funzionano senza servizi aggiuntivi in mezzo.",
   "Every tool listed on the home page works today. If one does not do what you need, say so — feedback about the workflow behind it is what decides what gets built or improved next.": "Ogni strumento elencato nella home page funziona oggi. Se uno non fa ciò che ti serve, dillo: il riscontro sul flusso di lavoro che sta dietro decide cosa viene costruito o migliorato dopo.",
@@ -422,6 +423,7 @@
   "For the full picture, read the": "Per il quadro completo, leggi la",
   "Found a bug, or a PDF that will not merge? Write to": "Hai trovato un bug o un PDF che non si unisce? Scrivi a",
   "Free means free.": "Gratis significa gratis.",
+  "Free, with no signup": "Gratis, senza registrazione",
   "Free, with no watermark": "Gratis, senza filigrana",
   "French": "Français",
   "Gather photos and screenshots into one PDF, in the order you choose, without uploading anything.": "Raccogli foto e screenshot in un solo PDF, nell'ordine che scegli, senza caricare nulla.",
@@ -519,6 +521,7 @@
   "Look through the page pictures and click each page you want to remove. Click it again to keep it.": "Scorri le immagini delle pagine e fai clic su ogni pagina da rimuovere. Fai di nuovo clic per tenerla.",
   "Looking at the file…": "Esame del file…",
   "Lower settings make smaller files and softer images. Everything is encoded on your device.": "Impostazioni più basse danno file più piccoli e immagini più morbide. Tutto è codificato sul tuo dispositivo.",
+  "Made to run in your browser.": "Pensato per funzionare nel browser.",
   "Main": "Principale",
   "Make a heavy PDF easier to send. Pages are re-rendered at a smaller size and quality you choose, and you only get a download if the result is actually smaller.": "Rendi un PDF pesante più facile da inviare. Le pagine sono ridisegnate a una dimensione e una qualità che scegli tu, e il download arriva solo se il risultato è davvero più piccolo.",
   "Make a scan searchable: add an invisible text layer with a language of your choice.": "Rendi ricercabile una scansione: aggiungi un livello di testo invisibile nella lingua che scegli.",
@@ -708,6 +711,7 @@
   "Pictures must be a PNG or a JPEG file.": "Le immagini devono essere file PNG o JPEG.",
   "Placed signature": "Firma posizionata",
   "Please do not attach the document": "Ti chiediamo di non allegare il documento",
+  "Popular tools": "Strumenti popolari",
   "Portuguese": "Portoghese",
   "Position": "Posizione",
   "PowerPoint to PDF": "Da PowerPoint a PDF",
@@ -1300,7 +1304,5 @@
   "Your trimmed PDF is ready": "Il tuo PDF ritagliato è pronto",
   "Your unlocked PDF is ready": "Il tuo PDF sbloccato è pronto",
   "Your watermarked PDF is ready": "Il tuo PDF con filigrana è pronto",
-  "Your Word document is ready": "Il tuo documento Word è pronto",
-  "Made to run in your browser.": "Pensato per funzionare nel browser.",
-  "Free, with no signup": "Gratis, senza registrazione"
+  "Your Word document is ready": "Il tuo documento Word è pronto"
 }

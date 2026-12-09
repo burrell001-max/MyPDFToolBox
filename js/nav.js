@@ -125,9 +125,8 @@
   };
 
   /* ---------- Menu data ---------- */
-  /* The conversions that work. Formats that are not built yet are parked in the
-     comments below: to bring one back, uncomment its line, add a matching card to
-     index.html and a URL to sitemap.xml. */
+  /* Only the conversions that work are listed. A format is added here when its
+     page exists, so no visitor ever sees a label for a tool that is not ready. */
   var CONVERT = {
     id: "nav-dd-convert",
     label: "Convert PDF",
@@ -140,9 +139,6 @@
           { title: "Word to PDF", icon: "doc", href: "word-to-pdf.html" },
           { title: "Excel to PDF", icon: "table", href: "excel-to-pdf.html" },
           { title: "HTML to PDF", icon: "code", href: "html-to-pdf.html" }
-          /*
-          { title: "PowerPoint to PDF", icon: "slides", soon: true }
-          */
         ]
       },
       {
@@ -151,10 +147,6 @@
           { title: "PDF to JPG", icon: "image", href: "pdf-to-jpg.html" },
           { title: "PDF to PowerPoint", icon: "slides", href: "pdf-to-powerpoint.html" },
           { title: "PDF to Word", icon: "doc", href: "pdf-to-word.html" }
-          /*
-          { title: "PDF to Excel", icon: "table", soon: true },
-          { title: "PDF to PDF/A", icon: "fileCheck", soon: true }
-          */
         ]
       }
     ]
@@ -213,16 +205,6 @@
   function itemMarkup(item) {
     var icon = ICONS[item.icon] || ICONS.doc;
     var label = '<span class="dd-label">' + item.title + "</span>";
-    if (item.soon) {
-      return (
-        "<li><span class=\"dd-item is-soon\">" +
-        '<span class="dd-icon">' + icon + "</span>" +
-        label +
-        '<span class="soon-badge">Soon</span>' +
-        '<span class="sr-only">(not available yet)</span>' +
-        "</span></li>"
-      );
-    }
     return (
       "<li><a class=\"dd-item\" href=\"" + item.href + "\">" +
       '<span class="dd-icon">' + icon + "</span>" +
