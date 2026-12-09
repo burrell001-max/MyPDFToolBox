@@ -209,6 +209,47 @@ test("the browser language is only suggested, never forced", async ({ browser })
   await context.close();
 });
 
+test("long translated words do not break buttons, cards or menus", async ({ page }) => {
+  const codes = ["en", ...languageFiles.map((file) => file.replace(".json", ""))];
+
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const code of codes) {
+      for (const name of ["index.html", "merge-pdf.html"]) {
+        await page.goto("/" + (code === "en" ? "" : code + "/") + name);
+
+        const bad = await page.evaluate(() => {
+          const out = [];
+          const viewport = document.documentElement.clientWidth;
+          if (document.documentElement.scrollWidth > viewport + 1) {
+            out.push("page scrolls sideways: " + document.documentElement.scrollWidth + " > " + viewport);
+          }
+
+          const nodes = document.querySelectorAll(
+            ".lang-btn, .nav-dd-trigger, .nav-list > li > a, .filter-pill, .tool-card, .tool-card h3, .btn, .dropzone, .site-footer, .hero h1"
+          );
+
+          for (const node of nodes) {
+            const box = node.getBoundingClientRect();
+            if (!box.width) continue;
+            const style = getComputedStyle(node);
+            const clipped =
+              node.scrollWidth > node.clientWidth + 1 &&
+              (style.overflowX !== "visible" || style.whiteSpace === "nowrap");
+            if (clipped || box.right > viewport + 1 || box.left < -1) {
+              out.push((node.className || node.tagName) + ": " + node.textContent.trim().slice(0, 40));
+            }
+          }
+
+          return out;
+        });
+
+        expect(bad, width + "px " + code + "/" + name).toEqual([]);
+      }
+    }
+  }
+});
+
 test("every translated tool page loads with no script errors", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
