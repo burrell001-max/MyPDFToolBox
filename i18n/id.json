@@ -422,7 +422,6 @@
   "For the full picture, read the": "Untuk gambaran lengkap, baca",
   "Found a bug, or a PDF that will not merge? Write to": "Menemukan bug, atau PDF yang tidak mau digabung? Tulis ke",
   "Free means free.": "Gratis berarti gratis.",
-  "Free, with no limits on signup": "Gratis, tanpa batas pada pendaftaran",
   "Free, with no watermark": "Gratis, tanpa tanda air",
   "French": "Français",
   "Gather photos and screenshots into one PDF, in the order you choose, without uploading anything.": "Kumpulkan foto dan tangkapan layar menjadi satu PDF, sesuai urutan yang Anda pilih, tanpa mengunggah apa pun.",
@@ -1302,5 +1301,6 @@
   "Your unlocked PDF is ready": "PDF terbuka kuncinya Anda siap",
   "Your watermarked PDF is ready": "PDF bertanda air Anda siap",
   "Your Word document is ready": "Dokumen Word Anda siap",
-  "Made to run in your browser.": "Dibuat untuk berjalan di peramban Anda."
+  "Made to run in your browser.": "Dibuat untuk berjalan di peramban Anda.",
+  "Free, with no signup": "Gratis, tanpa pendaftaran"
 }

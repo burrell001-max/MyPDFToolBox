@@ -422,7 +422,6 @@
   "For the full picture, read the": "Den vollständigen Überblick finden Sie in der",
   "Found a bug, or a PDF that will not merge? Write to": "Fehler gefunden oder ein PDF, das sich nicht zusammenfügen lässt? Schreiben Sie an",
   "Free means free.": "Kostenlos heißt kostenlos.",
-  "Free, with no limits on signup": "Kostenlos, ohne Begrenzung bei der Anmeldung",
   "Free, with no watermark": "Kostenlos, ohne Wasserzeichen",
   "French": "Französisch",
   "Gather photos and screenshots into one PDF, in the order you choose, without uploading anything.": "Sammeln Sie Fotos und Screenshots in einem PDF, in der Reihenfolge, die Sie wählen, ohne etwas hochzuladen.",
@@ -1302,5 +1301,6 @@
   "Your unlocked PDF is ready": "Ihr entsperrtes PDF ist fertig",
   "Your watermarked PDF is ready": "Ihr PDF mit Wasserzeichen ist fertig",
   "Your Word document is ready": "Ihr Word-Dokument ist fertig",
-  "Made to run in your browser.": "Gebaut, um in Ihrem Browser zu laufen."
+  "Made to run in your browser.": "Gebaut, um in Ihrem Browser zu laufen.",
+  "Free, with no signup": "Kostenlos, ohne Anmeldung"
 }

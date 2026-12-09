@@ -422,7 +422,6 @@
   "For the full picture, read the": "Чтобы увидеть всю картину, прочитайте",
   "Found a bug, or a PDF that will not merge? Write to": "Нашли ошибку или PDF, который не объединяется? Напишите на",
   "Free means free.": "Бесплатно значит бесплатно.",
-  "Free, with no limits on signup": "Бесплатно, без ограничений после регистрации",
   "Free, with no watermark": "Бесплатно, без водяного знака",
   "French": "Français",
   "Gather photos and screenshots into one PDF, in the order you choose, without uploading anything.": "Соберите фото и снимки экрана в один PDF в выбранном порядке, ничего не загружая.",
@@ -1302,5 +1301,6 @@
   "Your unlocked PDF is ready": "PDF без пароля готов",
   "Your watermarked PDF is ready": "PDF с водяным знаком готов",
   "Your Word document is ready": "Документ Word готов",
-  "Made to run in your browser.": "Сделано для работы в вашем браузере."
+  "Made to run in your browser.": "Сделано для работы в вашем браузере.",
+  "Free, with no signup": "Бесплатно, без регистрации"
 }

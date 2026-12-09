@@ -422,7 +422,6 @@
   "For the full picture, read the": "Para ver el panorama completo, lee la",
   "Found a bug, or a PDF that will not merge? Write to": "¿Has encontrado un fallo o un PDF que no se une? Escribe a",
   "Free means free.": "Gratis significa gratis.",
-  "Free, with no limits on signup": "Gratis, sin límites al registrarte",
   "Free, with no watermark": "Gratis, sin marca de agua",
   "French": "Français",
   "Gather photos and screenshots into one PDF, in the order you choose, without uploading anything.": "Reúne fotos y capturas en un solo PDF, en el orden que elijas, sin subir nada.",
@@ -1302,5 +1301,6 @@
   "Your unlocked PDF is ready": "Tu PDF desbloqueado está listo",
   "Your watermarked PDF is ready": "Tu PDF con marca de agua está listo",
   "Your Word document is ready": "Tu documento de Word está listo",
-  "Made to run in your browser.": "Hecho para funcionar en tu navegador."
+  "Made to run in your browser.": "Hecho para funcionar en tu navegador.",
+  "Free, with no signup": "Gratis, sin registro"
 }
