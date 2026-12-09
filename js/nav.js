@@ -3,6 +3,19 @@
 (function () {
   "use strict";
 
+  /* The site moved from a github.io project address to its own domain. A page
+     that is still served from github.io sends the visitor to the same page on
+     the canonical address in its head. Nothing happens on the new domain. */
+  if (/\.github\.io$/i.test(window.location.hostname)) {
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical && canonical.href) {
+      window.location.replace(
+        canonical.href + window.location.search + window.location.hash
+      );
+      return;
+    }
+  }
+
   var header = document.querySelector(".site-header");
   var nav = document.querySelector(".nav");
   var list = nav && nav.querySelector(".nav-list");

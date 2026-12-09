@@ -11,7 +11,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.join(import.meta.dirname, "..");
-const SITE = "https://burrell001-max.github.io/MyPDFToolBox/";
+/* The domain is written once, in CNAME, and read from there. */
+const CNAME = fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim();
+const SITE = "https://" + CNAME + "/";
 const FOOTER_PAGES = ["privacy.html", "terms.html", "about.html", "contact.html"];
 
 const languages = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "languages.json"), "utf8"))
@@ -99,16 +101,67 @@ test("every page links the four legal pages in its footer", () => {
   expect(missing).toEqual([]);
 });
 
-test("robots.txt points at the sitemap", () => {
+test("CNAME names the domain the site is served from", () => {
+  expect(CNAME).toMatch(/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i);
+  expect(CNAME).not.toContain("/");
+  expect(CNAME).not.toContain(" ");
+});
+
+test("every page points its canonical and sharing tags at the new domain", () => {
+  const wrong = [];
+  for (const page of pages) {
+    /* The error page is noindex and carries no canonical on purpose. */
+    if (page.endsWith("404.html")) continue;
+    const html = read(page);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
+    if (!canonical) {
+      wrong.push(page + " has no canonical");
+      continue;
+    }
+    if (!canonical[1].startsWith(SITE)) wrong.push(page + " canonical is " + canonical[1]);
+
+    for (const match of html.matchAll(/<meta property="og:url" content="([^"]+)"/g)) {
+      if (!match[1].startsWith(SITE)) wrong.push(page + " og:url is " + match[1]);
+    }
+    for (const match of html.matchAll(/(?:og:image|twitter:image)" content="([^"]+)"/g)) {
+      if (!match[1].startsWith(SITE)) wrong.push(page + " image is " + match[1]);
+    }
+    for (const match of html.matchAll(/"url":\s*"([^"]+)"/g)) {
+      if (!match[1].startsWith(SITE)) wrong.push(page + " JSON-LD url is " + match[1]);
+    }
+    if (/burrell001-max\.github\.io/.test(html)) wrong.push(page + " still holds the old address");
+  }
+  expect(wrong).toEqual([]);
+});
+
+test("a page still served from github.io sends the visitor to the canonical address", () => {
+  const nav = fs.readFileSync(path.join(ROOT, "js", "nav.js"), "utf8");
+  const at = nav.indexOf("/\\.github\\.io$/i");
+  expect(at, "nav.js needs the github.io guard").toBeGreaterThan(-1);
+  const guard = nav.slice(at, at + 400);
+  expect(guard).toContain("hostname");
+  expect(guard).toContain('link[rel="canonical"]');
+  expect(guard).toContain("location.replace");
+  /* Every indexable page needs a canonical, or the redirect has no target.
+     The error pages are noindex and carry none. */
+  for (const page of pages) {
+    if (page.endsWith("404.html")) continue;
+    expect(read(page), page).toMatch(/<link rel="canonical" href="https:\/\//);
+  }
+});
+
+test("robots.txt points at the sitemap on the new domain", () => {
   const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
   expect(robots).toContain("Sitemap: " + SITE + "sitemap.xml");
   expect(robots).toContain("User-agent: *");
+  expect(robots).not.toContain("burrell001-max");
 });
 
 test("every sitemap URL is a page that exists", () => {
   const xml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
   expect(urls.length).toBeGreaterThan(200);
+  expect(xml).not.toContain("burrell001-max");
 
   const broken = [];
   for (const url of urls) {

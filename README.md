@@ -239,24 +239,45 @@ This folder is self-contained and has no build step:
 1. Push the repository.
 2. In **Settings → Pages**, pick the branch and the repository root (where `index.html`
    lives), so the site is served from `/`.
+3. The domain in `CNAME` is the address GitHub Pages serves, and it sets the custom
+   domain in the repository settings at the same time.
 
-The site is currently published at <https://burrell001-max.github.io/MyPDFToolBox/>
-from `main` / root.
+The site is published at <https://YOURDOMAIN.com/> from `main` / root. The root of
+the domain serves `index.html`, and every language is a folder below it, such as
+<https://YOURDOMAIN.com/es/>.
+
+### DNS records for the domain
+
+At the registrar, point the apex domain at GitHub Pages and the `www` host at the
+repository:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `burrell001-max.github.io` |
+
+After the records resolve, set **Settings → Pages → Custom domain** to
+`YOURDOMAIN.com` and tick **Enforce HTTPS**. The old github.io address is
+redirected: GitHub redirects the whole site, and `js/nav.js` also sends a page
+that is still served from `github.io` to its canonical address.
 
 ### Changing the public URL
 
-The base URL lives in exactly one place: `SITE_URL` at the top of
-`tools/set-site-url.mjs`. Change it there and run:
+The domain lives in `CNAME` at the repository root. `tools/i18n-build.mjs`,
+`tools/site-audit.mjs` and the tests read it from there. The canonical, `og:url`,
+`og:image`, `twitter:url`, `twitter:image`, JSON-LD `url`, sitemap `<loc>` values
+and the `Sitemap:` line in `robots.txt` are written from `SITE_URL` at the top of
+`tools/set-site-url.mjs`. To change the address:
 
-```sh
-node tools/set-site-url.mjs
-```
+1. Put the bare domain in `CNAME`.
+2. Set the same address in `SITE_URL`.
+3. Run `node tools/set-site-url.mjs`, then `node tools/i18n-build.mjs`.
 
-(or `node tools/set-site-url.mjs https://your-domain.com/` to try a value without
-editing the file). The script rewrites `<link rel="canonical">`, `og:url`,
-`og:image`, `twitter:url`, `twitter:image`, the JSON-LD `url`, every `<loc>` in
-`sitemap.xml` and the `Sitemap:` line in `robots.txt`, giving each page its own full
-URL. Nothing else in the site contains a hard-coded absolute site URL.
+`node tools/set-site-url.mjs https://your-domain.com/` shows a value without
+editing the file. Nothing else in the site holds an absolute site URL.
 
 ## Third-party code
 

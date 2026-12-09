@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://burrell001-max.github.io/MyPDFToolBox/sitemap.xml
+Sitemap: https://YOURDOMAIN.com/sitemap.xml

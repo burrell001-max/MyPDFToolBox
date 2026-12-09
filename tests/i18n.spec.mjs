@@ -7,6 +7,8 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+/* The public address is written once, in CNAME. */
+const SITE = "https://" + fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim() + "/";
 
 const en = read("i18n/en.json");
 const config = read("i18n/languages.json");
@@ -82,7 +84,7 @@ test("translated pages declare their language, canonical and alternates", () => 
 
     const home = fs.readFileSync(path.join(ROOT, code, "index.html"), "utf8");
     expect(home).toMatch(new RegExp('<html lang="' + code + '"'));
-    expect(home).toContain('href="https://burrell001-max.github.io/MyPDFToolBox/' + code + '/index.html"');
+    expect(home).toContain('<link rel="canonical" href="' + SITE + code + '/">');
     expect(home).toContain('hreflang="' + code + '"');
     expect(home).toContain('hreflang="en"');
     expect(home).toContain('hreflang="x-default"');
@@ -97,7 +99,7 @@ test("every translated URL is in the sitemap", () => {
       /* The error page is deliberately kept out of the sitemap. */
       if (page === "404.html") continue;
       /* The home page is listed as a folder, not as index.html. */
-      const url = page === "index.html" ? "/MyPDFToolBox/" + code + "/" : "/MyPDFToolBox/" + code + "/" + page;
+      const url = page === "index.html" ? SITE + code + "/" : SITE + code + "/" + page;
       expect(sitemap, code + "/" + page).toContain(url);
     }
   }
@@ -274,7 +276,7 @@ test("the language config decides what is built and linked", async ({ page }) =>
 
   for (const language of disabled) {
     expect(script, language.code).not.toContain('"code": "' + language.code + '"');
-    expect(sitemap, language.code).not.toContain("/MyPDFToolBox/" + language.code + "/");
+    expect(sitemap, language.code).not.toContain(SITE + language.code + "/");
     expect(fs.existsSync(path.join(ROOT, language.code)), language.code).toBe(false);
     for (const page of ["index.html", "merge-pdf.html", "privacy.html"]) {
       const html = fs.readFileSync(path.join(ROOT, page), "utf8");
