@@ -179,26 +179,29 @@ WebKit, in three parts:
   configured, and pressing Enter on the dropzone opens the file picker — which is
   only possible if that tool's own script is attached. HTML to PDF has no
   dropzone, so it is checked for its live preview of the sample markup instead.
-- **`smoke.spec.mjs`** keeps the first four end-to-end flows, including PNG (not
-  just JPG) to PDF.
+- **`limits.spec.mjs`** covers the file size guard and unreadable PDFs: the
+  101 MB refusal on every tool that takes a file, a 26 MB PDF that warns and
+  still works, no warning on a small file, and the message for a damaged and a
+  locked PDF (`broken.pdf`, `locked.pdf`).
 
 ```bash
 cd tests
 npm install              # once; add the browser engines with: npx playwright install
-npm test                 # all three engines, 108 tests
+npm test                 # all three engines, 135 tests
 npm run test:firefox     # or test:chromium / test:webkit for one engine
 ```
 
 The sample files in `tests/fixtures/` are committed, so a run needs no network
 and no build step: `three-pages.pdf`, `two-pages.pdf`, `one-page.pdf`,
 `image-heavy.pdf`, `photo.png`, `photo-a.jpg`, `photo-b.jpg`, `sample.docx`,
-`sample.xlsx` and `snippet.html`. `node make-fixtures.mjs` rebuilds them (it
+`sample.xlsx`, `locked.pdf` (really encrypted, revision 2), `broken.pdf` and
+`snippet.html`. `node make-fixtures.mjs` rebuilds them (it
 needs the dev dependencies, because the browser encodes the JPEGs). The suite
 serves the site itself with `tests/serve.mjs` on port 4173 (`SMOKE_PORT`
 overrides it), and `node_modules/` is ignored by git.
 
 What it does not cover: real-world Office documents (the samples are minimal),
-very large PDFs, phones, or Safari on macOS — WebKit here is Playwright's build
+files above the 100 MB limit, phones, or Safari on macOS — WebKit here is Playwright's build
 of the engine, not the Safari app.
 
 ## Deploy to GitHub Pages
@@ -290,10 +293,13 @@ stored in `localStorage` under `mypdftoolbox-theme`, and defaults to the visitor
 
 ## Notes and limits
 
-- Memory, not a server quota, is the limit. A few dozen ordinary PDFs are fine;
-  hundreds of megabytes of scans will be slow on a modest laptop.
-- Password-protected PDFs get a specific message instead of a silent failure.
-  Remove the password first.
+- Memory, not a server quota, is the limit. `js/pdf-tools-common.js` sets two
+  sizes for every tool that takes a file: files over 25 MB still run but show a
+  warning, and files over 100 MB are refused before they are read, with a
+  message that says to split the file. The pasted-HTML tool has no upload, so it
+  has no limit.
+- A damaged or password-protected PDF gets a specific message instead of a silent
+  failure. A locked PDF must be unlocked first; pdf-lib cannot rewrite one.
 - Extracted and merged files are new documents: bookmarks, forms and attachments from
   the source are not carried across, and digital signatures are invalidated.
 - No analytics, no cookies, no accounts.

@@ -2,6 +2,8 @@
 (function () {
   "use strict";
 
+  var T = window.PDFTools;
+
   var dropzone = document.getElementById("dropzone");
   var input = document.getElementById("file-input");
   var listEl = document.getElementById("file-list");
@@ -215,11 +217,20 @@
   /* ---------- Adding / removing ---------- */
   function addFiles(fileList) {
     var rejected = [];
+    var tooBig = [];
     var added = 0;
     var files = fileList ? Array.prototype.slice.call(fileList) : [];
 
     for (var i = 0; i < files.length; i++) {
       var file = files[i];
+      var limit = T.checkFileSize(file);
+      if (limit.blocked) {
+        tooBig.push(file.name || "unnamed file");
+        continue;
+      }
+      if (limit.warning) {
+        T.showSizeWarning(limit.warning);
+      }
       if (!isPdf(file)) {
         rejected.push(file.name || "unnamed file");
         continue;
@@ -245,7 +256,13 @@
 
     render();
 
-    if (rejected.length) {
+    if (tooBig.length) {
+      setError(
+        (tooBig.length === 1 ? "This file is too large to add: " : "These files are too large to add: ") +
+          tooBig.join(", ") +
+          ". Each file must be under 100 MB. Merge the smaller parts instead."
+      );
+    } else if (rejected.length) {
       setError(
         (rejected.length === 1 ? "This file is not a PDF: " : "These files are not PDFs: ") +
           rejected.join(", ") +

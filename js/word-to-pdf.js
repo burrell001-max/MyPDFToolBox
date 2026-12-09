@@ -3,6 +3,8 @@
 (function () {
   "use strict";
 
+  var T = window.PDFTools;
+
   function el(id) {
     return document.getElementById(id);
   }
@@ -225,6 +227,12 @@
       return;
     }
     setError("");
+    var limit = T.checkFileSize(file);
+    if (limit.blocked) {
+      setError(limit.blocked);
+      return;
+    }
+    T.showSizeWarning(limit.warning);
     resetResult();
     releaseUrls();
 

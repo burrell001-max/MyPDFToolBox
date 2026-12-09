@@ -224,6 +224,12 @@
       return;
     }
     setError("");
+    var limit = T.checkFileSize(file);
+    if (limit.blocked) {
+      setError(limit.blocked);
+      return;
+    }
+    T.showSizeWarning(limit.warning);
     if (!T.isPdf(file)) {
       setError("That file is not a PDF. Choose a file ending in .pdf.");
       resetDocumentUi();

@@ -3,6 +3,7 @@
    when the fixtures themselves need to change:  node make-fixtures.mjs
    Needs the dev dependencies in this folder (playwright, for the JPEG encoder). */
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -193,6 +194,114 @@ async function officeFiles() {
   XLSX.utils.book_append_sheet(book, sheet, "Costs");
   fs.writeFileSync(path.join(OUT, "sample.xlsx"), XLSX.write(book, { type: "buffer", bookType: "xlsx" }));
 }
+
+/* ---------- A locked PDF and a damaged one ----------
+   pdf-lib cannot write encryption, and the tools must answer a locked file
+   with a clear message, so the bytes are put together here: one page, one
+   content stream, encrypted the way revision 2 files were (RC4, 40-bit key). */
+function rc4(key, data) {
+  const s = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) s[i] = i;
+  let j = 0;
+  for (let i = 0; i < 256; i++) {
+    j = (j + s[i] + key[i % key.length]) & 255;
+    const swap = s[i];
+    s[i] = s[j];
+    s[j] = swap;
+  }
+  const out = Buffer.alloc(data.length);
+  let a = 0;
+  let b = 0;
+  for (let n = 0; n < data.length; n++) {
+    a = (a + 1) & 255;
+    b = (b + s[a]) & 255;
+    const swap = s[a];
+    s[a] = s[b];
+    s[b] = swap;
+    out[n] = data[n] ^ s[(s[a] + s[b]) & 255];
+  }
+  return out;
+}
+
+/* The 32-byte password padding from the PDF specification. */
+const PASSWORD_PAD = Buffer.from(
+  "28bf4e5e4e758a4164004e56fffa01082e2e00b6d0683e802f0ca9fe6453697a",
+  "hex"
+);
+
+function lockedPdf() {
+  const md5 = (data) => crypto.createHash("md5").update(data).digest();
+  const pad = (password) => Buffer.concat([Buffer.from(password), PASSWORD_PAD]).subarray(0, 32);
+
+  const user = pad("hidden");
+  const owner = pad("owner");
+  const id = crypto.randomBytes(16);
+  const permissions = Buffer.alloc(4);
+  permissions.writeInt32LE(-1, 0);
+
+  const ownerKey = md5(owner).subarray(0, 5);
+  const O = rc4(ownerKey, user);
+  const fileKey = md5(Buffer.concat([user, O, permissions, id])).subarray(0, 5);
+  const U = rc4(fileKey, PASSWORD_PAD);
+
+  const content = Buffer.from("BT /F1 24 Tf 72 720 Td (Locked sample) Tj ET");
+  /* Object 4 is the content stream, so its number and generation go in. */
+  const objectKey = md5(Buffer.concat([fileKey, Buffer.from([4, 0, 0, 0, 0])])).subarray(0, 10);
+  const encrypted = rc4(objectKey, content);
+
+  const bodies = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    "<< /Filter /Standard /V 1 /R 2 /O <" +
+      O.toString("hex") +
+      "> /U <" +
+      U.toString("hex") +
+      "> /P -1 >>"
+  ];
+
+  const parts = [Buffer.from("%PDF-1.4\n")];
+  let length = parts[0].length;
+  const offsets = [];
+
+  for (let i = 0; i < bodies.length; i++) {
+    offsets.push(length);
+    const number = i < 3 ? i + 1 : i + 2; // object 4 is the stream
+    const piece =
+      i === 3
+        ? Buffer.concat([
+            Buffer.from("4 0 obj\n<< /Length " + encrypted.length + " >>\nstream\n"),
+            encrypted,
+            Buffer.from("\nendstream\nendobj\n")
+          ])
+        : Buffer.from(number + " 0 obj\n" + bodies[i] + "\nendobj\n");
+    parts.push(piece);
+    length += piece.length;
+  }
+
+  const startxref = length;
+  let xref = "xref\n0 7\n0000000000 65535 f \n";
+  for (const offset of offsets) xref += String(offset).padStart(10, "0") + " 00000 n \n";
+  xref +=
+    "trailer\n<< /Size 7 /Root 1 0 R /Encrypt 6 0 R /ID [<" +
+    id.toString("hex") +
+    "> <" +
+    id.toString("hex") +
+    ">] >>\nstartxref\n" +
+    startxref +
+    "\n%%EOF\n";
+  parts.push(Buffer.from(xref));
+  return Buffer.concat(parts);
+}
+
+fs.writeFileSync(path.join(OUT, "locked.pdf"), lockedPdf());
+
+/* Header, then nothing a reader can use: no objects and no cross-reference. */
+fs.writeFileSync(
+  path.join(OUT, "broken.pdf"),
+  "%PDF-1.4\n" + "This file says PDF but holds no readable objects.\n".repeat(40)
+);
 
 /* Short markup for the HTML to PDF tool, which takes a textarea, not a file. */
 fs.writeFileSync(

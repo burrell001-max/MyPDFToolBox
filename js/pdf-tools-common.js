@@ -42,6 +42,59 @@
     return file.type === "application/pdf" || /\.pdf$/i.test(file.name || "");
   }
 
+  /* ---------- Size limits ----------
+     A browser tab has a memory ceiling, so a very large file is refused before
+     it is read, instead of failing halfway through. A large file still runs,
+     with a warning that it can be slow. */
+  var LIMITS = {
+    warnBytes: 25 * 1024 * 1024,
+    blockBytes: 100 * 1024 * 1024
+  };
+
+  function checkFileSize(file) {
+    var size = (file && file.size) || 0;
+    if (size > LIMITS.blockBytes) {
+      return {
+        blocked:
+          "This file is " +
+          formatBytes(size) +
+          ", which is over the 100 MB limit for this tool. A browser cannot hold a file that large safely, so this one was not opened. Split it into smaller parts, then try again.",
+        warning: ""
+      };
+    }
+    if (size > LIMITS.warnBytes) {
+      return {
+        blocked: "",
+        warning:
+          "This file is " +
+          formatBytes(size) +
+          ". Files over 25 MB can be slow in the browser and may run out of memory. Keep this tab open while the tool works."
+      };
+    }
+    return { blocked: "", warning: "" };
+  }
+
+  /* One warning line per page, made on first use, so every tool shows the same
+     message in the same place: just above the error notice. */
+  function sizeNotice(text) {
+    var node = document.getElementById("file-warning");
+    if (!node) {
+      node = document.createElement("p");
+      node.id = "file-warning";
+      node.className = "notice notice-warn";
+      node.setAttribute("role", "status");
+      /* Merge PDF names its error box differently; both sit above the actions. */
+      var anchor = document.getElementById("tool-error") || document.getElementById("merge-error");
+      var box = anchor && anchor.parentNode ? anchor.parentNode : document.querySelector(".tool-shell");
+      if (!box) {
+        return;
+      }
+      box.insertBefore(node, anchor && anchor.parentNode === box ? anchor : null);
+    }
+    node.textContent = text || "";
+    node.hidden = !text;
+  }
+
   function plural(count, singular, pluralWord) {
     return count + " " + (count === 1 ? singular : pluralWord || singular + "s");
   }
@@ -173,6 +226,9 @@
     formatRange: formatRange,
     openDocument: openDocument,
     renderPage: renderPage,
-    normaliseRotation: normaliseRotation
+    normaliseRotation: normaliseRotation,
+    LIMITS: LIMITS,
+    checkFileSize: checkFileSize,
+    showSizeWarning: sizeNotice
   };
 })();

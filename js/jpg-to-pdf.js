@@ -232,10 +232,19 @@
   async function addFiles(fileList) {
     var files = fileList ? Array.prototype.slice.call(fileList) : [];
     var rejected = [];
+    var tooBig = [];
     var added = 0;
 
     for (var i = 0; i < files.length; i++) {
       var file = files[i];
+      var limit = T.checkFileSize(file);
+      if (limit.blocked) {
+        tooBig.push(file.name || "unnamed file");
+        continue;
+      }
+      if (limit.warning) {
+        T.showSizeWarning(limit.warning);
+      }
       if (!isImage(file)) {
         rejected.push(file.name || "unnamed file");
         continue;
@@ -272,7 +281,13 @@
 
     render();
 
-    if (rejected.length) {
+    if (tooBig.length) {
+      setError(
+        (tooBig.length === 1 ? "This image is too large to add: " : "These images are too large to add: ") +
+          tooBig.join(", ") +
+          ". Each file must be under 100 MB."
+      );
+    } else if (rejected.length) {
       setError(
         (rejected.length === 1 ? "This file is not a JPG or PNG: " : "These files are not JPG or PNG: ") +
           rejected.join(", ") +
