@@ -1,0 +1,13 @@
+[
+  { "code": "en", "name": "English", "dir": "ltr", "enabled": true },
+  { "code": "es", "name": "Español", "dir": "ltr", "enabled": true },
+  { "code": "fr", "name": "Français", "dir": "ltr", "enabled": true },
+  { "code": "de", "name": "Deutsch", "dir": "ltr", "enabled": true },
+  { "code": "pt", "name": "Português", "dir": "ltr", "enabled": true },
+  { "code": "it", "name": "Italiano", "dir": "ltr", "enabled": true },
+  { "code": "ru", "name": "Русский", "dir": "ltr", "enabled": true },
+  { "code": "id", "name": "Bahasa Indonesia", "dir": "ltr", "enabled": true },
+  { "code": "tr", "name": "Türkçe", "dir": "ltr", "enabled": false },
+  { "code": "nl", "name": "Nederlands", "dir": "ltr", "enabled": false },
+  { "code": "pl", "name": "Polski", "dir": "ltr", "enabled": false }
+]

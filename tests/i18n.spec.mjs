@@ -9,6 +9,9 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
 
 const en = read("i18n/en.json");
+const config = read("i18n/languages.json");
+const enabled = config.filter((language) => language.enabled);
+const disabled = config.filter((language) => !language.enabled);
 const languageFiles = fs
   .readdirSync(path.join(ROOT, "i18n"))
   .filter((file) => /^[a-z]{2}\.json$/.test(file) && file !== "en.json")
@@ -129,7 +132,7 @@ test("the panel opens, shows the active language and closes on Escape", async ({
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");
   await expect(panel).toHaveCSS("visibility", "visible");
-  await expect(panel.locator(".lang-opt")).toHaveCount(8);
+  await expect(panel.locator(".lang-opt")).toHaveCount(enabled.length);
   await expect(panel.locator(".lang-opt.is-active")).toContainText("English");
   await expect(panel.locator(".lang-opt.is-active .lang-tick")).toHaveCount(1);
 
@@ -248,6 +251,53 @@ test("long translated words do not break buttons, cards or menus", async ({ page
       }
     }
   }
+});
+
+test("the language config decides what is built and linked", async ({ page }) => {
+  expect(config).toHaveLength(11);
+  expect(new Set(config.map((language) => language.code)).size).toBe(11);
+  expect(config[0].code).toBe("en");
+  expect(enabled.length).toBeGreaterThan(0);
+
+  const script = fs.readFileSync(path.join(ROOT, "js", "languages.js"), "utf8");
+  const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+
+  for (const language of enabled) {
+    expect(script, language.code).toContain('"code": "' + language.code + '"');
+    if (language.code !== "en") {
+      expect(fs.existsSync(path.join(ROOT, language.code, "index.html")), language.code).toBe(true);
+      expect(Object.keys(read("i18n/" + language.code + ".json")).length, language.code).toBe(
+        Object.keys(en).length
+      );
+    }
+  }
+
+  for (const language of disabled) {
+    expect(script, language.code).not.toContain('"code": "' + language.code + '"');
+    expect(sitemap, language.code).not.toContain("/MyPDFToolBox/" + language.code + "/");
+    expect(fs.existsSync(path.join(ROOT, language.code)), language.code).toBe(false);
+    for (const page of ["index.html", "merge-pdf.html", "privacy.html"]) {
+      const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+      expect(html, page + " " + language.code).not.toContain('hreflang="' + language.code + '"');
+    }
+  }
+
+  await page.goto("/index.html");
+  await expect(page.locator(".lang-opt")).toHaveCount(enabled.length);
+  expect(await page.locator(".lang-opt-name").allTextContents()).toEqual(
+    enabled.map((language) => language.name)
+  );
+});
+
+test("each page takes its direction from the config", async ({ page }) => {
+  for (const language of enabled) {
+    await page.goto("/" + (language.code === "en" ? "" : language.code + "/") + "index.html");
+    await expect(page.locator("html"), language.code).toHaveAttribute("lang", language.code);
+    await expect(page.locator("html"), language.code).toHaveAttribute("dir", language.dir);
+  }
+
+  const css = fs.readFileSync(path.join(ROOT, "css", "styles.css"), "utf8");
+  expect(css).toContain('[dir="rtl"]');
 });
 
 test("every translated tool page loads with no script errors", async ({ page }) => {

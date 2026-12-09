@@ -10,20 +10,20 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SITE = "https://burrell001-max.github.io/MyPDFToolBox/";
 
-/* Add a language here, translate i18n/<code>.json, run this script, and add the
-   code to js/nav.js. Only languages whose file is complete are enabled. */
-const LANGUAGES = [
-  { code: "en", name: "English", dir: "ltr", enabled: true },
-  { code: "es", name: "Español", dir: "ltr", enabled: true },
-  { code: "fr", name: "Français", dir: "ltr", enabled: true },
-  { code: "de", name: "Deutsch", dir: "ltr", enabled: true },
-  { code: "pt", name: "Português", dir: "ltr", enabled: true },
-  { code: "it", name: "Italiano", dir: "ltr", enabled: true },
-  { code: "ru", name: "Русский", dir: "ltr", enabled: true },
-  { code: "id", name: "Bahasa Indonesia", dir: "ltr", enabled: true }
-];
-
+/* The language list lives in i18n/languages.json. A language appears in the
+   switcher, in the hreflang links and in the sitemap only when enabled is true.
+   To add one: add i18n/<code>.json, set enabled, then run this script. */
+const LANGUAGES = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "languages.json"), "utf8"));
 const LIVE = LANGUAGES.filter((language) => language.enabled);
+
+/* A language cannot be switched on before its file exists. */
+for (const language of LIVE) {
+  if (language.code === "en") continue;
+  if (!fs.existsSync(path.join(ROOT, "i18n", language.code + ".json"))) {
+    console.error("i18n/" + language.code + ".json is missing, so " + language.code + " cannot be enabled.");
+    process.exit(1);
+  }
+}
 const PAGES = fs
   .readdirSync(ROOT)
   .filter((name) => name.endsWith(".html"))
@@ -132,6 +132,14 @@ function setDocumentHead(html, page, code) {
     `<meta property="og:url" content="${ownUrl}">`
   );
 
+  /* The switcher reads the enabled list from this small file. */
+  if (!/js\/languages\.js/.test(html)) {
+    html = html.replace(
+      /(<script src="(?:\.\.\/)?js\/nav\.js"><\/script>)/,
+      (match) => `<script src="${code === "en" ? "" : "../"}js/languages.js"></script>\n  ` + match
+    );
+  }
+
   if (code !== "en" && !/js\/i18n-runtime\.js/.test(html)) {
     html = html.replace(
       /(<script src="(?:\.\.\/)?js\/pdf-tools-common\.js"><\/script>|<script src="(?:\.\.\/)?js\/nav\.js"><\/script>)/,
@@ -162,12 +170,21 @@ for (const language of LIVE) {
 const sitemapPath = path.join(ROOT, "sitemap.xml");
 let sitemap = fs.readFileSync(sitemapPath, "utf8");
 const translatedCodes = LIVE.filter((language) => language.code !== "en").map((language) => language.code);
-if (translatedCodes.length) {
-  const pattern = new RegExp(
-    `[ \\t]*<url>\\s*<loc>[^<]*/(?:${translatedCodes.join("|")})/[^<]*</loc>[\\s\\S]*?</url>\\n?`,
-    "g"
-  );
-  sitemap = sitemap.replace(pattern, "");
+/* Drop every entry that points into a language folder, including one that was
+   built before and is switched off now, so a stale address cannot stay listed. */
+sitemap = sitemap.replace(
+  /[ \t]*<url>\s*<loc>[^<]*\/[a-z]{2}(?:-[a-z]{2})?\/[^<]*<\/loc>[\s\S]*?<\/url>\n?/g,
+  ""
+);
+
+/* A switched-off language keeps its old folder until it is removed by hand. */
+for (const language of LANGUAGES) {
+  if (!language.enabled && language.code !== "en" && fs.existsSync(path.join(ROOT, language.code))) {
+    const leftovers = fs.readdirSync(path.join(ROOT, language.code)).filter((file) => file.endsWith(".html"));
+    if (leftovers.length) {
+      console.log("note: " + language.code + " is off but " + leftovers.length + " pages are still in /" + language.code + "");
+    }
+  }
 }
 
 const englishUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -183,5 +200,18 @@ for (const code of translatedCodes) {
 }
 sitemap = sitemap.replace("</urlset>", extra + "</urlset>");
 fs.writeFileSync(sitemapPath, sitemap);
+
+/* The switcher list, written once, so js/nav.js never holds its own copy. */
+fs.writeFileSync(
+  path.join(ROOT, "js", "languages.js"),
+  "/* Built by tools/i18n-build.mjs from i18n/languages.json. Do not edit. */\n" +
+    "window.MyPDFToolBoxLanguages = " +
+    JSON.stringify(
+      LIVE.map((language) => ({ code: language.code, name: language.name, dir: language.dir })),
+      null,
+      2
+    ) +
+    ";\n"
+);
 
 console.log("pages written:", written, "languages:", LIVE.map((l) => l.code).join(", "));

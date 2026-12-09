@@ -288,20 +288,13 @@
   );
   allToolsItem.parentNode.removeChild(allToolsItem);
 
-  /* ---------- Language selector ---------- */
-  /* Only languages with a complete file in i18n/ are listed. To add one:
-     translate i18n/<code>.json, run tools/i18n-build.mjs, then add it here
-     and in the LANGUAGES list inside the build script. */
-  var LANGUAGES = [
-    { code: "en", name: "English" },
-    { code: "es", name: "Español" },
-    { code: "fr", name: "Français" },
-    { code: "de", name: "Deutsch" },
-    { code: "pt", name: "Português" },
-    { code: "it", name: "Italiano" },
-    { code: "ru", name: "Русский" },
-    { code: "id", name: "Bahasa Indonesia" }
-  ];
+  /* ---------- Language selector ----------
+     The list is written by tools/i18n-build.mjs from i18n/languages.json, so a
+     language appears here only when its enabled flag is true. */
+  var LANGUAGES =
+    Array.isArray(window.MyPDFToolBoxLanguages) && window.MyPDFToolBoxLanguages.length
+      ? window.MyPDFToolBoxLanguages
+      : [{ code: "en", name: "English", dir: "ltr" }];
 
   var currentLang = document.documentElement.getAttribute("lang") || "en";
   var langBase = document.documentElement.getAttribute("data-lang-base") || "";
