@@ -8,9 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-/* The public address comes from the CNAME file at the repo root, so the domain
-   lives in one place. */
-const SITE = "https://" + fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim() + "/";
+const SITE = "https://burrell001-max.github.io/MyPDFToolBox/";
 
 /* The language list lives in i18n/languages.json. A language appears in the
    switcher, in the hreflang links and in the sitemap only when enabled is true.
@@ -96,23 +94,20 @@ function fixAssets(html) {
     .replace(/url\('?(assets)\//g, "url('../$1/");
 }
 
-/* The home page is advertised as its folder, not as index.html. */
-const pagePath = (page) => (page === "index.html" ? "" : page);
-
 function headLinks(page, code) {
   const alternates = LIVE.map(
     (language) =>
       `  <link rel="alternate" hreflang="${language.code}" href="${SITE}${
         language.code === "en" ? "" : language.code + "/"
-      }${pagePath(page)}">`
+      }${page}">`
   );
-  alternates.push(`  <link rel="alternate" hreflang="x-default" href="${SITE}${pagePath(page)}">`);
+  alternates.push(`  <link rel="alternate" hreflang="x-default" href="${SITE}${page}">`);
   return alternates.join("\n");
 }
 
 function setDocumentHead(html, page, code) {
   const language = LIVE.find((item) => item.code === code) || LANGUAGES[0];
-  const ownUrl = SITE + (code === "en" ? "" : code + "/") + pagePath(page);
+  const ownUrl = SITE + (code === "en" ? "" : code + "/") + page;
 
   /* Clear the tags this script owns, so a rebuild never stacks duplicates. */
   html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?/g, "");

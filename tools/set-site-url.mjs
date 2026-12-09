@@ -7,7 +7,7 @@
 // Sitemap: line in robots.txt. Run it with a URL argument to override:
 //   node tools/set-site-url.mjs https://example.com/
 // ---------------------------------------------------------------------------
-const SITE_URL = "https://YOUR-REAL-DOMAIN.com/";
+const SITE_URL = "https://burrell001-max.github.io/MyPDFToolBox/";
 
 // Pages that carry their own canonical/og:url. index.html maps to SITE_URL itself.
 const PAGES = [
@@ -93,17 +93,7 @@ for (const file of PAGES) {
 }
 
 // sitemap.xml — rebuild each <loc> by swapping the host and base path.
-const basePath = new URL(base).pathname; // e.g. "/" when the site owns the domain
-
-/** Drop the folder prefix an older address used, such as /MyPDFToolBox/. */
-function stripBase(pathname) {
-  for (const prefix of [basePath, "/MyPDFToolBox/"]) {
-    if (prefix !== "/" && prefix !== "" && pathname.startsWith(prefix)) {
-      return pathname.slice(prefix.length);
-    }
-  }
-  return pathname.replace(/^\/+/, "");
-}
+const basePath = new URL(base).pathname; // e.g. "/MyPDFToolBox/"
 
 /** Keep only the part of an old URL that follows the site base path. */
 const locFor = (old) => {
@@ -113,7 +103,9 @@ const locFor = (old) => {
   } catch {
     pathname = old.replace(/^https?:\/\/[^/]*/i, "") || "/";
   }
-  const rest = stripBase(pathname);
+  let rest = pathname;
+  if (rest.startsWith(basePath)) rest = rest.slice(basePath.length);
+  rest = rest.replace(/^\/+/, "");
   return rest ? base + rest : base;
 };
 
