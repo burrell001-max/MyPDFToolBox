@@ -69,6 +69,34 @@ test("split names the file after the source file", async ({ page }) => {
   expect(name).toBe("two-pages-extracted.pdf");
 });
 
+test("the download is a large full-width button under the result", async ({ page }) => {
+  await page.goto("merge-pdf.html");
+  await page.setInputFiles("#file-input", [fixture("two-pages.pdf"), fixture("one-page.pdf")]);
+  await page.click("#merge-btn");
+  await expect(page.locator("#result")).toBeVisible({ timeout: 30_000 });
+
+  const look = await page.evaluate(() => {
+    const button = document.querySelector("#download-btn");
+    const result = document.querySelector("#result");
+    const text = document.querySelector(".result-text");
+    const box = button.getBoundingClientRect();
+    const style = getComputedStyle(button);
+    return {
+      height: Math.round(box.height),
+      shareOfResult: box.width / result.getBoundingClientRect().width,
+      belowText: box.top >= text.getBoundingClientRect().bottom - 2,
+      background: style.backgroundColor,
+      fontSize: parseFloat(style.fontSize)
+    };
+  });
+
+  expect(look.height).toBeGreaterThanOrEqual(48);
+  expect(look.shareOfResult).toBeGreaterThan(0.8);
+  expect(look.belowText).toBe(true);
+  expect(look.background).not.toBe("rgba(0, 0, 0, 0)");
+  expect(look.fontSize).toBeGreaterThanOrEqual(15);
+});
+
 test("editing tools mark loaded work as unsaved", async ({ page }) => {
   const pages = [
     "edit-pdf",
