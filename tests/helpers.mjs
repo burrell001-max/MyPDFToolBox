@@ -58,6 +58,27 @@ export async function readDownloadAt(page, selector, index) {
   return new Uint8Array(Buffer.from(base64, "base64"));
 }
 
+/* Text of each page of the downloaded file, read by the same pdf.js build the
+   site uses. Returns { text, items } per page; items keeps one entry per
+   drawText call, which is how the stamping tools add their text. */
+export async function readPageTexts(page, selector) {
+  return page.evaluate(async (sel) => {
+    const link = document.querySelector(sel);
+    const bytes = new Uint8Array(await (await fetch(link.href)).arrayBuffer());
+    const doc = await pdfjsLib.getDocument({ data: bytes, isEvalSupported: false }).promise;
+    const out = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const pdfPage = await doc.getPage(n);
+      const content = await pdfPage.getTextContent();
+      const items = content.items.map((item) => item.str).filter((str) => str.trim() !== "");
+      out.push({ text: items.join(" "), items });
+      pdfPage.cleanup();
+    }
+    await doc.destroy();
+    return out;
+  }, selector);
+}
+
 export async function expectValidPdf(bytes, pageCount) {
   expect(Buffer.from(bytes.subarray(0, 5)).toString("ascii")).toBe("%PDF-");
   const pdf = await PDFDocument.load(bytes);

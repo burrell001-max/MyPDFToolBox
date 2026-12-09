@@ -169,7 +169,10 @@ WebKit, in three parts:
   own button, then read the produced bytes back out of the browser and check them.
   PDFs are parsed with pdf-lib (page count, page boxes, rotation), JPEGs are
   checked for their signature, and the .pptx/.docx conversions are opened as ZIPs
-  to confirm their parts and slide count.
+  to confirm their parts and slide count. The page tools' PDFs are also read with
+  the site's pdf.js build, so the text of each page shows the real result: the
+  order after organize and delete, and the watermark and page numbers on every
+  page.
 - **`tools.spec.mjs`** opens all sixteen tool pages and checks each one
   initialises: the page answers 200, its heading renders, the shared nav ran,
   every PDF/conversion engine that page needs has parsed with its worker
