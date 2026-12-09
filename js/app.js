@@ -120,9 +120,45 @@
     apply("all");
   }
 
+  /* ---------- Reveal on scroll ----------
+     The work cards fade up as they come into view. Without JavaScript, with an
+     older browser, or when the reader asked for less motion, they are simply
+     there from the start. */
+  function initReveal() {
+    var cards = document.querySelectorAll("[data-reveal]");
+    if (!cards.length || !("IntersectionObserver" in window)) {
+      return;
+    }
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.add("is-reveal-ready");
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        for (var e = 0; e < entries.length; e++) {
+          if (!entries[e].isIntersecting) {
+            continue;
+          }
+          entries[e].target.classList.add("is-revealed");
+          observer.unobserve(entries[e].target);
+        }
+      },
+      { threshold: 0.25, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    for (var k = 0; k < cards.length; k++) {
+      observer.observe(cards[k]);
+    }
+  }
+
   function init() {
     initTheme();
     initFilters();
+    initReveal();
   }
 
   if (document.readyState === "loading") {

@@ -897,6 +897,227 @@ html[data-theme="dark"] .card-icon {
   color: var(--ink-muted);
 }
 
+/* ---------- Work your way ---------- */
+.work {
+  padding: 0.5rem 0 4.5rem;
+}
+
+.work-head {
+  max-width: 620px;
+  margin: 0 auto 2.4rem;
+  text-align: center;
+}
+
+.work-head h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
+  margin: 0 0 0.55rem;
+}
+
+.work-sub {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.work-card {
+  --work-tint: #eef0ff;
+  --work-ink: #4338ca;
+  --work-art-fill: #dfe2ff;
+  --work-line: #c4c8f4;
+  --work-surface: #ffffff;
+  --work-glow: rgba(79, 70, 229, 0.26);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease,
+    opacity 0.55s ease, translate 0.55s ease;
+}
+
+.work-card--teal {
+  --work-tint: #e7f7f3;
+  --work-ink: #0f766e;
+  --work-art-fill: #d3f0e8;
+  --work-line: #b3e2d8;
+  --work-glow: rgba(13, 148, 136, 0.26);
+}
+
+.work-card--coral {
+  --work-tint: #fff0ea;
+  --work-ink: #b8401f;
+  --work-art-fill: #ffe0d3;
+  --work-line: #f4c7b3;
+  --work-glow: rgba(234, 88, 12, 0.24);
+}
+
+html[data-theme="dark"] .work-card {
+  --work-tint: #23243f;
+  --work-ink: #b7b2ff;
+  --work-art-fill: #2c2d52;
+  --work-line: #41447a;
+  --work-surface: #1a1c26;
+  --work-glow: rgba(91, 84, 234, 0.42);
+}
+
+html[data-theme="dark"] .work-card--teal {
+  --work-tint: #17332f;
+  --work-ink: #7fe3d3;
+  --work-art-fill: #1e403a;
+  --work-line: #2c5c53;
+  --work-glow: rgba(45, 212, 191, 0.34);
+}
+
+html[data-theme="dark"] .work-card--coral {
+  --work-tint: #3a241e;
+  --work-ink: #ffb59b;
+  --work-art-fill: #4a2c24;
+  --work-line: #6c4135;
+  --work-glow: rgba(251, 146, 60, 0.34);
+}
+
+.work-card:hover,
+.work-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--work-ink) 34%, var(--border));
+  box-shadow: 0 22px 34px -22px var(--work-glow), 0 8px 16px -12px var(--work-glow);
+}
+
+.work-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The tinted top is about 45% of the card: 140px of the 290px height. */
+.work-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  padding: 0.85rem 1.35rem;
+  background: var(--work-tint);
+  border-bottom: 1px solid color-mix(in srgb, var(--work-ink) 18%, transparent);
+}
+
+.work-art svg {
+  width: 100%;
+  height: 100%;
+  max-height: 118px;
+}
+
+.work-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 150px;
+  padding: 1.3rem 1.35rem 1.45rem;
+}
+
+.work-card-body h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.work-card-body p {
+  margin: 0;
+  padding-right: 2.3rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.work-arrow {
+  position: absolute;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--work-ink) 12%, var(--surface));
+  color: var(--work-ink);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.work-arrow svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+
+.work-card:hover .work-arrow,
+.work-card:focus-visible .work-arrow {
+  background: var(--work-ink);
+  color: var(--work-surface);
+}
+
+.work-card:hover .work-arrow svg,
+.work-card:focus-visible .work-arrow svg {
+  transform: translate(2px, -2px);
+}
+
+/* The reveal is added by js/app.js, so the cards stay visible without it. */
+.work-card.is-reveal-ready {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+.work-card.is-reveal-ready.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (max-width: 900px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-art {
+    height: 150px;
+  }
+
+  .work-card-body {
+    min-height: 132px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card {
+    transition: none;
+  }
+
+  .work-card:hover,
+  .work-card:focus-visible {
+    transform: none;
+  }
+
+  .work-card .work-arrow svg {
+    transition: none;
+  }
+
+  .work-card.is-reveal-ready,
+  .work-card.is-reveal-ready.is-revealed {
+    opacity: 1;
+    translate: none;
+  }
+}
+
 /* ---------- Page head (inner pages) ---------- */
 .page-head {
   padding: 3.25rem 0 2rem;
