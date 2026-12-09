@@ -79,9 +79,51 @@
 
   <main id="main">
     <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="b1"></span>
+        <span class="b2"></span>
+        <span class="b3"></span>
+        <span class="b4"></span>
+        <span class="b5"></span>
+      </div>
       <div class="container">
-        <h1>Every tool you need to work with PDFs in one place</h1>
+        <h1>Every tool you need to work with <span class="hero-hl">PDFs in one place</span></h1>
         <p class="hero-sub"><strong>100% free.</strong> Your files never leave your browser.</p>
+
+        <div class="hero-files" aria-hidden="true">
+          <span>
+            <svg viewBox="0 0 30 36" focusable="false">
+              <path d="M4 1h14l8 8v26H4z" fill="var(--surface)" stroke="#f26b4f" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M18 1v8h8" fill="none" stroke="#f26b4f" stroke-width="2" stroke-linejoin="round"></path>
+              <rect x="5" y="20" width="20" height="9" rx="1.5" fill="#f26b4f" opacity=".22"></rect>
+              <text x="15" y="27" font-size="6.5" font-weight="700" text-anchor="middle" fill="#d9553a">PDF</text>
+            </svg>
+          </span>
+          <span>
+            <svg viewBox="0 0 30 36" focusable="false">
+              <path d="M4 1h14l8 8v26H4z" fill="var(--surface)" stroke="#4a6fc0" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M18 1v8h8" fill="none" stroke="#4a6fc0" stroke-width="2" stroke-linejoin="round"></path>
+              <rect x="5" y="20" width="20" height="9" rx="1.5" fill="#4a6fc0" opacity=".22"></rect>
+              <text x="15" y="27" font-size="5.4" font-weight="700" text-anchor="middle" fill="#3f63ad">DOCX</text>
+            </svg>
+          </span>
+          <span>
+            <svg viewBox="0 0 30 36" focusable="false">
+              <path d="M4 1h14l8 8v26H4z" fill="var(--surface)" stroke="#a35c96" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M18 1v8h8" fill="none" stroke="#a35c96" stroke-width="2" stroke-linejoin="round"></path>
+              <rect x="5" y="20" width="20" height="9" rx="1.5" fill="#a35c96" opacity=".22"></rect>
+              <text x="15" y="27" font-size="6.5" font-weight="700" text-anchor="middle" fill="#8f4c83">JPG</text>
+            </svg>
+          </span>
+          <span>
+            <svg viewBox="0 0 30 36" focusable="false">
+              <path d="M4 1h14l8 8v26H4z" fill="var(--surface)" stroke="#5aa646" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M18 1v8h8" fill="none" stroke="#5aa646" stroke-width="2" stroke-linejoin="round"></path>
+              <rect x="5" y="20" width="20" height="9" rx="1.5" fill="#5aa646" opacity=".22"></rect>
+              <text x="15" y="27" font-size="5.4" font-weight="700" text-anchor="middle" fill="#457f33">XLSX</text>
+            </svg>
+          </span>
+        </div>
 
         <div class="filters" role="group" aria-label="Filter tools by category">
           <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -109,7 +151,7 @@
         </div>
 
         <ul class="tool-grid">
-          <li data-category="organize">
+          <li data-category="organize" style="--i:0">
             <a class="tool-card" href="merge-pdf.html" id="tool-merge-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#4f46e5">
@@ -126,7 +168,7 @@
             </a>
           </li>
 
-          <li data-category="organize">
+          <li data-category="organize" style="--i:1">
             <a class="tool-card" href="split-pdf.html" id="tool-split-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#0ea5e9">
@@ -143,7 +185,7 @@
             </a>
           </li>
 
-          <li data-category="optimize">
+          <li data-category="optimize" style="--i:2">
             <a class="tool-card" href="compress-pdf.html" id="tool-compress-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#0d9488">
@@ -160,7 +202,7 @@
             </a>
           </li>
 
-          <li data-category="edit">
+          <li data-category="edit" style="--i:3">
             <a class="tool-card" href="rotate-pdf.html" id="tool-rotate-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#7c3aed">
@@ -176,7 +218,7 @@
             </a>
           </li>
 
-          <li data-category="organize">
+          <li data-category="organize" style="--i:4">
             <a class="tool-card" href="organize-pdf.html" id="tool-organize-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#2563eb">
@@ -193,7 +235,7 @@
             </a>
           </li>
 
-          <li data-category="organize">
+          <li data-category="organize" style="--i:5">
             <a class="tool-card" href="delete-pages.html" id="tool-delete-pages">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#e11d48">
@@ -210,7 +252,7 @@
             </a>
           </li>
 
-          <li data-category="edit">
+          <li data-category="edit" style="--i:6">
             <a class="tool-card" href="page-numbers.html" id="tool-page-numbers">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#059669">
@@ -227,7 +269,7 @@
             </a>
           </li>
 
-          <li data-category="security">
+          <li data-category="edit" style="--i:7">
             <a class="tool-card" href="watermark.html" id="tool-watermark">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#0891b2">
@@ -242,7 +284,7 @@
             </a>
           </li>
 
-          <li data-category="convert">
+          <li data-category="convert" style="--i:8">
             <a class="tool-card" href="jpg-to-pdf.html" id="tool-jpg-to-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#d97706">
@@ -260,7 +302,7 @@
             </a>
           </li>
 
-          <li data-category="convert">
+          <li data-category="convert" style="--i:9">
             <a class="tool-card" href="pdf-to-jpg.html" id="tool-pdf-to-jpg">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#ea580c">
@@ -278,7 +320,7 @@
             </a>
           </li>
 
-          <li data-category="convert">
+          <li data-category="convert" style="--i:10">
             <a class="tool-card" href="pdf-to-powerpoint.html" id="tool-pdf-to-powerpoint">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#7c3aed">
@@ -295,7 +337,7 @@
             </a>
           </li>
 
-          <li data-category="convert">
+          <li data-category="convert" style="--i:11">
             <a class="tool-card" href="word-to-pdf.html" id="tool-word-to-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#2563eb">
@@ -313,7 +355,7 @@
             </a>
           </li>
 
-          <li data-category="convert">
+          <li data-category="convert" style="--i:12">
             <a class="tool-card" href="excel-to-pdf.html" id="tool-excel-to-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#059669">
@@ -329,7 +371,7 @@
             </a>
           </li>
 
-          <li data-category="convert">
+          <li data-category="convert" style="--i:13">
             <a class="tool-card" href="pdf-to-word.html" id="tool-pdf-to-word">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#0ea5e9">
@@ -347,7 +389,7 @@
             </a>
           </li>
 
-          <li data-category="convert">
+          <li data-category="convert" style="--i:14">
             <a class="tool-card" href="html-to-pdf.html" id="tool-html-to-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#9333ea">
@@ -364,7 +406,7 @@
             </a>
           </li>
 
-          <li data-category="edit">
+          <li data-category="edit" style="--i:15">
             <a class="tool-card" href="crop-pdf.html" id="tool-crop-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#db2777">
@@ -379,7 +421,7 @@
             </a>
           </li>
 
-          <li data-category="security">
+          <li data-category="security" style="--i:16">
             <a class="tool-card" href="protect-pdf.html" id="tool-protect-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#2563eb">
@@ -394,7 +436,7 @@
             </a>
           </li>
 
-          <li data-category="security">
+          <li data-category="security" style="--i:17">
             <a class="tool-card" href="unlock-pdf.html" id="tool-unlock-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#0f766e">
@@ -410,7 +452,7 @@
             </a>
           </li>
 
-          <li data-category="security">
+          <li data-category="edit" style="--i:18">
             <a class="tool-card" href="sign-pdf.html" id="tool-sign-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#7c3aed">
@@ -425,7 +467,7 @@
             </a>
           </li>
 
-          <li data-category="edit">
+          <li data-category="edit" style="--i:19">
             <a class="tool-card" href="edit-pdf.html" id="tool-edit-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#b45309">
@@ -440,7 +482,7 @@
             </a>
           </li>
 
-          <li data-category="security">
+          <li data-category="security" style="--i:20">
             <a class="tool-card" href="redact-pdf.html" id="tool-redact-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#475569">
@@ -457,7 +499,7 @@
             </a>
           </li>
 
-          <li data-category="optimize">
+          <li data-category="optimize" style="--i:21">
             <a class="tool-card" href="repair-pdf.html" id="tool-repair-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#0d9488">
@@ -475,7 +517,7 @@
             </a>
           </li>
 
-          <li data-category="optimize">
+          <li data-category="optimize" style="--i:22">
             <a class="tool-card" href="ocr-pdf.html" id="tool-ocr-pdf">
               <span class="card-head">
                 <span class="card-icon" style="--ic:#4f46e5">

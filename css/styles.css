@@ -2377,3 +2377,455 @@ html[data-theme="dark"] .notice-warn {
   padding: 0.35rem 0.5rem;
   border: 1px solid #d8d9e4;
 }
+
+/* =======================================================================
+   Category colours and motion
+   Five families, each with a tile colour, a soft tint, a deep shade for
+   filled buttons, and an accent for text and borders. Dark mode keeps the
+   same families with lighter accents so text stays readable (WCAG AA).
+   ======================================================================= */
+:root {
+  --cat-organize: #d9553a;
+  --cat-organize-tile: #f26b4f;
+  --cat-organize-soft: #fff0ec;
+  --cat-organize-deep: #b8412a;
+
+  --cat-optimize: #457f33;
+  --cat-optimize-tile: #5aa646;
+  --cat-optimize-soft: #eef7ea;
+  --cat-optimize-deep: #3d7129;
+
+  --cat-convert: #3f63ad;
+  --cat-convert-tile: #4a6fc0;
+  --cat-convert-soft: #eaf0fb;
+  --cat-convert-deep: #34518f;
+
+  --cat-edit: #8f4c83;
+  --cat-edit-tile: #a35c96;
+  --cat-edit-soft: #f6ebf4;
+  --cat-edit-deep: #7c3f71;
+
+  --cat-security: #24737f;
+  --cat-security-tile: #2f8f9d;
+  --cat-security-soft: #e6f4f6;
+  --cat-security-deep: #1f6570;
+}
+
+html[data-theme="dark"] {
+  --cat-organize: #ffa48d;
+  --cat-organize-soft: #3a201a;
+  --cat-organize-deep: #b8412a;
+
+  --cat-optimize: #a3d791;
+  --cat-optimize-soft: #212e1c;
+  --cat-optimize-deep: #3d7129;
+
+  --cat-convert: #a2bdf5;
+  --cat-convert-soft: #1d2438;
+  --cat-convert-deep: #34518f;
+
+  --cat-edit: #dda6d2;
+  --cat-edit-soft: #2e202e;
+  --cat-edit-deep: #7c3f71;
+
+  --cat-security: #86d3dd;
+  --cat-security-soft: #162f33;
+  --cat-security-deep: #1f6570;
+}
+
+/* A card, a pill or a tool page picks up its family from these hooks. */
+[data-category="organize"],
+[data-filter="organize"],
+body[data-cat="organize"] {
+  --cat: var(--cat-organize);
+  --cat-tile: var(--cat-organize-tile);
+  --cat-soft: var(--cat-organize-soft);
+  --cat-deep: var(--cat-organize-deep);
+}
+
+[data-category="optimize"],
+[data-filter="optimize"],
+body[data-cat="optimize"] {
+  --cat: var(--cat-optimize);
+  --cat-tile: var(--cat-optimize-tile);
+  --cat-soft: var(--cat-optimize-soft);
+  --cat-deep: var(--cat-optimize-deep);
+}
+
+[data-category="convert"],
+[data-filter="convert"],
+body[data-cat="convert"] {
+  --cat: var(--cat-convert);
+  --cat-tile: var(--cat-convert-tile);
+  --cat-soft: var(--cat-convert-soft);
+  --cat-deep: var(--cat-convert-deep);
+}
+
+[data-category="edit"],
+[data-filter="edit"],
+body[data-cat="edit"] {
+  --cat: var(--cat-edit);
+  --cat-tile: var(--cat-edit-tile);
+  --cat-soft: var(--cat-edit-soft);
+  --cat-deep: var(--cat-edit-deep);
+}
+
+[data-category="security"],
+[data-filter="security"],
+body[data-cat="security"] {
+  --cat: var(--cat-security);
+  --cat-tile: var(--cat-security-tile);
+  --cat-soft: var(--cat-security-soft);
+  --cat-deep: var(--cat-security-deep);
+}
+
+/* ---------- Tool cards ---------- */
+.tool-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tool-card:hover,
+.tool-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--cat, var(--accent)) 55%, var(--border));
+  box-shadow: 0 18px 30px -20px color-mix(in srgb, var(--cat, var(--accent)) 70%, transparent),
+    0 6px 14px -10px color-mix(in srgb, var(--cat, var(--accent)) 55%, transparent);
+}
+
+.tool-card .card-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--cat-tile, var(--accent));
+  color: #ffffff;
+  box-shadow: 0 8px 16px -12px color-mix(in srgb, var(--cat-tile, var(--accent)) 90%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* The second tone: a soft light shape inside the tile. */
+.tool-card .card-icon::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  bottom: -18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .tool-card .card-icon {
+  background: var(--cat-tile, var(--accent));
+  color: #ffffff;
+}
+
+.tool-card .card-icon .icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+  position: relative;
+  z-index: 1;
+}
+
+.tool-card:hover .card-icon,
+.tool-card:focus-visible .card-icon {
+  animation: tile-tilt 0.42s ease;
+}
+
+@keyframes tile-tilt {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(-7deg) scale(1.08); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* Cards arrive one after another, all inside 600 ms. */
+.tool-grid > li {
+  animation: card-in 0.36s cubic-bezier(0.22, 0.68, 0.35, 1) both;
+  animation-delay: calc(var(--i, 0) * 11ms);
+}
+
+.tool-grid > li[hidden] {
+  animation: none;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Filter pills ---------- */
+.pill {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pill[aria-pressed="true"] {
+  background: var(--cat-deep, var(--accent));
+  border-color: var(--cat-deep, var(--accent));
+  color: #ffffff;
+  box-shadow: 0 6px 14px -10px color-mix(in srgb, var(--cat-deep, var(--accent)) 90%, transparent);
+}
+
+.pill[aria-pressed="true"]:hover {
+  background: color-mix(in srgb, var(--cat-deep, var(--accent)) 88%, #000);
+  border-color: color-mix(in srgb, var(--cat-deep, var(--accent)) 88%, #000);
+  color: #ffffff;
+}
+
+.pill[aria-pressed="false"]:hover {
+  color: var(--cat, var(--ink));
+  border-color: color-mix(in srgb, var(--cat, var(--accent)) 55%, var(--border));
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.12s ease, box-shadow 0.2s ease, background-image 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--cat-deep, var(--accent));
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+  border-color: color-mix(in srgb, var(--cat-deep, var(--accent)) 85%, #000);
+  color: #ffffff;
+  box-shadow: 0 8px 16px -12px color-mix(in srgb, var(--cat-deep, var(--accent)) 90%, transparent);
+}
+
+.btn-primary:hover {
+  background-color: color-mix(in srgb, var(--cat-deep, var(--accent)) 88%, #000);
+  border-color: color-mix(in srgb, var(--cat-deep, var(--accent)) 80%, #000);
+  color: #ffffff;
+}
+
+.btn:active:not([disabled]) {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: none;
+}
+
+/* ---------- Hero background ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -12% -10% auto -10%;
+  height: 118%;
+  z-index: -1;
+  pointer-events: none;
+  /* Fade the colour into the page so the band has no hard edge. */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 58%, transparent 96%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 58%, transparent 96%);
+}
+
+.hero-bg span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(86px);
+  opacity: 0.26;
+  will-change: transform;
+}
+
+.hero-bg .b1 { width: 320px; height: 320px; left: 6%; top: 4%; background: var(--cat-organize-tile); animation: drift 26s ease-in-out infinite; }
+.hero-bg .b2 { width: 280px; height: 280px; left: 34%; top: -8%; background: var(--cat-convert-tile); animation: drift 31s ease-in-out infinite reverse; }
+.hero-bg .b3 { width: 260px; height: 260px; right: 16%; top: 6%; background: var(--cat-edit-tile); animation: drift 24s ease-in-out infinite 2s; }
+.hero-bg .b4 { width: 240px; height: 240px; left: 22%; bottom: -6%; background: var(--cat-security-tile); animation: drift 29s ease-in-out infinite 1s; }
+.hero-bg .b5 { width: 300px; height: 300px; right: 4%; bottom: -14%; background: var(--cat-optimize-tile); animation: drift 34s ease-in-out infinite 3s; }
+
+html[data-theme="dark"] .hero-bg span {
+  opacity: 0.22;
+  filter: blur(92px);
+}
+
+.hero {
+  padding: 4.5rem 0 2.4rem;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+  66% { transform: translate3d(-14px, 12px, 0) scale(0.97); }
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-hl {
+  background-image: linear-gradient(92deg, var(--accent) 8%, #a35c96 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="dark"] .hero-hl {
+  background-image: linear-gradient(92deg, #a5a1ff 8%, #dda6d2 92%);
+}
+
+/* Floating file-type icons under the hero text. */
+.hero-files {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+  pointer-events: none;
+}
+
+.hero-files span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 62px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 20px -16px rgba(30, 32, 60, 0.7);
+  animation: bob 5.2s ease-in-out infinite;
+}
+
+.hero-files span:nth-child(2) { animation-delay: 0.7s; }
+.hero-files span:nth-child(3) { animation-delay: 1.4s; }
+.hero-files span:nth-child(4) { animation-delay: 2.1s; }
+
+.hero-files svg {
+  width: 30px;
+  height: 36px;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ---------- Tool page tints ---------- */
+/* A soft wash of the tool's colour behind the title and the dropzone. */
+body[data-cat] main {
+  background-image: radial-gradient(130% 300px at 50% -80px, var(--cat-soft) 0%, transparent 72%);
+  background-repeat: no-repeat;
+}
+
+body[data-cat] .page-head .eyebrow {
+  background: var(--cat-soft);
+  color: var(--cat);
+  border-color: color-mix(in srgb, var(--cat) 30%, var(--border));
+}
+
+body[data-cat] .dropzone {
+  border-color: color-mix(in srgb, var(--cat) 45%, var(--border));
+}
+
+body[data-cat] .dropzone:hover,
+body[data-cat] .dropzone:focus-visible {
+  border-color: var(--cat);
+  background: color-mix(in srgb, var(--cat-soft) 65%, var(--surface));
+}
+
+body[data-cat] .dropzone.is-dragging,
+body[data-cat] .dropzone.is-dragover {
+  border-color: var(--cat);
+  background: var(--cat-soft);
+  transform: scale(1.01);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--cat) 12%, transparent);
+}
+
+body[data-cat] .dropzone-icon {
+  color: var(--cat);
+  background: var(--cat-soft);
+  animation: upload-pulse 2.6s ease-in-out infinite;
+}
+
+body[data-cat] .dropzone-link {
+  color: var(--cat);
+}
+
+@keyframes upload-pulse {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 color-mix(in srgb, var(--cat) 24%, transparent); }
+  50% { transform: translateY(-3px); box-shadow: 0 0 0 8px color-mix(in srgb, var(--cat) 6%, transparent); }
+}
+
+body[data-cat] .progress-bar {
+  background-image: linear-gradient(90deg, var(--cat), color-mix(in srgb, var(--cat) 60%, #ffffff));
+}
+
+body[data-cat] .file-chip .icon,
+body[data-cat] .tool-actions .icon {
+  color: inherit;
+}
+
+body[data-cat] .result-icon {
+  background: var(--cat-deep);
+}
+
+/* The tick draws itself when a result appears. */
+.result-icon svg path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: tick-draw 0.42s 0.06s ease forwards;
+}
+
+.result {
+  animation: result-in 0.3s ease both;
+}
+
+@keyframes tick-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes result-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Smooth filter changes: the grid eases rather than jumps. */
+.tool-grid {
+  transition: opacity 0.2s ease;
+}
+
+.tool-card {
+  will-change: transform;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tool-grid > li,
+  .hero-bg span,
+  .hero-files span,
+  body[data-cat] .dropzone-icon,
+  .result,
+  .result-icon svg path,
+  .tool-card:hover .card-icon,
+  .tool-card:focus-visible .card-icon {
+    animation: none !important;
+  }
+
+  .result-icon svg path {
+    stroke-dashoffset: 0;
+  }
+
+  .tool-card,
+  .pill,
+  .btn,
+  .dropzone,
+  .card-icon {
+    transition: none !important;
+  }
+
+  .tool-card:hover,
+  .tool-card:focus-visible {
+    transform: none;
+  }
+
+  .btn:active:not([disabled]) {
+    transform: none;
+  }
+}
