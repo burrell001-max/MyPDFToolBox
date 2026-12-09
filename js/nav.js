@@ -191,25 +191,22 @@
         items: [
           { title: "Page Numbers", icon: "numbers", href: "page-numbers.html" },
           { title: "Watermark", icon: "watermark", href: "watermark.html" },
-          { title: "Crop PDF", icon: "crop", href: "crop-pdf.html" }
-          /* Not built yet. To restore, uncomment this line (keep the comma):
-          , { title: "Edit PDF", icon: "pencil", soon: true }
-          */
+          { title: "Crop PDF", icon: "crop", href: "crop-pdf.html" },
+          { title: "Edit PDF", icon: "pencil", href: "edit-pdf.html" }
         ]
       }
-      /* The whole Security group is not built yet, so it is parked here while
-         there is nothing in it to show. To restore it, uncomment this block:
       ,
       {
         title: "Security",
         items: [
-          { title: "Protect PDF", icon: "shield", soon: true },
-          { title: "Unlock PDF", icon: "unlock", soon: true },
-          { title: "Sign PDF", icon: "signature", soon: true },
-          { title: "Redact PDF", icon: "redact", soon: true }
+          { title: "Protect PDF", icon: "shield", href: "protect-pdf.html" },
+          { title: "Unlock PDF", icon: "unlock", href: "unlock-pdf.html" },
+          { title: "Sign PDF", icon: "signature", href: "sign-pdf.html" }
+          /* Redact PDF is next. To show it, uncomment this line (keep the comma):
+          , { title: "Redact PDF", icon: "redact", soon: true }
+          */
         ]
       }
-      */
     ]
   };
 

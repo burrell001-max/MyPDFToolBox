@@ -25,7 +25,9 @@ const TYPES = {
   ".woff2": "font/woff2",
   ".pdf": "application/pdf",
   ".txt": "text/plain; charset=utf-8",
-  ".xml": "application/xml; charset=utf-8"
+  ".xml": "application/xml; charset=utf-8",
+  ".wasm": "application/wasm",
+  ".gz": "application/gzip"
 };
 
 const server = http.createServer((request, response) => {

@@ -696,6 +696,22 @@ html[data-theme="dark"] .card-icon {
   color: var(--accent-text);
 }
 
+/* The same badge, usable on its own where a page adds it next to a heading. */
+.badge-basic {
+  display: inline-block;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  background: var(--accent-tint);
+  color: var(--accent-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
 .tool-card.is-soon {
   background: color-mix(in srgb, var(--surface) 88%, var(--bg));
   cursor: default;

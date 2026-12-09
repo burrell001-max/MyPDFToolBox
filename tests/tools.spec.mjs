@@ -20,7 +20,9 @@ const ENGINE_CHECKS = {
   mammoth: "typeof window.mammoth === 'object'",
   html2pdf: "typeof window.html2pdf === 'function'",
   xlsx: "typeof window.XLSX === 'object'",
-  jspdf: "!!(window.jspdf && window.jspdf.jsPDF)"
+  jspdf: "!!(window.jspdf && window.jspdf.jsPDF)",
+  qpdf: "typeof window.Module === 'function'",
+  tesseract: "typeof window.Tesseract === 'object'"
 };
 
 const TOOLS = [
@@ -44,7 +46,11 @@ const TOOLS = [
   { page: "word-to-pdf.html", heading: "Word to PDF", primary: "#apply-btn", engines: ["mammoth", "html2pdf"] },
   { page: "excel-to-pdf.html", heading: "Excel to PDF", primary: "#apply-btn", engines: ["xlsx", "jspdf"] },
   { page: "pdf-to-word.html", heading: "PDF to Word", primary: "#apply-btn", engines: ["pdfjs", "docx", "tools"] },
-  { page: "html-to-pdf.html", heading: "HTML to PDF", primary: "#apply-btn", engines: ["html2pdf"], noDropzone: true }
+  { page: "html-to-pdf.html", heading: "HTML to PDF", primary: "#apply-btn", engines: ["html2pdf"], noDropzone: true },
+  { page: "sign-pdf.html", heading: "Sign PDF", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "tools"] },
+  { page: "edit-pdf.html", heading: "Edit PDF", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "tools"] },
+  { page: "protect-pdf.html", heading: "Protect PDF", primary: "#apply-btn", engines: ["pdfjs", "qpdf"] },
+  { page: "unlock-pdf.html", heading: "Unlock PDF files", primary: "#apply-btn", engines: ["pdfjs", "qpdf"] }
 ];
 
 for (const tool of TOOLS) {
