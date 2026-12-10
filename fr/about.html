@@ -87,7 +87,7 @@
         <p><strong>Gratuit, vraiment.</strong> Sans abonnement, sans limite de pages, sans filigrane sur votre travail. Si un outil ne sait pas encore faire ce qu'il vous faut, il le dit sur sa carte au lieu de vous demander de vous inscrire pour le découvrir.</p>
 
         <h2 id="how-it-works">Comment ça marche</h2>
-        <p>Quand vous choisissez des fichiers, le navigateur les lit en mémoire avec l’API File. La page utilise ensuite des bibliothèques open source servies depuis ce site : <strong>pdf-lib</strong> to copy and write PDF pages, <strong>pdf.js</strong> pour dessiner les aperçus de pages, et des convertisseurs comme PptxGenJS, mammoth, SheetJS et html2pdf pour les formats Office et HTML. Le fichier final est renvoyé à votre navigateur sous forme de blob, et le bouton de téléchargement ne fait que l'enregistrer.</p>
+        <p>Quand vous choisissez des fichiers, le navigateur les lit en mémoire avec l’API File. La page utilise ensuite des bibliothèques open source servies depuis ce site : <strong>pdf-lib</strong> pour copier et écrire des pages PDF, <strong>pdf.js</strong> pour dessiner les aperçus de pages, et des convertisseurs comme PptxGenJS, mammoth, SheetJS et html2pdf pour les formats Office et HTML. Le fichier final est renvoyé à votre navigateur sous forme de blob, et le bouton de téléchargement ne fait que l'enregistrer.</p>
         <p>Comme rien n'est transmis, quelques conséquences vont de soi :</p>
         <ul>
           <li>La fusion fonctionne dans l'avion, sur un Wi-Fi d'hôtel et en mode avion après la première visite.</li>
@@ -98,13 +98,13 @@
         <h2 id="faq">Questions fréquentes</h2>
 
         <h3>Mes fichiers ne sont vraiment pas envoyés ?</h3>
-        <p>Correct. You can confirm it yourself: open your browser's developer tools, switch to the Network panel, and merge a file. You will see the page's own scripts and fonts, but no request carrying your document.</p>
+        <p>C'est exact. Vous pouvez le vérifier vous-même : ouvrez les outils de développement du navigateur, passez au panneau Réseau et fusionnez un fichier. Vous verrez les scripts et les polices de la page, mais aucune requête qui transporte votre document.</p>
 
         <h3>Pourquoi le bouton de fusion ne fait-il parfois rien ?</h3>
         <p>Il reste inactif tant qu'au moins un fichier n'est pas dans la liste. Si un PDF est protégé par mot de passe, l'outil vous dit lequel : déverrouillez ou réenregistrez ce fichier sans mot de passe, puis ajoutez-le de nouveau.</p>
 
         <h3>Y a-t-il une limite de taille de fichier ?</h3>
-        <p>No fixed limit is imposed, but everything happens in your tab's memory. A few dozen normal PDFs are fine; a folder of 300&nbsp;MB scans will feel slow on a modest laptop. Close other heavy tabs if a big merge stalls.</p>
+        <p>Aucune limite fixe n'est imposée, mais tout se passe dans la mémoire de votre onglet. Quelques dizaines de PDF ordinaires passent bien ; un dossier de 300&nbsp;Mo de scans sera lent sur un ordinateur portable modeste. Fermez les autres onglets lourds si une grosse fusion bloque.</p>
 
         <h3>Puis-je utiliser le résultat à des fins commerciales ?</h3>
         <p>Oui. Le résultat est votre document, produit sur votre machine. Nous ne revendiquons aucun droit dessus — voir les <a href="terms.html">conditions d'utilisation</a>.</p>
