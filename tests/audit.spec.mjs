@@ -22,6 +22,8 @@ const languages = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "languages.
    enabled language. */
 const pages = [];
 for (const entry of fs.readdirSync(ROOT)) {
+  /* Search-engine verification files are not pages. */
+  if (/^google[0-9a-f]+\.html$/i.test(entry)) continue;
   if (entry.endsWith(".html")) pages.push(entry);
 }
 for (const code of languages) {
