@@ -72,6 +72,82 @@ test("no translated page keeps an English sentence", () => {
   }
 });
 
+/* The check above only looks for text that already has a key, so a sentence
+   with no key at all stays English and passes. This test compares the text of
+   each translated page with the English page, node by node, and fails on any
+   node that is still the English one. A brand, an address, a library name or a
+   word that every language spells the same way is not a gap. */
+const KEPT_AS_IS = new Set([
+  "hello@mypdftoolbox.com",
+  "mypdftoolbox.com",
+  "mypdftoolbox",
+  "mypdftoolbox-theme",
+  "pdf-lib",
+  "pdf.js",
+  "pdfjs",
+  "pptxgenjs",
+  "mammoth",
+  "sheetjs",
+  "html2pdf",
+  "tesseract",
+  /* The ad slot keeps the same uppercase label on every page. */
+  "advertisement"
+]);
+
+const SAME_WORD =
+  /^(pdf|pdfs|jpg|jpeg|png|gif|webp|svg|docx|doc|xlsx|xls|csv|pptx|ppt|html|css|ocr|api|faq|dpi|pt|a4|letter|blob|mypdftoolbox|contact|legal|cookies|cookie|email|domain|hosting|position|text|type|item|english|web|standard|edit)$/i;
+
+/* The parts of a page a visitor reads, in document order. */
+function textNodes(file) {
+  const html = fs
+    .readFileSync(path.join(ROOT, file), "utf8")
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ");
+  const out = [];
+  for (const match of html.matchAll(/>([^<>]+)</g)) {
+    const text = match[1].replace(/\s+/g, " ").trim();
+    if (text) out.push(text);
+  }
+  return out;
+}
+
+function englishWordsLeft(text) {
+  /* An address and a size preset read the same in every language. */
+  const plain = text.replace(/[\w.+-]+@[\w.-]+/g, " ").replace(/&[a-z]+;|&#\d+;/gi, " ");
+  return (plain.match(/[A-Za-z][A-Za-z'’-]{2,}/g) || []).filter(
+    (word) => !SAME_WORD.test(word) && !KEPT_AS_IS.has(word.toLowerCase())
+  );
+}
+
+test("no translated page keeps English text that has no key", () => {
+  const englishPages = fs
+    .readdirSync(ROOT)
+    .filter((file) => file.endsWith(".html"))
+    .sort();
+
+  for (const file of languageFiles) {
+    const code = file.replace(".json", "");
+    const offenders = [];
+    for (const page of translatedPages(code)) {
+      if (!englishPages.includes(page)) continue;
+      const source = textNodes(page);
+      const built = textNodes(path.join(code, page));
+      if (source.length !== built.length) {
+        offenders.push(
+          code + "/" + page + ": English has " + source.length + " text nodes, the page has " + built.length
+        );
+        continue;
+      }
+      for (let index = 0; index < source.length; index++) {
+        if (source[index] !== built[index]) continue;
+        if (!englishWordsLeft(built[index]).length) continue;
+        offenders.push(code + "/" + page + ": " + built[index].slice(0, 70));
+      }
+    }
+    expect(offenders.slice(0, 15), file).toEqual([]);
+  }
+});
+
 test("translated pages declare their language, canonical and alternates", () => {
   const codes = languageFiles.map((file) => file.replace(".json", ""));
   for (const code of codes) {
