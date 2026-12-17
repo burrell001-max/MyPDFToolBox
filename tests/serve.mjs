@@ -30,6 +30,13 @@ const TYPES = {
   ".gz": "application/gzip"
 };
 
+/* Tests run without third-party ad or analytics scripts. The live pages load
+   AdSense, Adsterra, Google Tag Manager and GoatCounter; remove those external
+   script tags while serving so a blocked ad network cannot fail a tool test.
+   Local scripts and the files on disk stay unchanged. */
+const EXTERNAL_SCRIPT =
+  /<script\b[^>]*\bsrc=["'](?:https?:)?\/\/[^"']+["'][^>]*>\s*<\/script>/gi;
+
 const server = http.createServer((request, response) => {
   let pathname;
   try {
@@ -51,11 +58,15 @@ const server = http.createServer((request, response) => {
       response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
       return;
     }
+    const type = TYPES[path.extname(file).toLowerCase()] || "application/octet-stream";
+    const body = type.startsWith("text/html")
+      ? Buffer.from(data.toString("utf8").replace(EXTERNAL_SCRIPT, ""), "utf8")
+      : data;
     response.writeHead(200, {
-      "Content-Type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream",
+      "Content-Type": type,
       "Cache-Control": "no-store"
     });
-    response.end(data);
+    response.end(body);
   });
 });
 
