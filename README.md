@@ -84,8 +84,10 @@ use it", "Why use this tool", five questions, and a privacy note. The text is
 written for that one tool, in `section.tool-info` with the classes `tool-intro`,
 `info-columns`, `info-steps`, `faq` and `privacy-note`; the styles are in
 `css/styles.css`. Keep it that way when a tool changes: the answer must match what
-the tool really does. There are no advertising boxes on any page — the layout is
-the tool, then the reading.
+the tool really does. Each tool page has one ad slot between the tool and the
+reading section: `aside.ad-slot` with the `ADVERTISEMENT` label and the Adsterra
+300×250 script. The slot has no border and sits centered with 22px top and bottom
+margins; its styles are in `css/styles.css`.
 | `about.html` | How it works, FAQ, promise |
 | `contact.html` | How to report a bug or request a tool |
 | `privacy.html` | Privacy policy and file-handling details |

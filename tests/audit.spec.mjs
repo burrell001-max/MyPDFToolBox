@@ -68,7 +68,15 @@ test("no page carries an empty advertising or placeholder box", () => {
   const offenders = [];
   for (const page of pages) {
     const html = read(page);
-    if (/class="[^"]*(ad-slot|advert-slot|ad-placeholder|placeholder-box|sponsored)/i.test(html)) {
+    /* A filled ad slot is allowed, but it must hold the Adsterra script. */
+    const slots = html.matchAll(/<aside\b[^>]*class="[^"]*\bad-slot\b[^"]*"[^>]*>([\s\S]*?)<\/aside>/gi);
+    for (const slot of slots) {
+      if (!slot[1].includes("atOptions") || !slot[1].includes("bicea.org")) {
+        offenders.push(page + " has an empty ad slot");
+      }
+    }
+    const rest = html.replace(/<aside\b[^>]*class="[^"]*\bad-slot\b[^"]*"[^>]*>[\s\S]*?<\/aside>/gi, "");
+    if (/class="[^"]*(ad-slot|advert-slot|ad-placeholder|placeholder-box|sponsored)/i.test(rest)) {
       offenders.push(page);
     }
   }
