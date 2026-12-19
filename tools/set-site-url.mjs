@@ -7,7 +7,7 @@
 // Sitemap: line in robots.txt. Run it with a URL argument to override:
 //   node tools/set-site-url.mjs https://example.com/
 // ---------------------------------------------------------------------------
-const SITE_URL = "https://burrell001-max.github.io/MyPDFToolBox/";
+const SITE_URL = "https://mypdftoolbox.xyz/";
 
 // Pages that carry their own canonical/og:url. index.html maps to SITE_URL itself.
 const PAGES = [
@@ -104,7 +104,9 @@ const locFor = (old) => {
     pathname = old.replace(/^https?:\/\/[^/]*/i, "") || "/";
   }
   let rest = pathname;
-  if (rest.startsWith(basePath)) rest = rest.slice(basePath.length);
+  /* The old GitHub Pages project path, for a move to a custom domain root. */
+  if (rest.startsWith("/MyPDFToolBox/")) rest = rest.slice("/MyPDFToolBox/".length);
+  if (basePath !== "/" && rest.startsWith(basePath)) rest = rest.slice(basePath.length);
   rest = rest.replace(/^\/+/, "");
   return rest ? base + rest : base;
 };

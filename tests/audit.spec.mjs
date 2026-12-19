@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.join(import.meta.dirname, "..");
-const SITE = "https://burrell001-max.github.io/MyPDFToolBox/";
+const SITE = "https://mypdftoolbox.xyz/";
 const FOOTER_PAGES = ["privacy.html", "terms.html", "about.html", "contact.html"];
 
 const languages = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "languages.json"), "utf8"))

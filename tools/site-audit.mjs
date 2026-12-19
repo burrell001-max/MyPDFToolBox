@@ -13,7 +13,7 @@
 
    Exit code is 1 when something is broken, so it can run in CI. */
 
-const BASE = (process.argv[2] || "https://burrell001-max.github.io/MyPDFToolBox/").replace(/\/?$/, "/");
+const BASE = (process.argv[2] || "https://mypdftoolbox.xyz/").replace(/\/?$/, "/");
 const ORIGIN = new URL(BASE).origin;
 const FOOTER = ["privacy.html", "terms.html", "about.html", "contact.html"];
 

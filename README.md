@@ -244,7 +244,7 @@ This folder is self-contained and has no build step:
 2. In **Settings → Pages**, pick the branch and the repository root (where `index.html`
    lives), so the site is served from `/`.
 
-The site is currently published at <https://burrell001-max.github.io/MyPDFToolBox/>
+The site is currently published at <https://mypdftoolbox.xyz/>
 from `main` / root.
 
 ### Changing the public URL

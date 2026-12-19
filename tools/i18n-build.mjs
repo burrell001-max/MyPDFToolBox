@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const SITE = "https://burrell001-max.github.io/MyPDFToolBox/";
+const SITE = "https://mypdftoolbox.xyz/";
 
 /* The language list lives in i18n/languages.json. A language appears in the
    switcher, in the hreflang links and in the sitemap only when enabled is true.
