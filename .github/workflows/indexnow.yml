@@ -82,19 +82,36 @@ jobs:
               return []
 
           all_urls = parse_sitemap(SITEMAP_URL)
+          print(f"Fetched {len(all_urls)} URL(s) from {SITEMAP_URL}")
 
           seen_urls = set()
           urls = []
+          mismatched = []
           for raw in all_urls:
-              if not raw.startswith(("http://", "https://")):
+              parsed = urllib.parse.urlparse(raw)
+              host = parsed.netloc.lower()
+              if parsed.scheme not in ("http", "https") or not host:
+                  print(f"Skipping invalid URL: {raw}", file=sys.stderr)
                   continue
-              host = urllib.parse.urlparse(raw).netloc.lower()
               if host != SITE_HOST.lower():
+                  mismatched.append(raw)
+                  print(
+                      f"Skipping URL with unexpected host {host!r} "
+                      f"(expected {SITE_HOST!r}): {raw}",
+                      file=sys.stderr,
+                  )
                   continue
               if raw in seen_urls:
                   continue
               seen_urls.add(raw)
               urls.append(raw)
+
+          if mismatched:
+              print(
+                  f"WARNING: skipped {len(mismatched)} URL(s) whose host does not "
+                  f"match SITE_HOST={SITE_HOST}",
+                  file=sys.stderr,
+              )
 
           if not urls:
               sys.exit(f"No URLs found in {SITEMAP_URL}")
