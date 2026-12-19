@@ -1,0 +1,133 @@
+name: Submit Sitemap URLs to IndexNow
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  submit-sitemap:
+    runs-on: ubuntu-latest
+    env:
+      INDEX_NOW_API_KEY: ${{ secrets.INDEX_NOW_API_KEY }}
+      SITE_HOST: mypdftoolbox.xyz
+      SITEMAP_URL: https://mypdftoolbox.xyz/sitemap.xml
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          SITE_HOST = os.environ["SITE_HOST"].strip()
+          SITEMAP_URL = os.environ["SITEMAP_URL"].strip()
+          API_KEY = os.environ.get("INDEX_NOW_API_KEY", "").strip()
+          KEY_LOCATION = f"https://{SITE_HOST}/{API_KEY}.txt"
+          ENDPOINT = "https://api.indexnow.org/indexnow"
+          BATCH_SIZE = 10000
+
+          if not SITE_HOST or not SITEMAP_URL:
+              sys.exit("SITE_HOST and SITEMAP_URL must be set")
+
+          if not API_KEY:
+              sys.exit(
+                  "INDEX_NOW_API_KEY secret is missing. Add it in "
+                  "Settings -> Secrets and variables -> Actions."
+              )
+
+          def fetch_bytes(url):
+              req = urllib.request.Request(
+                  url, headers={"User-Agent": "MyPDFToolBox-IndexNow/1.0"}
+              )
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  return resp.read()
+
+          def local_name(tag):
+              return tag.rsplit("}", 1)[-1]
+
+          def parse_sitemap(url, seen=None):
+              if seen is None:
+                  seen = set()
+              if url in seen:
+                  return []
+              seen.add(url)
+              root = ET.fromstring(fetch_bytes(url))
+              kind = local_name(root.tag)
+              if kind == "sitemapindex":
+                  urls = []
+                  for child in root:
+                      if local_name(child.tag) != "sitemap":
+                          continue
+                      for node in child:
+                          if local_name(node.tag) == "loc" and node.text:
+                              urls.extend(parse_sitemap(node.text.strip(), seen))
+                  return urls
+              if kind == "urlset":
+                  urls = []
+                  for child in root:
+                      if local_name(child.tag) != "url":
+                          continue
+                      for node in child:
+                          if local_name(node.tag) == "loc" and node.text:
+                              urls.append(node.text.strip())
+                  return urls
+              return []
+
+          all_urls = parse_sitemap(SITEMAP_URL)
+
+          seen_urls = set()
+          urls = []
+          for raw in all_urls:
+              if not raw.startswith(("http://", "https://")):
+                  continue
+              host = urllib.parse.urlparse(raw).netloc.lower()
+              if host != SITE_HOST.lower():
+                  continue
+              if raw in seen_urls:
+                  continue
+              seen_urls.add(raw)
+              urls.append(raw)
+
+          if not urls:
+              sys.exit(f"No URLs found in {SITEMAP_URL}")
+
+          print(f"Found {len(urls)} URL(s) for {SITE_HOST}")
+
+          for start in range(0, len(urls), BATCH_SIZE):
+              batch = urls[start:start + BATCH_SIZE]
+              payload = {
+                  "host": SITE_HOST,
+                  "key": API_KEY,
+                  "keyLocation": KEY_LOCATION,
+                  "urlList": batch,
+              }
+              data = json.dumps(payload).encode("utf-8")
+              req = urllib.request.Request(
+                  ENDPOINT,
+                  data=data,
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as resp:
+                      print(
+                          f"Batch {start // BATCH_SIZE + 1}: HTTP {resp.status}, "
+                          f"{len(batch)} URL(s) submitted"
+                      )
+              except urllib.error.HTTPError as exc:
+                  body = exc.read().decode("utf-8", errors="replace")
+                  print(
+                      f"IndexNow HTTP error: status={exc.code} reason={exc.reason}",
+                      file=sys.stderr,
+                  )
+                  print(f"Response body: {body}", file=sys.stderr)
+                  raise
+          PY
