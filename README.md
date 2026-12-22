@@ -84,12 +84,9 @@ use it", "Why use this tool", five questions, and a privacy note. The text is
 written for that one tool, in `section.tool-info` with the classes `tool-intro`,
 `info-columns`, `info-steps`, `faq` and `privacy-note`; the styles are in
 `css/styles.css`. Keep it that way when a tool changes: the answer must match what
-the tool really does. The home page and each tool page have one ad slot: on a
-tool page it sits between the tool and the reading section, and on the home page
-it sits between the tools and the "Why MyPDFToolBox" section. It is
-`aside.ad-slot` with the `ADVERTISEMENT` label and the Adsterra
-300×250 script. The slot has no border and sits centered with 22px top and bottom
-margins; its styles are in `css/styles.css`.
+the tool really does. The pages load no third-party advertising. Google AdSense and Google Tag Manager
+stay in the page head, and no in-page ad slot markup is used.
+
 | `about.html` | How it works, FAQ, promise |
 | `contact.html` | How to report a bug or request a tool |
 | `privacy.html` | Privacy policy and file-handling details |

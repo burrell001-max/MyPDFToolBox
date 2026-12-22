@@ -64,20 +64,15 @@ test("no page offers a tool that is not ready", () => {
   expect(offenders).toEqual([]);
 });
 
-test("no page carries an empty advertising or placeholder box", () => {
+test("no page carries an advertising or placeholder box", () => {
   const offenders = [];
   for (const page of pages) {
     const html = read(page);
-    /* A filled ad slot is allowed, but it must hold the Adsterra script. */
-    const slots = html.matchAll(/<aside\b[^>]*class="[^"]*\bad-slot\b[^"]*"[^>]*>([\s\S]*?)<\/aside>/gi);
-    for (const slot of slots) {
-      if (!slot[1].includes("atOptions") || !slot[1].includes("bicea.org")) {
-        offenders.push(page + " has an empty ad slot");
-      }
-    }
-    const rest = html.replace(/<aside\b[^>]*class="[^"]*\bad-slot\b[^"]*"[^>]*>[\s\S]*?<\/aside>/gi, "");
-    if (/class="[^"]*(ad-slot|advert-slot|ad-placeholder|placeholder-box|sponsored)/i.test(rest)) {
+    if (/class="[^"]*(ad-slot|advert-slot|ad-placeholder|placeholder-box|sponsored)/i.test(html)) {
       offenders.push(page);
+    }
+    if (/atOptions|bicea\.org|adsterra/i.test(html)) {
+      offenders.push(page + " still carries third-party ad code");
     }
   }
   expect(offenders).toEqual([]);

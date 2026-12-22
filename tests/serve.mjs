@@ -31,7 +31,7 @@ const TYPES = {
 };
 
 /* Tests run without third-party ad or analytics scripts. The live pages load
-   AdSense, Adsterra, Google Tag Manager and GoatCounter; remove those external
+   AdSense, Google Tag Manager and GoatCounter; remove those external
    script tags while serving so a blocked ad network cannot fail a tool test.
    Local scripts and the files on disk stay unchanged. */
 const EXTERNAL_SCRIPT =

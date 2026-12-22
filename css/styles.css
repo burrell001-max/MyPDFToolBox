@@ -691,49 +691,6 @@ html[data-theme="dark"] .card-icon {
   color: var(--ink-muted);
 }
 
-/* ---------- Advertisement slot ---------- */
-.ad-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 280px;
-  margin: 22px auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  text-align: center;
-}
-
-.ad-slot-label {
-  display: block;
-  margin: 0 0 6px;
-  padding: 0;
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.ad-slot .ad-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 300px;
-  max-width: 100%;
-  min-height: 250px;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.ad-slot + .tool-info {
-  margin-top: 22px;
-}
-
 /* ---------- Written content under a tool ---------- */
 .tool-info {
   max-width: 760px;
