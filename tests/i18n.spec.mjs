@@ -78,7 +78,7 @@ test("no translated page keeps an English sentence", () => {
    node that is still the English one. A brand, an address, a library name or a
    word that every language spells the same way is not a gap. */
 const KEPT_AS_IS = new Set([
-  "hello@mypdftoolbox.com",
+  "info@mypdftoolbox.xyz",
   "mypdftoolbox.com",
   "mypdftoolbox",
   "mypdftoolbox-theme",
