@@ -107,7 +107,7 @@ function headLinks(page, code) {
 
 function setDocumentHead(html, page, code) {
   const language = LIVE.find((item) => item.code === code) || LANGUAGES[0];
-  const ownUrl = SITE + (code === "en" ? "" : code + "/") + page;
+  const ownUrl = SITE + (code === "en" ? "" : code + "/") + (page === "index.html" ? (code === "en" ? "" : "index.html") : page);
 
   /* Clear the tags this script owns, so a rebuild never stacks duplicates. */
   html = html.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\r?\n?/g, "");

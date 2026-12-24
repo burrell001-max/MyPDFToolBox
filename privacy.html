@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-lang-base="" data-theme="light">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P25NKX4F"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -10,7 +11,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — MyPDFToolBox</title>
-  <meta name="description" content="MyPDFToolBox privacy policy: no file uploads, no accounts, no tracking cookies. What is stored and what is not.">
+  <meta name="description" content="MyPDFToolBox privacy policy: your files stay on your device. How cookies, Google AdSense, Google Tag Manager and analytics work.">
   <meta name="theme-color" content="#f6f6fb">
   <link rel="canonical" href="https://mypdftoolbox.xyz/privacy.html">
   <link rel="alternate" hreflang="en" href="https://mypdftoolbox.xyz/privacy.html">
@@ -25,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MyPDFToolBox">
   <meta property="og:title" content="Privacy Policy — MyPDFToolBox">
-  <meta property="og:description" content="No file uploads, no accounts, no tracking cookies.">
+  <meta property="og:description" content="Your files stay on your device. How cookies, Google AdSense and analytics work.">
   <meta property="og:url" content="https://mypdftoolbox.xyz/privacy.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link href="vendor/fonts/inter.css" rel="stylesheet">
@@ -86,7 +87,7 @@
       <div class="page-head">
         <span class="eyebrow">Legal</span>
         <h1>Privacy policy</h1>
-        <p class="page-sub">Last updated 9 December 2026. The short version: your documents stay on your device.</p>
+        <p class="page-sub">Last updated 24 December 2026. The short version: your documents stay on your device.</p>
       </div>
 
       <div class="prose">
@@ -99,24 +100,26 @@
         <ul>
           <li>No account, email address or payment details.</li>
           <li>No document contents, file names or page counts.</li>
-          <li>No advertising profiles or cross-site tracking identifiers.</li>
           <li>No session recordings, heatmaps or behavioural analytics.</li>
         </ul>
 
         <h2 id="cookies">Cookies and local storage</h2>
-        <p>This site sets no cookies. It stores exactly one value in your browser's local storage: <code>mypdftoolbox-theme</code>, which remembers whether you chose the light or dark theme. That value never leaves your device and can be cleared at any time through your browser settings.</p>
+        <p>The site itself sets no first-party cookies. It stores exactly one value in your browser's local storage: <code>mypdftoolbox-theme</code>, which remembers whether you chose the light or dark theme. That value never leaves your device and can be cleared at any time through your browser settings.</p>
+        <p>Third-party scripts load on these pages. Google Tag Manager (<code>GTM-P25NKX4F</code>) and Google AdSense (publisher ID <code>ca-pub-5783852883880667</code>) run on every page. Google and its partners may set or read advertising cookies such as <code>__gads</code>, <code>__gpi</code> and <code>IDE</code>. GoatCounter counts page views without cookies. You can block or delete cookies in your browser settings; the PDF tools still work.</p>
 
         <h2>Analytics</h2>
-        <p>This site uses GoatCounter, a privacy-friendly analytics service, to count page views. It does not use cookies, does not track you across sites, and does not collect personal information.</p>
+        <p>The site uses GoatCounter, a privacy-friendly analytics service, to count page views. GoatCounter does not use cookies, does not track you across sites and does not collect personal information. Google Tag Manager also loads on these pages and may pass page-view data to Google tags. Analytics storage is denied by default for visitors in the EEA, the UK and Switzerland until they answer the consent message.</p>
 
         <h2>Hosting</h2>
         <p>The site is served as static files by a hosting provider. Like any web server, that provider may keep standard access logs — IP address, requested page, time and user agent — for security and reliability. Those logs do not include document contents, because documents are never sent to the server.</p>
         <p>The OCR PDF tool follows the same rule. The reading engine and the language files (between 0.6 MB and 2 MB for each language) are stored here, next to the other scripts, so the first run of the tool downloads them from this site and the browser keeps them for next time. No language file and no page of your document is sent anywhere.</p>
-        <p>The web font is served by this site as well: the Inter files live in this repository, next to the converter scripts, so loading a page sends no request to any other domain. Everything the site loads — pages, styles, scripts, the converter libraries and the font files — comes from this site's own host.</p>
+        <p>The web font and the converter libraries are served by this site itself. Google Tag Manager, Google AdSense and GoatCounter load from Google and GoatCounter servers, so those requests share your IP address and browser details with those providers. Your documents are never part of those requests.</p>
 
-        <h2>Advertising</h2>
-        <p>This site shows no advertising today. No page loads an advertising script or sets an advertising cookie. If advertising is added later to cover hosting costs, this policy will be updated before any ad appears, and the network will be named here together with the data it collects and the choices you have.</p>
-
+        <h2>Advertising and Google AdSense</h2>
+        <p>This site is free and shows ads through Google AdSense (publisher ID <code>ca-pub-5783852883880667</code>). Google and third-party vendors use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet. Cookies used for advertising include <code>__gads</code>, <code>__gpi</code> and <code>IDE</code>. Your documents never leave your device, and no tool sends them to Google or to an advertiser.</p>
+        <p>You can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, at <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a> or at <a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener">www.youronlinechoices.eu</a>. Read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>. You can also block or delete cookies in your browser; the PDF tools still work.</p>
+        <h2>Consent in the EEA, the UK and Switzerland</h2>
+        <p>Visitors in the European Economic Area, the United Kingdom and Switzerland see a Google-certified consent message (Google Privacy &amp; messaging, also called Funding Choices) before advertising cookies are used. Advertising and analytics storage stay denied there (Google Consent Mode v2) until the visitor gives consent through that message. Visitors can change or withdraw their choice at any time from the privacy settings control in that message.</p>
         <h2>Children</h2>
         <p>The site is a general-purpose utility and is not directed at children under 13. Because no personal information is collected, there is nothing to delete on request.</p>
 
