@@ -91,7 +91,9 @@ const KEPT_AS_IS = new Set([
   "html2pdf",
   "tesseract",
   /* The ad slot keeps the same uppercase label on every page. */
-  "advertisement"
+  "advertisement",
+  /* Cookie name used by Google ads. */
+  "ide"
 ]);
 
 const SAME_WORD =
@@ -112,8 +114,14 @@ function textNodes(file) {
 }
 
 function englishWordsLeft(text) {
-  /* An address and a size preset read the same in every language. */
-  const plain = text.replace(/[\w.+-]+@[\w.-]+/g, " ").replace(/&[a-z]+;|&#\d+;/gi, " ");
+  /* An address and a size preset read the same in every language. So do web
+     addresses, cookie names and tracking IDs, so they are not English text. */
+  const plain = text
+    .replace(/[\w.+-]+@[\w.-]+/g, " ")
+    .replace(/\b(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/\S*)?/gi, " ")
+    .replace(/__\S+/g, " ")
+    .replace(/\S*\d\S*/g, " ")
+    .replace(/&[a-z]+;|&#\d+;/gi, " ");
   return (plain.match(/[A-Za-z][A-Za-z'’-]{2,}/g) || []).filter(
     (word) => !SAME_WORD.test(word) && !KEPT_AS_IS.has(word.toLowerCase())
   );

@@ -44,10 +44,11 @@ JPEG (so text stops being selectable) and skips the download when the result wou
 bigger than the original. PDF to JPG packs its JPEGs into a ZIP with **JSZip** from
 `vendor/`, storing the entries instead of deflating them (they are already JPEG).
 
-The five conversion tools carry a **Basic** badge and a one-line limits note under
-their title, because each approximates something a desktop suite does exactly:
-slides are page images, Word and HTML output is rasterised, spreadsheets lose merged
-cells and colours, and PDF to Word only ever sees the text layer.
+The conversion and repair tools carry a one-line limits note under their title,
+because each approximates something a desktop suite does exactly: slides are page
+images, Excel and HTML output is rasterised, spreadsheets lose merged cells and
+colours, and PDF to Word only ever sees the text layer. None of the tools carries a
+"Basic" badge; all twenty-three are labeled as working tools.
 
 The Convert PDF menu holds the seven working conversions in two columns. Every
 format that is not built yet is parked as a comment in `js/nav.js`: PowerPoint to

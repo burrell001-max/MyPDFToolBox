@@ -26,7 +26,8 @@ for (const language of LIVE) {
 }
 const PAGES = fs
   .readdirSync(ROOT)
-  .filter((name) => name.endsWith(".html"))
+  /* Search-engine verification files are not pages. */
+  .filter((name) => name.endsWith(".html") && !/^google[0-9a-f]+\.html$/i.test(name))
   .sort();
 
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", file), "utf8"));
