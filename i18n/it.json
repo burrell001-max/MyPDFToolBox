@@ -1009,7 +1009,6 @@
   "The signed PDF could not be written. The file may be damaged or use a feature this tool cannot copy.": "Impossibile scrivere il PDF firmato. Il file potrebbe essere danneggiato o usare una funzione che questo strumento non riesce a copiare.",
   "The site is a general-purpose utility and is not directed at children under 13. Because no personal information is collected, there is nothing to delete on request.": "Il sito è uno strumento generico e non è rivolto a bambini sotto i 13 anni. Poiché non vengono raccolti dati personali, non c'è nulla da cancellare su richiesta.",
   "The site is served as static files by a hosting provider. Like any web server, that provider may keep standard access logs — IP address, requested page, time and user agent — for security and reliability. Those logs do not include document contents, because documents are never sent to the server.": "Il sito è servito come file statici da un fornitore di hosting. Come ogni server web, quel fornitore può conservare registri di accesso standard — indirizzo IP, pagina richiesta, ora e agente utente — per sicurezza e affidabilità. Quei registri non contengono il contenuto dei documenti, perché i documenti non vengono mai inviati al server.",
-  "The site shows no advertising today. If advertising is added later to cover hosting costs, it will never receive your documents, and the": "Il sito oggi non mostra pubblicità. Se in seguito verrà aggiunta pubblicità per coprire i costi di hosting, non riceverà mai i tuoi documenti, e il",
   "The spreadsheet library could not be loaded. Check your connection, then reload this page.": "Impossibile caricare la libreria del foglio di calcolo. Controlla la connessione, poi ricarica questa pagina.",
   "The starting number cannot be negative.": "Il numero iniziale non può essere negativo.",
   "The text holds a character the Helvetica font cannot draw. Use plain letters, digits and common punctuation, then try again.": "Il testo contiene un carattere che il font Helvetica non sa disegnare. Usa lettere semplici, cifre e punteggiatura comune, poi riprova.",
@@ -1087,7 +1086,6 @@
   "This PDF needs a password. Use Unlock PDF first, then redact the unlocked copy.": "Questo PDF richiede una password. Usa prima Sblocca PDF, poi oscura la copia sbloccata.",
   "This PDF was made from pasted HTML, entirely in your browser.": "Questo PDF è stato creato da HTML incollato, interamente nel tuo browser.",
   "This sheet is empty, so nothing was printed for it.": "Questo foglio è vuoto, quindi non è stato stampato nulla per lui.",
-  "This site shows no advertising today. No page loads an advertising script or sets an advertising cookie. If advertising is added later to cover hosting costs, this policy will be updated before any ad appears, and the network will be named here together with the data it collects and the choices you have.": "Questo sito oggi non mostra pubblicità. Nessuna pagina carica uno script pubblicitario o imposta un cookie pubblicitario. Se in seguito la pubblicità sarà aggiunta per coprire i costi di hosting, questa informativa sarà aggiornata prima che compaia un annuncio, e la rete sarà nominata qui insieme ai dati che raccoglie e alle scelte che hai.",
   "This site uses GoatCounter, a privacy-friendly analytics service, to count page views. It does not use cookies, does not track you across sites, and does not collect personal information.": "Questo sito usa GoatCounter, un servizio di statistiche rispettoso della privacy, per contare le visualizzazioni delle pagine. Non usa cookie, non ti traccia tra siti diversi e non raccoglie informazioni personali.",
   "to copy and write PDF pages,": "per copiare e scrivere pagine PDF,",
   "What happens to the \"printing not allowed\" setting?": "Che succede all'impostazione “stampa non consentita”?",
@@ -1224,7 +1222,6 @@
   "Why was my .doc file refused?": "Perché il mio file .doc è stato rifiutato?",
   "will be created": "verrà creato",
   "Will bookmarks and form fields come across?": "I segnalibri e i campi modulo arrivano?",
-  "will describe what the network collects before any ad appears.": "descriverà cosa raccoglie la rete prima che compaia un annuncio.",
   "Will every page get the same margin?": "Ogni pagina avrà lo stesso margine?",
   "Will every PDF reader ask for the password?": "Ogni lettore PDF chiederà la password?",
   "Will my printer use the new direction?": "La mia stampante userà il nuovo orientamento?",
@@ -1331,5 +1328,6 @@
   "Your trimmed PDF is ready": "Il tuo PDF ritagliato è pronto",
   "Your unlocked PDF is ready": "Il tuo PDF sbloccato è pronto",
   "Your watermarked PDF is ready": "Il tuo PDF con filigrana è pronto",
-  "Your Word document is ready": "Il tuo documento Word è pronto"
+  "Your Word document is ready": "Il tuo documento Word è pronto",
+  "The site is free and shows ads through Google AdSense. Details are in the": "Il sito è gratuito e mostra annunci tramite Google AdSense. I dettagli sono nell'"
 }

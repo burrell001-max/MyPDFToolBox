@@ -1009,7 +1009,6 @@
   "The signed PDF could not be written. The file may be damaged or use a feature this tool cannot copy.": "PDF yang ditandatangani tidak dapat ditulis. Berkasnya mungkin rusak atau memakai fitur yang tidak dapat disalin alat ini.",
   "The site is a general-purpose utility and is not directed at children under 13. Because no personal information is collected, there is nothing to delete on request.": "Situs ini alat serba guna dan tidak ditujukan untuk anak di bawah 13 tahun. Karena tidak ada informasi pribadi yang dikumpulkan, tidak ada yang perlu dihapus berdasarkan permintaan.",
   "The site is served as static files by a hosting provider. Like any web server, that provider may keep standard access logs — IP address, requested page, time and user agent — for security and reliability. Those logs do not include document contents, because documents are never sent to the server.": "Situs ini disajikan sebagai berkas statis oleh penyedia hosting. Seperti server web mana pun, penyedia dapat menyimpan log akses standar — alamat IP, halaman yang diminta, waktu, dan user agent — untuk keamanan dan keandalan. Log itu tidak memuat isi dokumen, karena dokumen tidak pernah dikirim ke server.",
-  "The site shows no advertising today. If advertising is added later to cover hosting costs, it will never receive your documents, and the": "Situs ini belum menampilkan iklan. Bila nanti iklan ditambahkan untuk menutup biaya hosting, iklan itu tidak akan pernah menerima dokumen Anda, dan",
   "The spreadsheet library could not be loaded. Check your connection, then reload this page.": "Pustaka spreadsheet tidak dapat dimuat. Periksa koneksi, lalu muat ulang halaman ini.",
   "The starting number cannot be negative.": "Nomor awalnya tidak boleh negatif.",
   "The text holds a character the Helvetica font cannot draw. Use plain letters, digits and common punctuation, then try again.": "Teks memuat karakter yang tidak dapat digambar huruf Helvetica. Pakai huruf biasa, angka, dan tanda baca umum, lalu coba lagi.",
@@ -1087,7 +1086,6 @@
   "This PDF needs a password. Use Unlock PDF first, then redact the unlocked copy.": "PDF ini memerlukan kata sandi. Gunakan dulu Buka kunci PDF, lalu sensor salinan yang sudah terbuka.",
   "This PDF was made from pasted HTML, entirely in your browser.": "PDF ini dibuat dari HTML yang ditempel, sepenuhnya di peramban Anda.",
   "This sheet is empty, so nothing was printed for it.": "Lembar ini kosong, jadi tidak ada yang dicetak untuknya.",
-  "This site shows no advertising today. No page loads an advertising script or sets an advertising cookie. If advertising is added later to cover hosting costs, this policy will be updated before any ad appears, and the network will be named here together with the data it collects and the choices you have.": "Situs ini belum menampilkan iklan. Tidak ada halaman yang memuat skrip iklan atau memasang cookie iklan. Bila nanti iklan ditambahkan untuk menutup biaya hosting, kebijakan ini akan diperbarui sebelum iklan muncul, dan jaringan iklannya akan disebutkan di sini beserta data yang dikumpulkan dan pilihan yang Anda miliki.",
   "This site uses GoatCounter, a privacy-friendly analytics service, to count page views. It does not use cookies, does not track you across sites, and does not collect personal information.": "Situs ini memakai GoatCounter, layanan analitik yang ramah privasi, untuk menghitung kunjungan halaman. Layanan ini tidak memakai cookie, tidak melacak Anda antar situs, dan tidak mengumpulkan informasi pribadi.",
   "to copy and write PDF pages,": "untuk menyalin dan menulis halaman PDF,",
   "What happens to the \"printing not allowed\" setting?": "Apa yang terjadi pada setelan “dilarang mencetak”?",
@@ -1224,7 +1222,6 @@
   "Why was my .doc file refused?": "Mengapa berkas .doc saya ditolak?",
   "will be created": "akan dibuat",
   "Will bookmarks and form fields come across?": "Apakah bookmark dan kolom formulir ikut terbawa?",
-  "will describe what the network collects before any ad appears.": "akan menjelaskan apa yang dikumpulkan jaringan itu sebelum iklan muncul.",
   "Will every page get the same margin?": "Apakah setiap halaman mendapat margin yang sama?",
   "Will every PDF reader ask for the password?": "Apakah semua pembaca PDF meminta kata sandi?",
   "Will my printer use the new direction?": "Apakah pencetak saya memakai arah baru?",
@@ -1331,5 +1328,6 @@
   "Your trimmed PDF is ready": "PDF terpangkas Anda siap",
   "Your unlocked PDF is ready": "PDF terbuka kuncinya Anda siap",
   "Your watermarked PDF is ready": "PDF bertanda air Anda siap",
-  "Your Word document is ready": "Dokumen Word Anda siap"
+  "Your Word document is ready": "Dokumen Word Anda siap",
+  "The site is free and shows ads through Google AdSense. Details are in the": "Situs ini gratis dan menampilkan iklan melalui Google AdSense. Rinciannya ada di"
 }

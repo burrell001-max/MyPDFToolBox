@@ -1009,7 +1009,6 @@
   "The signed PDF could not be written. The file may be damaged or use a feature this tool cannot copy.": "The signed PDF could not be written. The file may be damaged or use a feature this tool cannot copy.",
   "The site is a general-purpose utility and is not directed at children under 13. Because no personal information is collected, there is nothing to delete on request.": "The site is a general-purpose utility and is not directed at children under 13. Because no personal information is collected, there is nothing to delete on request.",
   "The site is served as static files by a hosting provider. Like any web server, that provider may keep standard access logs — IP address, requested page, time and user agent — for security and reliability. Those logs do not include document contents, because documents are never sent to the server.": "The site is served as static files by a hosting provider. Like any web server, that provider may keep standard access logs — IP address, requested page, time and user agent — for security and reliability. Those logs do not include document contents, because documents are never sent to the server.",
-  "The site shows no advertising today. If advertising is added later to cover hosting costs, it will never receive your documents, and the": "The site shows no advertising today. If advertising is added later to cover hosting costs, it will never receive your documents, and the",
   "The spreadsheet library could not be loaded. Check your connection, then reload this page.": "The spreadsheet library could not be loaded. Check your connection, then reload this page.",
   "The starting number cannot be negative.": "The starting number cannot be negative.",
   "The text holds a character the Helvetica font cannot draw. Use plain letters, digits and common punctuation, then try again.": "The text holds a character the Helvetica font cannot draw. Use plain letters, digits and common punctuation, then try again.",
@@ -1087,7 +1086,6 @@
   "This PDF needs a password. Use Unlock PDF first, then redact the unlocked copy.": "This PDF needs a password. Use Unlock PDF first, then redact the unlocked copy.",
   "This PDF was made from pasted HTML, entirely in your browser.": "This PDF was made from pasted HTML, entirely in your browser.",
   "This sheet is empty, so nothing was printed for it.": "This sheet is empty, so nothing was printed for it.",
-  "This site shows no advertising today. No page loads an advertising script or sets an advertising cookie. If advertising is added later to cover hosting costs, this policy will be updated before any ad appears, and the network will be named here together with the data it collects and the choices you have.": "This site shows no advertising today. No page loads an advertising script or sets an advertising cookie. If advertising is added later to cover hosting costs, this policy will be updated before any ad appears, and the network will be named here together with the data it collects and the choices you have.",
   "This site uses GoatCounter, a privacy-friendly analytics service, to count page views. It does not use cookies, does not track you across sites, and does not collect personal information.": "This site uses GoatCounter, a privacy-friendly analytics service, to count page views. It does not use cookies, does not track you across sites, and does not collect personal information.",
   "to copy and write PDF pages,": "to copy and write PDF pages,",
   "What happens to the \"printing not allowed\" setting?": "What happens to the \"printing not allowed\" setting?",
@@ -1224,7 +1222,6 @@
   "Why was my .doc file refused?": "Why was my .doc file refused?",
   "will be created": "will be created",
   "Will bookmarks and form fields come across?": "Will bookmarks and form fields come across?",
-  "will describe what the network collects before any ad appears.": "will describe what the network collects before any ad appears.",
   "Will every page get the same margin?": "Will every page get the same margin?",
   "Will every PDF reader ask for the password?": "Will every PDF reader ask for the password?",
   "Will my printer use the new direction?": "Will my printer use the new direction?",
@@ -1331,5 +1328,6 @@
   "Your trimmed PDF is ready": "Your trimmed PDF is ready",
   "Your unlocked PDF is ready": "Your unlocked PDF is ready",
   "Your watermarked PDF is ready": "Your watermarked PDF is ready",
-  "Your Word document is ready": "Your Word document is ready"
+  "Your Word document is ready": "Your Word document is ready",
+  "The site is free and shows ads through Google AdSense. Details are in the": "The site is free and shows ads through Google AdSense. Details are in the"
 }
