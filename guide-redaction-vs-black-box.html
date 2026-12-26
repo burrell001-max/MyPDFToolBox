@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang-base="" data-theme="light">
+<head>
+<script src="/gfc-consent.js"></script>
+<script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({ mypdftoolbox_ads: "off" });</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P25NKX4F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redaction vs a Black Box — MyPDFToolBox</title>
+  <meta name="description" content="A black rectangle covers text; redaction removes it. How Edit PDF and Redact PDF differ, and what each one leaves in the file.">
+  <meta name="theme-color" content="#f6f6fb">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
+  <link rel="canonical" href="https://mypdftoolbox.xyz/guide-redaction-vs-black-box.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Redaction vs a Black Box — MyPDFToolBox">
+  <meta property="og:description" content="A black rectangle covers text; redaction removes it. How Edit PDF and Redact PDF differ, and what each one leaves in the file.">
+  <meta property="og:url" content="https://mypdftoolbox.xyz/guide-redaction-vs-black-box.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+<script data-goatcounter="https://mypdftoolbox.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="index.html#tools">All PDF Tools</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Guide</span>
+        <h1>Redaction is not the same as a black box</h1>
+        <p class="page-sub">Covering a name with a black rectangle looks safe on screen. In many PDFs the words are still underneath and can be copied out. Here is the difference, and how our tools handle it.</p>
+      </div>
+
+      <div class="prose">
+
+        <p>The word redaction means removing information from a document before it is shared. Drawing a solid rectangle over a line is a different operation: it hides the line from view but often leaves the original words in the file.</p>
+
+        <h2>What a black box does</h2>
+        <p>In <a href="edit-pdf.html">Edit PDF</a>, the Box tool draws a filled rectangle on top of the page as a separate object. The text underneath is not changed. A reader who selects the area, uses a text extraction tool or opens the PDF in an editor can still copy the words under the box, and anyone who deletes the rectangle sees the full line again. The same goes for a <a href="watermark.html">watermark</a>: it is a visible label added over the page, not a lock and not a removal.</p>
+        <p>A box is still useful when you want to point at something, or to mark an area so a human reader skips it. It is not enough when the goal is to make the text impossible to recover.</p>
+
+        <h2>What Redact PDF does</h2>
+        <p><a href="redact-pdf.html">Redact PDF</a> works differently. You drag boxes over the words to hide, and the tool then redraws every page in the browser as a picture, paints the boxes in black on that picture, and writes a new PDF containing only the pictures. There is no text layer left in the download for any page, not only the boxed lines. Words that were covered are not hidden somewhere in the file; they are no longer there.</p>
+        <p>That is why a redacted file is safe to send to someone who should not learn the hidden details, provided your boxes cover the whole of each line you meant to remove, including names, numbers, initials and any signature.</p>
+
+        <h2>What you lose</h2>
+        <p>Because every page becomes an image, the result behaves like a scan. Text cannot be selected, copied or searched, and a screen reader cannot read it. Links, form fields, buttons and bookmarks are dropped. The file usually gets larger, because a page of typed text takes more room as a picture. If you still need searchable text, run the redacted copy through <a href="ocr-pdf.html">OCR PDF</a>; it adds a fresh text layer over the visible words only.</p>
+        <p>Check the download before you send it: open it in your usual reader, try to select a hidden word and look at the page at a large zoom. A box that stops a little short of the text leaves the rest readable. For a quick test, copy everything on the page and search the copied text for the words you meant to remove.</p>
+
+        <h2>Do not use Crop PDF to hide text</h2>
+        <p><a href="crop-pdf.html">Crop PDF</a> changes the visible page box. Content outside the new box is hidden from view, but it stays inside the file and can be shown again by changing the page box or opening the file in an editor. The Crop PDF page says the same thing in its questions. Use Redact PDF when information must really be removed.</p>
+
+        <h2>Limits of the tools</h2>
+        <p>Both tools run inside the browser tab. A file over 25 MB shows a warning, and a file over 100 MB is refused before it is read. Redact PDF draws each page at twice its normal size and caps very wide pages so one page cannot exhaust memory. Keep the original PDF until you have checked the redacted copy.</p>
+
+        <p>See also: <a href="redact-pdf.html">Redact PDF</a>, <a href="guide-why-pdf-wont-shrink.html">Why a PDF will not shrink</a>, <a href="privacy.html#file-handling">How files are handled</a>.</p>
+      
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Small, focused PDF tools that run entirely in your browser. No uploads, no accounts, no watermarks.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Footer">
+          <div class="footer-col">
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#tools">All PDF tools</a></li>
+              <li><a href="merge-pdf.html">Merge PDF</a></li>
+              <li><a href="split-pdf.html">Split PDF</a></li>
+              <li><a href="compress-pdf.html">Compress PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">How it works</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">File handling</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of use</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="about.html#promise">Our promise</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Free tools for everyday documents.</p>
+        <p>Made to run in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/languages.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

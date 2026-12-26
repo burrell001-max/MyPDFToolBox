@@ -27,7 +27,7 @@ for (const language of LIVE) {
 const PAGES = fs
   .readdirSync(ROOT)
   /* Search-engine verification files are not pages. */
-  .filter((name) => name.endsWith(".html") && !/^google[0-9a-f]+\.html$/i.test(name))
+  .filter((name) => name.endsWith(".html") && !/^google[0-9a-f]+\.html$/i.test(name) && !name.startsWith("guide-"))
   .sort();
 
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", file), "utf8"));
@@ -194,6 +194,8 @@ for (const code of translatedCodes) {
   for (const url of englishUrls) {
     if (!url.startsWith(SITE)) continue;
     const local = url.slice(SITE.length);
+    /* Guides are written in English only. */
+    if (local.startsWith("guide-")) continue;
     extra +=
       "  <url>\n    <loc>" + SITE + code + "/" + local + "</loc>\n" +
       "    <lastmod>2026-12-09</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n";

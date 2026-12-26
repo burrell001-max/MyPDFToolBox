@@ -53,7 +53,7 @@ const TOOLS = [
   { page: "unlock-pdf.html", heading: "Unlock PDF files", primary: "#apply-btn", engines: ["pdfjs", "qpdf"] },
   { page: "redact-pdf.html", heading: "Redact PDF", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "tools"] },
   { page: "ocr-pdf.html", heading: "OCR PDF", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "tesseract", "tools"] },
-  { page: "repair-pdf.html", heading: "Repair PDF files Basic", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "qpdf", "tools"] }
+  { page: "repair-pdf.html", heading: "Repair PDF files", primary: "#apply-btn", engines: ["pdfLib", "pdfjs", "qpdf", "tools"] }
 ];
 
 for (const tool of TOOLS) {

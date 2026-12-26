@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang-base="" data-theme="light">
+<head>
+<script src="/gfc-consent.js"></script>
+<script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({ mypdftoolbox_ads: "off" });</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P25NKX4F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why a PDF Will Not Shrink — MyPDFToolBox</title>
+  <meta name="description" content="Why many PDFs refuse to get smaller, what Compress PDF really does to each page, and which parts of the file you lose when it runs.">
+  <meta name="theme-color" content="#f6f6fb">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
+  <link rel="canonical" href="https://mypdftoolbox.xyz/guide-why-pdf-wont-shrink.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Why a PDF Will Not Shrink — MyPDFToolBox">
+  <meta property="og:description" content="Why many PDFs refuse to get smaller, what Compress PDF really does to each page, and which parts of the file you lose when it runs.">
+  <meta property="og:url" content="https://mypdftoolbox.xyz/guide-why-pdf-wont-shrink.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+<script data-goatcounter="https://mypdftoolbox.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="index.html#tools">All PDF Tools</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Guide</span>
+        <h1>Why a PDF will not shrink</h1>
+        <p class="page-sub">A PDF can be small or large for reasons that have little to do with how many pages it has. Here is what takes up the space, and what the Compress PDF tool changes.</p>
+      </div>
+
+      <div class="prose">
+
+        <p>People often expect every PDF to shrink when it is passed through a compressor. In practice two files of the same length can differ by a factor of fifty. The reason is what a PDF is made of.</p>
+
+        <h2>What makes a PDF large</h2>
+        <p>A page of ordinary typed text is tiny. Each letter is stored as a font reference and a position, so a hundred-page report can weigh less than one phone photo. A PDF becomes large when it carries pictures: scanned pages, photographs, exported slides, or charts pasted in as images. Embedded fonts and attachments add to the total too, but they are rarely the main cause.</p>
+        <p>So the first question is not “how do I compress this file?” but “what is inside it?”. If you can select the words on a page, the page is mostly text and is already close to its smallest size. If the page is a picture of words, there is room to make it smaller by lowering the resolution of that picture.</p>
+
+        <h2>What Compress PDF actually does</h2>
+        <p><a href="compress-pdf.html">Compress PDF</a> does not recompress the pictures inside the original file. It draws each page in your browser exactly as it looks on screen, saves that drawing as a JPEG at a fixed resolution, and builds a new PDF with one image per page. There are three settings: High at 150 DPI, Balanced at 120 DPI and Smallest at 96 DPI. A lower number makes smaller pages with softer small print.</p>
+        <p>After building the new file, the tool compares its size with the original. A download is offered only when the new file is genuinely smaller. If the new file would be bigger, the tool shows both sizes, downloads nothing, and keeps your original untouched. That is why a text-heavy PDF is refused rather than made worse: drawing every page as a picture costs far more bytes than the text did.</p>
+
+        <h2>What you lose</h2>
+        <p>The output is still a normal PDF with the same number of pages and the same page sizes. What changes is that each page is now a picture. The text can no longer be selected, copied or searched, and a screen reader cannot read it. Links, form fields, bookmarks and attachments are not carried into the new file. Keep your original PDF whenever those things matter.</p>
+        <p>If you need searchable text after compressing, a cleaner order is to compress a copy and keep the text version beside it. The Compress PDF page states these limits before you start.</p>
+
+        <h2>What to try first</h2>
+        <ul>
+          <li>Lower the quality setting, from High to Balanced or Smallest. Small print will look softer, so check one page before sending the whole file.</li>
+          <li>Take out pages you do not need with <a href="delete-pages.html">Delete Pages</a>, or keep only part of the document with <a href="split-pdf.html">Split PDF</a>. Removing pages is the one change that is guaranteed to reduce the total size.</li>
+          <li>When you make a scan, choose a lower scan resolution before it becomes a PDF. A 300 DPI colour scan of a typed letter is far larger than the same scan at 150 DPI in grey.</li>
+          <li>If the file is mostly text, keep it as it is. Converting it to images will almost always make it bigger.</li>
+        </ul>
+
+        <h2>Limits of the tool</h2>
+        <p>Everything runs in the current browser tab. A file over 25 MB shows a warning because drawing every page takes time, and a file over 100 MB is refused before it is opened. The whole document is compressed at one setting; to leave some pages untouched, split them out first.</p>
+
+        <p>See also: <a href="compress-pdf.html">Compress PDF</a>, <a href="guide-redaction-vs-black-box.html">Redaction and the black box</a>, <a href="guide-scanned-pdf-to-word.html">Why a scanned PDF will not convert to Word</a>.</p>
+      
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Small, focused PDF tools that run entirely in your browser. No uploads, no accounts, no watermarks.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Footer">
+          <div class="footer-col">
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#tools">All PDF tools</a></li>
+              <li><a href="merge-pdf.html">Merge PDF</a></li>
+              <li><a href="split-pdf.html">Split PDF</a></li>
+              <li><a href="compress-pdf.html">Compress PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">How it works</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">File handling</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of use</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="about.html#promise">Our promise</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Free tools for everyday documents.</p>
+        <p>Made to run in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/languages.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

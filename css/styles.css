@@ -3128,3 +3128,65 @@ html[data-theme="dark"] .lang-panel {
     transition: none;
   }
 }
+
+/* ---------- Homepage guides ---------- */
+.guides-home {
+  padding: 3rem 0 1rem;
+}
+
+.guides-home h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+}
+
+.guides-sub {
+  margin: 0 0 1.5rem;
+  color: var(--ink-muted);
+  max-width: 640px;
+}
+
+.guides-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.guides-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.2rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.guides-list a:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.guides-list strong {
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.guides-list span {
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .guides-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

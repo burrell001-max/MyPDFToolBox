@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang-base="" data-theme="light">
+<head>
+<script src="/gfc-consent.js"></script>
+<script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({ mypdftoolbox_ads: "off" });</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P25NKX4F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why a Scanned PDF Will Not Convert to Word — MyPDFToolBox</title>
+  <meta name="description" content="A scan is a picture, not text. Why PDF to Word refuses it, what OCR PDF adds, and the limits you should expect.">
+  <meta name="theme-color" content="#f6f6fb">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
+  <link rel="canonical" href="https://mypdftoolbox.xyz/guide-scanned-pdf-to-word.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyPDFToolBox">
+  <meta property="og:title" content="Why a Scanned PDF Will Not Convert to Word — MyPDFToolBox">
+  <meta property="og:description" content="A scan is a picture, not text. Why PDF to Word refuses it, what OCR PDF adds, and the limits you should expect.">
+  <meta property="og:url" content="https://mypdftoolbox.xyz/guide-scanned-pdf-to-word.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="vendor/fonts/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mypdftoolbox-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+<script data-goatcounter="https://mypdftoolbox.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+          <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+          <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+        </svg>
+        <span>MyPDFToolBox</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="index.html#tools">All PDF Tools</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path>
+        </svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Guide</span>
+        <h1>Why a scanned PDF will not convert to Word</h1>
+        <p class="page-sub">PDF to Word copies text that already exists in the PDF. In a scan there is none, so the tool tells you and stops. Here is how to make a scan editable.</p>
+      </div>
+
+      <div class="prose">
+
+        <p>A PDF can hold words in two different ways. In a digital PDF, the letters are text: you can drag over a sentence, copy it and search it. In a scan, every page is a photograph of paper. It looks like text to your eye, but the file only stores pixels.</p>
+
+        <h2>What PDF to Word needs</h2>
+        <p><a href="pdf-to-word.html">PDF to Word</a> reads the text layer with pdf.js and writes each line into a new .docx file. If a PDF has no text layer, there is nothing to copy. The tool checks for this and says “No text layer found” instead of handing you an empty document. Images, tables and page design are not turned into text by this tool even in a digital PDF: it copies words only, and guesses headings from line size.</p>
+        <p>The other conversions behave differently. <a href="pdf-to-jpg.html">PDF to JPG</a> and <a href="pdf-to-powerpoint.html">PDF to PowerPoint</a> copy the page picture, so they work on a scan as well as on a digital PDF. The slide or image will show the page, but its words are still pixels.</p>
+
+        <h2>Making a scan searchable with OCR PDF</h2>
+        <p><a href="ocr-pdf.html">OCR PDF</a> adds the missing text layer. It draws each page in the browser, asks the Tesseract engine to read the printed letters, and writes those words back over the page as invisible text. The page looks the same as before; search and selection now find the words the engine recognised. You can then open that searchable PDF in PDF to Word to copy the text into a .docx.</p>
+        <p>Choose the language printed on the page: English, German, French, Spanish, Italian or Portuguese. One language at a time gives the cleanest result, so for a mixed document start with the language that covers most pages. The language data downloads from this site on the first run and is kept by your browser for the next file.</p>
+
+        <h2>What OCR can and cannot read</h2>
+        <p>Clean, straight, dark print reads well. A faint copy, a crooked photo, handwriting or a decorative font often comes out wrong. The text layer is a guess by the engine, not a proof: check a page with names, figures or reference numbers before you rely on it. If a page has no words the engine recognises, that page gains no text.</p>
+        <p>OCR does not change the picture, so the scan stays as sharp or as blurry as it was. It also does not keep any previous text layer; the new words sit over the image. An OCR job on a long document takes time, and the Stop button cancels it without writing a file.</p>
+
+        <h2>Limits</h2>
+        <p>The work happens in the browser tab, so a file over 25 MB shows a warning and a file over 100 MB is refused before it is opened. Long documents take a while because every page is drawn and read on your device. Keep the original scan until you have checked the new file.</p>
+
+        <p>See also: <a href="ocr-pdf.html">OCR PDF</a>, <a href="pdf-to-word.html">PDF to Word</a>, <a href="guide-why-pdf-wont-shrink.html">Why a PDF will not shrink</a>.</p>
+      
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="MyPDFToolBox home">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M15 26.2 32 19.4l17 6.8-17 6.9z" fill="currentColor"></path>
+              <path d="M15 27.4v13.1l15.4 6.3V33.6z" fill="currentColor" opacity=".62"></path>
+              <path d="M49 27.4v13.1L33.6 46.8V33.6z" fill="currentColor" opacity=".84"></path>
+            </svg>
+            <span>MyPDFToolBox</span>
+          </a>
+          <p>Small, focused PDF tools that run entirely in your browser. No uploads, no accounts, no watermarks.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Footer">
+          <div class="footer-col">
+            <h2>Product</h2>
+            <ul>
+              <li><a href="index.html#tools">All PDF tools</a></li>
+              <li><a href="merge-pdf.html">Merge PDF</a></li>
+              <li><a href="split-pdf.html">Split PDF</a></li>
+              <li><a href="compress-pdf.html">Compress PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="about.html#how-it-works">How it works</a></li>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="privacy.html#file-handling">File handling</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of use</a></li>
+              <li><a href="privacy.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="about.html#promise">Our promise</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MyPDFToolBox. Free tools for everyday documents.</p>
+        <p>Made to run in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/languages.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

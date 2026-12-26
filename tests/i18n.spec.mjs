@@ -82,6 +82,9 @@ const KEPT_AS_IS = new Set([
   "mypdftoolbox.com",
   "mypdftoolbox",
   "mypdftoolbox-theme",
+  "mypdftoolbox-consent",
+  /* The word "Guides" is the same in English and French. */
+  "guides",
   "pdf-lib",
   "pdf.js",
   "pdfjs",

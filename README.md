@@ -85,12 +85,13 @@ use it", "Why use this tool", five questions, and a privacy note. The text is
 written for that one tool, in `section.tool-info` with the classes `tool-intro`,
 `info-columns`, `info-steps`, `faq` and `privacy-note`; the styles are in
 `css/styles.css`. Keep it that way when a tool changes: the answer must match what
-the tool really does. The home page and each tool page have one ad slot: on a
-tool page it sits between the tool and the reading section, and on the home page
-it sits between the tools and the "Why MyPDFToolBox" section. It is
-`aside.ad-slot` with the `ADVERTISEMENT` label and the Adsterra
-300×250 script. The slot has no border and sits centered with 22px top and bottom
-margins; its styles are in `css/styles.css`.
+the tool really does. Ads are delivered by the AdSense script in the page head
+(Auto ads), and there are no ad elements in the page body, so no ad sits next to
+a download button. AdSense is not loaded on the legal, contact and 404 pages.
+Google Funding Choices and Consent Mode v2 run from `gfc-consent.js`, with a
+local accept/reject fallback banner for EEA and UK visitors if the Google message
+cannot load. `guide-*.html` pages are English-only long-form guides linked from
+the home page and listed in the sitemap.
 | `about.html` | How it works, FAQ, promise |
 | `contact.html` | How to report a bug or request a tool |
 | `privacy.html` | Privacy policy and file-handling details |
@@ -341,4 +342,4 @@ stored in `localStorage` under `mypdftoolbox-theme`, and defaults to the visitor
   PDF to PowerPoint and PDF to JPG still work: they copy the page pictures.
 - Extracted and merged files are new documents: bookmarks, forms and attachments from
   the source are not carried across, and digital signatures are invalidated.
-- No analytics, no cookies, no accounts.
+- No accounts and no file uploads. Google Tag Manager, Google AdSense and GoatCounter load third-party scripts; see `privacy.html` for the cookies and consent details.
