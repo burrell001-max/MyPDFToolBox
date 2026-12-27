@@ -51,11 +51,22 @@ function makeDictionary(source) {
   return { exact, loose };
 }
 
+/* Some languages write ", dan" where English writes " and". The space that
+   English needs before the word must not stay in front of a comma. */
+function replaceTrimmed(text, trimmed, translated) {
+  const at = text.indexOf(trimmed);
+  if (at < 0) return text;
+  const before = text.slice(0, at);
+  const after = text.slice(at + trimmed.length);
+  if (translated.startsWith(",")) return before.replace(/[ \t]+$/, "") + translated + after;
+  return before + translated + after;
+}
+
 function translateText(text, dictionary) {
   const trimmed = text.trim();
   if (!trimmed) return text;
   const exact = dictionary.exact.get(trimmed);
-  if (exact) return text.replace(trimmed, exact);
+  if (exact) return replaceTrimmed(text, trimmed, exact);
 
   /* Messages that carry a number: keep the number, translate the frame. */
   const shape = numberless(trimmed);
@@ -91,7 +102,7 @@ function translateHtml(html, dictionary) {
 /* Assets live one folder up once a page sits in /es/ or /fr/. */
 function fixAssets(html) {
   return html
-    .replace(/(href|src)="(css|js|vendor|assets|i18n)\//g, '$1="../$2/')
+    .replace(/(href|src)="(css|js|vendor|assets|i18n|guide-)/g, '$1="../$2')
     .replace(/url\('?(assets)\//g, "url('../$1/");
 }
 
